@@ -303,6 +303,26 @@ pub struct Protocol<'a, T: ProtocolImpl> {
     efi_entry: &'a EfiEntry,
 }
 
+impl<'a, T: ProtocolInfo + Clone> Clone for Protocol<'a, T> {
+    fn clone(&self) -> Self {
+        Self {
+            device: self.device.clone(),
+            interface: self.interface.clone(),
+            efi_entry: self.efi_entry,
+        }
+    }
+}
+
+impl<'a, T: Identified + MaybeVersioned> Clone for Protocol<'a, Client<T>> {
+    fn clone(&self) -> Self {
+        Self {
+            device: self.device.clone(),
+            interface: self.interface.clone(),
+            efi_entry: self.efi_entry,
+        }
+    }
+}
+
 /// Common functions for Protocol<T> with either raw or [Client] backend.
 ///
 /// Protocol<T> may have additional implementation based on type `T`.

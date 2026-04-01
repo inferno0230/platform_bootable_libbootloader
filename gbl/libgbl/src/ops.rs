@@ -1104,7 +1104,7 @@ pub(crate) mod test {
         pub(crate) fn add_gpt_device(&mut self, data: impl AsRef<[u8]>) {
             // For test GPT images, all block sizes are 512.
             self.0.push(TestGblDisk::new_gpt(
-                Disk::new_ram_alloc(512, 512, data.as_ref().to_vec()).unwrap(),
+                Disk::new_ram_alloc(512, 32, data.as_ref().to_vec()).unwrap(),
                 new_gpt_max(),
             ));
             let _ = block_on(self.0.last().unwrap().sync_gpt());
@@ -1116,6 +1116,20 @@ pub(crate) mod test {
             TestGblDisk::new_raw(Disk::new_ram_alloc(1, 1, data.as_ref().to_vec()).unwrap(), name)
                 .and_then(|v| Ok(self.0.push(v)))
                 .unwrap()
+        }
+
+        /// Calculate the most restrictive storage access buffer alignment.
+        pub(crate) fn max_storage_alignment(&self) -> usize {
+            self.0
+                .iter()
+                .map(|d| d.block_info().alignment as usize)
+                .max()
+                .unwrap_or(core::mem::align_of::<u32>())
+        }
+
+        /// Calculate the largest block size.
+        pub(crate) fn max_storage_block_size(&self) -> u64 {
+            self.0.iter().map(|d| d.block_info().block_size).max().unwrap_or(1)
         }
     }
 

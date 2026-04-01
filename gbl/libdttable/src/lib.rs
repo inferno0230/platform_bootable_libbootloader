@@ -189,13 +189,13 @@ impl<'a> DtTableImage<'a> {
 mod test {
     use super::*;
     use fdt::Fdt;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
 
     #[test]
     fn test_dt_table_is_parsed() {
         let dttable = include_bytes!("../test/data/dttable.img").to_vec();
         let table = DtTableImage::from_bytes(&dttable[..]).unwrap();
-        let mut aligned = AlignedBuffer::new(4096, 8);
+        let mut aligned = AlignedTestBuffer::new(4096, 8);
 
         assert_eq!(table.entries_count(), 4, "Test data dttable image must have 4 dtb entries");
 
@@ -219,7 +219,7 @@ mod test {
     fn test_dt_table_is_parsed_iterator() {
         let dttable = include_bytes!("../test/data/dttable.img").to_vec();
         let table = DtTableImage::from_bytes(&dttable[..]).unwrap();
-        let mut aligned = AlignedBuffer::new(4096, 8);
+        let mut aligned = AlignedTestBuffer::new(4096, 8);
 
         // Verify that the iterator yields the correct number of entries
         assert_eq!(table.entries().count(), 4, "Iterator should yield 4 entries");

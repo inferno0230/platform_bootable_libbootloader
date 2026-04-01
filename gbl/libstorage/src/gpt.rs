@@ -1242,7 +1242,7 @@ pub(crate) mod test {
     use super::*;
     use crate::{gpt::GptError::NumberOfEntriesOverflow, test::TestDisk};
     use gbl_async::block_on;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
 
     // helper functions for constant calculation
     const fn round_down(v: usize, blk: usize) -> usize {
@@ -1324,7 +1324,7 @@ pub(crate) mod test {
     fn test_load_with_unaligned_buffer() {
         for (entries_count, data) in get_gpt_test_1_data() {
             let size = ((18 + entries_count / 128 * 16) * 1024).try_into().unwrap();
-            let mut buffer = AlignedBuffer::new(size, 8);
+            let mut buffer = AlignedTestBuffer::new(size, 8);
             let buffer = &mut buffer[1..];
             assert_ne!(buffer.as_ptr() as usize % 2, 0);
             let mut disk = test_disk(data);

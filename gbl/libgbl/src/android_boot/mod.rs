@@ -30,13 +30,15 @@ use crate::{
     slots::Slot,
     GblOps, IntegrationError, Result,
 };
+use arrayvec::ArrayVec;
 use bootparams::{
     bootconfig::{extract_bootconfig, BootConfigBuilder},
     entry::CommandlineParser,
 };
-use core::{array::from_fn, ffi::CStr, fmt::Write, mem::take, ops::Range};
+use core::{ffi::CStr, fmt::Write, mem::take, ops::Range};
 use fdt::Fdt;
 use gbl_async::block_on;
+use gbl_storage::IoAlignedBuffer;
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
 use libutils::aligned_subslice;
@@ -442,9 +444,9 @@ where
     /// * `tcp`: An implementation of `GblTcpStream` that represents TCP channel.
     ///
     /// Returns the user-defined GblOps on completion.
-    pub async fn run<'c: 'd, 'd>(
+    pub async fn run<'c: 'd, 'd, 'e: 'd>(
         self,
-        buffer_pool: &'c Shared<impl BufferPool>,
+        buffer_pool: &'c Shared<impl BufferPool<Buffer = IoAlignedBuffer<'e>>>,
         tasks: impl PinFutContainer<'d> + 'd,
         transports: &mut [impl GblGenericTransport],
         tcp: Option<impl GblTcpStream>,
@@ -460,8 +462,8 @@ where
 
     /// Runs fastboot with N pre-allocated async worker tasks.
     ///
-    /// Comparing  to `Self::run()`, this API   simplifies the input by handling the implementation of
-    /// `BufferPool` and `PinFutContainer` internally . However it only supports up to N parallel
+    /// Comparing  to `Self::run()`, this API simplifies the input by handling the implementation of
+    /// `BufferPool` and `PinFutContainer` internally. However it only supports up to N parallel
     /// tasks where N is determined at build time. The download buffer will be split into N chunks
     /// evenly.
     ///
@@ -478,20 +480,29 @@ where
     pub fn run_n<const N: usize>(
         self,
         download: &mut [u8],
+        io_alignment: usize,
+        block_size: u64,
         transports: &mut [impl GblGenericTransport],
         tcp: Option<impl GblTcpStream>,
     ) -> &'b mut G {
         if N < 1 {
-            return self.run_n::<1>(download, transports, tcp);
+            return self.run_n::<1>(download, io_alignment, block_size, transports, tcp);
         }
+
+        let mut bufs = ArrayVec::<_, N>::from_iter(
+            download
+                .chunks_exact_mut(download.len() / N)
+                .map(|c| IoAlignedBuffer::create(c, block_size, io_alignment).unwrap()),
+        );
         // Splits into N download buffers.
-        let mut arr: [_; N] = from_fn(|_| Default::default());
-        for (i, v) in download.chunks_exact_mut(download.len() / N).enumerate() {
-            arr[i] = v;
-        }
-        let bufs = &mut arr[..];
         let data = GblFbData { boot_buffer: self.boot_buffer, load_result: self.load_result };
-        *self.result = block_on(run_gbl_fastboot_stack::<N>(self.ops, bufs, transports, tcp, data));
+        *self.result = block_on(run_gbl_fastboot_stack::<N>(
+            self.ops,
+            bufs.as_mut_slice(),
+            transports,
+            tcp,
+            data,
+        ));
         self.ops
     }
 
@@ -708,7 +719,7 @@ pub(crate) mod tests {
         android_boot::device_tree::{
             KASLR_SEED_PROP, KASLR_SEED_SIZE_BYTES, RNG_SEED_PROP, RNG_SEED_SIZE_BYTES,
         },
-        constants::{KERNEL_ALIGNMENT, PAGE_SIZE, PVMFW_DATA_ALIGNMENT},
+        constants::{KiB, MiB, KERNEL_ALIGNMENT, PAGE_SIZE, PVMFW_DATA_ALIGNMENT},
         fastboot::test::{make_expected_transport_out, SharedTestListener},
         gbl_avb::{
             state::{BootStateColor, KeyValidationStatus},
@@ -728,7 +739,7 @@ pub(crate) mod tests {
     use cfg_if::cfg_if;
     use fdt::std_props;
     use libbuild_number::BUILD_NUMBER;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
     use libutils::cstr_buffer;
     use std::{
         ascii::escape_default,
@@ -1243,10 +1254,10 @@ pub(crate) mod tests {
         expected_bootargs: &str,
         expected_fdt_property: &[(&str, &CStr, Option<&[u8]>)],
     ) {
-        let general = &mut AlignedBuffer::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let mut kernel = AlignedBuffer::<u8>::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let mut ramdisk = AlignedBuffer::<u8>::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let mut fdt = AlignedBuffer::<u8>::new(1 * 1024 * 1024, FDT_ALIGNMENT);
+        let general = &mut AlignedTestBuffer::new(MiB!(64), KERNEL_ALIGNMENT);
+        let mut kernel = AlignedTestBuffer::<u8>::new(MiB!(64), KERNEL_ALIGNMENT);
+        let mut ramdisk = AlignedTestBuffer::<u8>::new(MiB!(8), KERNEL_ALIGNMENT);
+        let mut fdt = AlignedTestBuffer::<u8>::new(MiB!(1), FDT_ALIGNMENT);
         // Tests all possible combinations of available/unavailable designated buffer for
         // kernel/ramdisk/fdt.
         for flag in 0..0x8 {
@@ -1957,7 +1968,7 @@ pub(crate) mod tests {
         };
         ops.avb_handle_verification_result = Some(&mut handler);
         ops.avb_key_validation_status = Some(Ok(KeyValidationStatus::Valid));
-        let mut load = AlignedBuffer::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut load = AlignedTestBuffer::new(MiB!(64), KERNEL_ALIGNMENT);
         assert!(
             android_load_verify_fixup(&mut ops, slot('a'), false, (&mut load[..]).into()).is_err()
         );
@@ -2003,9 +2014,9 @@ pub(crate) mod tests {
     fn test_android_load_verify_fixup_with_partition_buffers() {
         let mut storage = FakeGblOpsStorage::default();
         // Zeroes only. Will be provided via preloaded buffer.
-        storage.add_raw_device(c"boot_a", vec![0; 1024]);
+        storage.add_raw_device(c"boot_a", vec![0; KiB!(1)]);
         // Zeroes only. Will be provided via preloaded buffer.
-        storage.add_raw_device(c"vendor_kernel_boot_a", vec![0; 1024]);
+        storage.add_raw_device(c"vendor_kernel_boot_a", vec![0; KiB!(1)]);
         storage.add_raw_device(c"vendor_boot_a", read_test_data("vendor_boot_v4_a.img"));
         storage.add_raw_device(c"init_boot_a", read_test_data("init_boot_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v4_v4_init_boot_a.img"));
@@ -2066,7 +2077,7 @@ pub(crate) mod tests {
         ops.get_partition_buffer_handler = Some(&get_partition_buffer_handler);
         ops.sync_partition_buffer_handler = Some(&mut sync_partition_buffer_handler);
 
-        let mut load = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut load = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
         let (ramdisk, fdt, kernel, _) =
             android_load_verify_fixup(&mut ops, slot('a'), false, (&mut load[..]).into()).unwrap();
 
@@ -2152,7 +2163,7 @@ pub(crate) mod tests {
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
 
         let mut ops = default_test_gbl_ops(&storage);
-        let mut load = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut load = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
         let (ramdisk, _, kernel, _) =
             android_load_verify_fixup(&mut ops, slot('a'), true, (&mut load[..]).into()).unwrap();
         checks_loaded_v2_slot_a_recovery_mode(ramdisk, kernel)
@@ -2207,8 +2218,8 @@ pub(crate) mod tests {
 
     #[test]
     fn test_android_load_verify_fixup_pvmfw_load_designated() {
-        let general = &mut AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let pvmfw_data = &mut AlignedBuffer::new(32 * 1024, PVMFW_DATA_ALIGNMENT);
+        let general = &mut AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
+        let pvmfw_data = &mut AlignedTestBuffer::new(KiB!(32), PVMFW_DATA_ALIGNMENT);
         let expected_addr = pvmfw_data.as_ptr() as usize;
         let boot_buffer = BootBuffer::new(general, None, None, None, Some(pvmfw_data));
         test_android_load_verify_fixup_pvmfw_load(boot_buffer, expected_addr);
@@ -2217,7 +2228,7 @@ pub(crate) mod tests {
 
     #[test]
     fn test_android_load_verify_fixup_pvmfw_load_general() {
-        let general = &mut AlignedBuffer::new(8 * 1024 * 1024, PVMFW_DATA_ALIGNMENT);
+        let general = &mut AlignedTestBuffer::new(MiB!(8), PVMFW_DATA_ALIGNMENT);
         // Starts with unaligned address. pvmfw should be loaded at offset 1.
         let general = &mut general[PVMFW_DATA_ALIGNMENT - 1..];
         let expected_addr = general[1..].as_ptr() as usize;
@@ -2231,10 +2242,10 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
         checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
@@ -2245,11 +2256,11 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.write_to_partition_sync("misc", 0, &mut b"boot-recovery".to_vec()).unwrap();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
 
@@ -2279,10 +2290,10 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
         checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
@@ -2293,12 +2304,12 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_b", read_test_data("boot_v2_b.img"));
         storage.add_raw_device(c"vbmeta_b", read_test_data("vbmeta_v2_b.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.current_slot = Some(Ok(1));
 
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel)
@@ -2310,11 +2321,11 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.current_slot = Some(Err(Error::Unsupported));
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
         checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
@@ -2323,12 +2334,12 @@ pub(crate) mod tests {
     /// Helper for testing that fastboot mode is triggered.
     fn test_fastboot_is_triggered<'a>(ops: &mut impl GblOps<'a>) {
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(ops, load_buffer, |fb| {
             listener.add_transport_input(b"getvar:max-fetch-size");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(&mut vec![0u8; KiB!(256)], 32, 512, &mut [&listener], Some(&listener));
         })
         .unwrap();
 
@@ -2347,7 +2358,7 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.write_to_partition_sync("misc", 0, &mut b"bootonce-bootloader".to_vec()).unwrap();
         test_fastboot_is_triggered(&mut ops);
@@ -2365,7 +2376,7 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.write_to_partition_sync("misc", 0, &mut b"bootonce-bootloader".to_vec()).unwrap();
         test_fastboot_is_triggered(&mut ops);
@@ -2376,7 +2387,7 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
 
@@ -2388,17 +2399,23 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.write_to_partition_sync("misc", 0, &mut b"boot-recovery".to_vec()).unwrap();
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
 
         let (ramdisk, _, kernel, _) = android_main(&mut ops, (&mut load_buffer[..]).into(), |fb| {
             listener.add_transport_input(b"getvar:max-fetch-size");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         })
         .unwrap();
 
@@ -2418,11 +2435,11 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.write_to_partition_sync("misc", 0, &mut b"bootonce-bootloader".to_vec()).unwrap();
         ops.one_shot_boot_mode = Some(OneShotBootMode::Recovery);
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
 
         let (ramdisk, _, kernel, _) =
             android_main(&mut ops, (&mut load_buffer[..]).into(), |_| {}).unwrap();
@@ -2436,12 +2453,12 @@ pub(crate) mod tests {
     fn test_android_main_fastboot_boot() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
 
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |fb| {
             let data = read_test_data(format!("boot_v2_a.img"));
@@ -2449,7 +2466,13 @@ pub(crate) mod tests {
             listener.add_transport_input(&data);
             listener.add_transport_input(b"boot");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         })
         .unwrap();
 
@@ -2472,16 +2495,16 @@ pub(crate) mod tests {
     fn test_android_main_fastboot_boot_designated_buffers() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
 
-        let general = &mut AlignedBuffer::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
-        let mut kernel = AlignedBuffer::<u8>::new(64 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let general = &mut AlignedTestBuffer::new(MiB!(64), KERNEL_ALIGNMENT);
+        let mut kernel = AlignedTestBuffer::<u8>::new(MiB!(64), KERNEL_ALIGNMENT);
         let kernel_addr = kernel.as_ptr();
-        let mut ramdisk = AlignedBuffer::<u8>::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut ramdisk = AlignedTestBuffer::<u8>::new(MiB!(8), KERNEL_ALIGNMENT);
         let ramdisk_addr = ramdisk.as_ptr();
-        let mut fdt = AlignedBuffer::<u8>::new(1 * 1024 * 1024, FDT_ALIGNMENT);
+        let mut fdt = AlignedTestBuffer::<u8>::new(MiB!(1), FDT_ALIGNMENT);
         let fdt_addr = fdt.as_ptr();
         let buffers =
             BootBuffer::new(general, Some(&mut kernel), Some(&mut ramdisk), Some(&mut fdt), None);
@@ -2492,7 +2515,13 @@ pub(crate) mod tests {
             listener.add_transport_input(&data);
             listener.add_transport_input(b"boot");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         })
         .unwrap();
 
@@ -2516,18 +2545,24 @@ pub(crate) mod tests {
     #[test]
     fn test_android_main_reboot_if_set_active_to_different_slot() {
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
 
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         assert_eq!(
             android_main(&mut ops, load_buffer, |fb| {
                 listener.add_transport_input(b"set_active:b");
                 listener.add_transport_input(b"continue");
-                fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+                fb.run_n::<2>(
+                    &mut vec![0u8; KiB!(256)],
+                    storage.max_storage_alignment(),
+                    storage.max_storage_block_size(),
+                    &mut [&listener],
+                    Some(&listener),
+                );
             })
             .unwrap_err(),
             Error::Aborted.into()
@@ -2546,7 +2581,7 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         // Set up designated load buffer for boot_a image
         let img_len = read_test_data("boot_v2_a.img").len();
@@ -2571,11 +2606,17 @@ pub(crate) mod tests {
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
 
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |fb| {
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         })
         .unwrap();
 
@@ -2603,7 +2644,7 @@ pub(crate) mod tests {
     fn test_android_main_fastboot_boot_always_sync_preloaded_partition() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         // Set up designated load buffer for boot_a image
         let img_len = read_test_data("boot_v2_a.img").len();
@@ -2628,7 +2669,7 @@ pub(crate) mod tests {
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
 
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |fb| {
             let data = read_test_data(format!("boot_v2_a.img"));
@@ -2636,7 +2677,13 @@ pub(crate) mod tests {
             listener.add_transport_input(&data);
             listener.add_transport_input(b"boot");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         })
         .unwrap();
 
@@ -2670,13 +2717,13 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
         ops.avb_device_status.is_unlocked = true;
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, fdt, kernel, _) = android_main(&mut ops, load_buffer, |fb| {
             listener.add_transport_input(b"oem gbl-add-cmdline gbl-fb-cmd-1=1");
@@ -2688,7 +2735,13 @@ pub(crate) mod tests {
             listener.add_transport_input(download_data);
             listener.add_transport_input(b"oem gbl-add-staged-data test");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         })
         .unwrap();
 
@@ -2722,13 +2775,13 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
         ops.avb_device_status.is_unlocked = true;
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, fdt, kernel, _) = android_main(&mut ops, load_buffer, |fb| {
             listener.add_transport_input(b"oem gbl-add-cmdline gbl-fb-cmd-1=1");
@@ -2740,7 +2793,13 @@ pub(crate) mod tests {
             listener.add_transport_input(download_data);
             listener.add_transport_input(b"oem gbl-add-staged-data test");
             listener.add_transport_input(b"continue");
-            let ops = fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            let ops = fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
             // Simulate device re-lock from external channel.
             ops.avb_device_status.is_unlocked = false;
         })
@@ -2759,11 +2818,11 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.get_random_bytes_error = Some(Error::NotFound);
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let r = android_main(&mut ops, load_buffer, |_| {});
 
@@ -2781,12 +2840,12 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let res = android_main(&mut ops, load_buffer, |fb| {
             listener.add_transport_input(b"oem gbl-stage kernel");
@@ -2801,7 +2860,13 @@ pub(crate) mod tests {
             listener.add_transport_input(b"oem gbl-stage fdt");
             listener.add_transport_input(b"upload");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         });
         match paused_fastboot_continue_should_reboot() {
             true => assert_eq!(res.unwrap_err(), Error::Aborted.into()),
@@ -2850,12 +2915,12 @@ pub(crate) mod tests {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
         storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v1_a.img"));
-        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+        storage.add_raw_device(c"misc", vec![0u8; MiB!(4)]);
 
         let mut ops = default_test_gbl_ops(&storage);
         ops.one_shot_boot_mode = Some(OneShotBootMode::Bootloader);
         let listener: SharedTestListener = Default::default();
-        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let mut load_buffer = vec![0u8; MiB!(8)];
         let load_buffer = (&mut load_buffer[..]).into();
         let res = android_main(&mut ops, load_buffer, |fb| {
             listener.add_transport_input(b"oem gbl-pause-fastboot-after-load");
@@ -2864,7 +2929,13 @@ pub(crate) mod tests {
             listener.add_transport_input(b"oem gbl-stage ramdisk");
             listener.add_transport_input(b"oem gbl-stage fdt");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [&listener], Some(&listener));
+            fb.run_n::<2>(
+                &mut vec![0u8; KiB!(256)],
+                storage.max_storage_alignment(),
+                storage.max_storage_block_size(),
+                &mut [&listener],
+                Some(&listener),
+            );
         });
         match paused_fastboot_continue_should_reboot() {
             true => assert_eq!(res.unwrap_err(), Error::Aborted.into()),
