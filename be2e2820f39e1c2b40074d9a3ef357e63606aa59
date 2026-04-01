@@ -135,6 +135,30 @@
       },
       "revId": "be2e2820f39e1c2b40074d9a3ef357e63606aa59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe2801e_269b82b3",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-01T19:44:30Z",
+      "side": 1,
+      "message": "Ack, for the record I would still personally lean towards black, but am also fine with pyink.\n\nMostly because the pyink [docs](https://github.com/google/pyink?tab\u003dreadme-ov-file#why-pyink) themselves say that they would have preferred to just use black directly, it\u0027s just that there was too much existing tooling and code built up to try to shift everything over fully. It sounds like in the long-term the goal is to get rid of pyink and just use black.\n\n(More minor reasons: I prefer \"opinionated\" formatters to reduce time spent on worrying about tweaking configuration knobs, and having to add manual workarounds for vscode is kind of annoying)\n\nHowever, pyink is still perfectly usable for us, and if we need to switch to black later on it should be a relatively simple transition.",
+      "parentUuid": "9a7980bb_401a97ef",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "be2e2820f39e1c2b40074d9a3ef357e63606aa59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
