@@ -28,6 +28,7 @@ use gbl_async::yield_now;
 use liberror::{Error, Result};
 
 /// GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL
+#[derive(Clone)]
 pub struct GblFastbootTransportProtocol;
 
 versioned_protocol!(GblFastbootTransportProtocol, GBL_EFI_FASTBOOT_TRANSPORT_PROTOCOL_REVISION);

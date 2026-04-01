@@ -23,6 +23,7 @@ use efi_types::{EfiGuid, GblEfiAvfProtocol, GBL_EFI_AVF_PROTOCOL_REVISION};
 use liberror::{Error, Result};
 
 /// `GBL_EFI_AVF_PROTOCOL` implementation.
+#[derive(Clone)]
 pub struct GblAvfProtocol;
 
 versioned_protocol!(GblAvfProtocol, GBL_EFI_AVF_PROTOCOL_REVISION);

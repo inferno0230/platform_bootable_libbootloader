@@ -23,6 +23,7 @@ use liberror::Result;
 impl MaybeVersioned for EfiSimpleTextOutputProtocol {}
 
 /// EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL
+#[derive(Clone)]
 pub struct SimpleTextOutputProtocol;
 
 impl ProtocolInfo for SimpleTextOutputProtocol {

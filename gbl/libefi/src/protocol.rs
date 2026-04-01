@@ -227,9 +227,9 @@ macro_rules! versioned_protocol {
 }
 
 /// ProtocolInfo provides GUID info and the EFI data structure type for a protocol.
-pub trait ProtocolInfo {
+pub trait ProtocolInfo: Clone {
     /// Data structure type of the interface.
-    type InterfaceType: MaybeVersioned;
+    type InterfaceType: MaybeVersioned + Clone;
     /// GUID of the protocol.
     const GUID: EfiGuid;
     /// Whether the protocol is mandatory or optional.
@@ -242,7 +242,7 @@ pub trait ProtocolInfo {
 /// Note: `CInterface` must always be `Versioned` because of the
 /// [ProtocolInfo] vs [Client] split and because of limitations
 /// in impl specialization.
-pub trait ProtocolImpl {
+pub trait ProtocolImpl: Clone {
     /// The raw C struct type.
     type CInterface: MaybeVersioned;
     /// The underlying implementation type.
@@ -277,7 +277,7 @@ impl<T: ProtocolInfo> ProtocolImpl for T {
 }
 
 /// For [Client], the implementation is a [Client] itself.
-impl<T: Identified + MaybeVersioned> ProtocolImpl for Client<T> {
+impl<T: Identified + MaybeVersioned + Clone> ProtocolImpl for Client<T> {
     type CInterface = T;
     type ImplType = Self;
     const GUID: EfiGuid = T::GUID;
@@ -293,7 +293,7 @@ impl<T: Identified + MaybeVersioned> ProtocolImpl for Client<T> {
 }
 
 /// A generic type for representing an EFI protocol.
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct Protocol<'a, T: ProtocolImpl> {
     // The handle to the device offering the protocol. It's needed for closing the protocol.
     device: DeviceHandle,
@@ -382,7 +382,7 @@ impl<'a, T: ProtocolInfo> Protocol<'a, T> {
 
 /// Protocol<T> with a [Client] implementation can deref to [Client] to call
 /// its protocol APIs.
-impl<'a, T: Identified + MaybeVersioned> Deref for Protocol<'a, Client<T>> {
+impl<'a, T: Identified + MaybeVersioned + Clone> Deref for Protocol<'a, Client<T>> {
     type Target = Client<T>;
 
     fn deref(&self) -> &Self::Target {
@@ -392,7 +392,7 @@ impl<'a, T: Identified + MaybeVersioned> Deref for Protocol<'a, Client<T>> {
 
 /// Protocol<T> with a [Client] implementation can deref to [Client] to call
 /// its protocol APIs.
-impl<'a, T: Identified + MaybeVersioned> DerefMut for Protocol<'a, Client<T>> {
+impl<'a, T: Identified + MaybeVersioned + Clone> DerefMut for Protocol<'a, Client<T>> {
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.interface
     }

@@ -681,7 +681,7 @@ pub(crate) mod test {
         device_tree::DtComponentSource,
         ops::test::{FakeGblOps, FakeGblOpsStorage},
     };
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
 
     struct TestVerifyData<T: AsRef<[u8]>> {
         vendor_digest: Option<T>,
@@ -799,7 +799,7 @@ pub(crate) mod test {
     #[test]
     fn test_build_pvmfw_data_region() {
         const BIN_SIZE: usize = 0xc00;
-        let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PVMFW_DATA_ALIGNMENT);
+        let mut out_pvmfw_buf = AlignedTestBuffer::new(0x100000, PVMFW_DATA_ALIGNMENT);
         let used_bytes = build_test_pvmfw_data(&mut out_pvmfw_buf, BIN_SIZE, &[][..]).unwrap();
         assert!(used_bytes > PAGE_SIZE);
         assert!(used_bytes % PAGE_SIZE == 0);
@@ -829,7 +829,7 @@ pub(crate) mod test {
         let vmdtbo = [0xcd; 50];
 
         let dtbo_part = include_bytes!("../../testdata/android/dtbo_a.img").to_vec();
-        let mut out_pvmfw_buf = AlignedBuffer::new(0x100000, PVMFW_DATA_ALIGNMENT);
+        let mut out_pvmfw_buf = AlignedTestBuffer::new(0x100000, PVMFW_DATA_ALIGNMENT);
         build_test_pvmfw_data(&mut out_pvmfw_buf, BIN_SIZE, &dtbo_part).unwrap();
         let (conf_header, mut conf_entries) = parse_pvmfw_data_conf(&out_pvmfw_buf, BIN_SIZE);
         let old_conf_size = conf_header.total_size;
@@ -845,7 +845,7 @@ pub(crate) mod test {
 
     #[test]
     fn test_pkvm_describe_pvmfw_resvmem() {
-        let buf = AlignedBuffer::new(10, PVMFW_DATA_ALIGNMENT);
+        let buf = AlignedTestBuffer::new(10, PVMFW_DATA_ALIGNMENT);
         let dummy_bin_len = 4usize;
 
         let init = include_bytes!("../../../libfdt/test/data/res_mem_min_dt.dtb").to_vec();
@@ -885,7 +885,7 @@ pub(crate) mod test {
 
     #[test]
     fn test_write_pvmfw_config() {
-        let mut buf = AlignedBuffer::new(2000, PVMFW_DATA_ALIGNMENT);
+        let mut buf = AlignedTestBuffer::new(2000, PVMFW_DATA_ALIGNMENT);
         let storage = FakeGblOpsStorage::default();
         let mut ops = FakeGblOps::new(&storage);
         ops.avf_is_supported = true;
@@ -955,7 +955,7 @@ pub(crate) mod test {
         let dummy_buf = [0u8; 4];
         let dummy_len = 2;
 
-        let mut hostdt_buf = AlignedBuffer::new(1024, 8);
+        let mut hostdt_buf = AlignedTestBuffer::new(1024, 8);
         let mut fdt = Fdt::new_empty(&mut hostdt_buf[..]).unwrap();
 
         avf_fixup_host_dt(&mut ops, &mut fdt, &dummy_buf, dummy_len, &digest).unwrap();
@@ -971,7 +971,7 @@ pub(crate) mod test {
         let boot_info = BootInfo::new(true, false, BootStateColor::Orange, &verify_data);
         let base_path = "/";
 
-        let mut refdt_buf = AlignedBuffer::new(1024, 8);
+        let mut refdt_buf = AlignedTestBuffer::new(1024, 8);
         let mut refdt = Fdt::new_empty(&mut refdt_buf[..]).unwrap();
         boot_info.as_avb_dt_props(&mut refdt, base_path).unwrap();
         assert_eq!(
@@ -1014,7 +1014,7 @@ pub(crate) mod test {
         let mut ops = FakeGblOps::new(&[][..]);
         ops.avf_is_supported = true;
 
-        let mut refdt_buf = AlignedBuffer::new(1024, 8);
+        let mut refdt_buf = AlignedTestBuffer::new(1024, 8);
 
         let (ref_dt_size, ref_dt_padded_size, _) =
             pvmfw_build_reference_dt(&mut ops, &mut refdt_buf, &boot_info).unwrap();
@@ -1033,7 +1033,7 @@ pub(crate) mod test {
         let mut ops = FakeGblOps::new(&[][..]);
         ops.avf_is_supported = false;
 
-        let mut refdt_buf = AlignedBuffer::new(1024, 8);
+        let mut refdt_buf = AlignedTestBuffer::new(1024, 8);
         let (ref_dt_size, ref_dt_padded_size, _) =
             pvmfw_build_reference_dt(&mut ops, &mut refdt_buf, &boot_info).unwrap();
         assert!(ref_dt_padded_size % PvmfwConfEntry::ALIGNMENT == 0);

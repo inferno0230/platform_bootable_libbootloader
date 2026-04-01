@@ -30,7 +30,7 @@ impl MaybeVersioned for EfiServiceBindingProtocol {}
 ///
 /// See https://uefi.org/specs/UEFI/2.11/11_Protocols_UEFI_Driver_Model.html#efi-service-binding-protocol
 /// for more information.
-pub trait ServiceBindingProtocolInfo {
+pub trait ServiceBindingProtocolInfo: Clone {
     const GUID: EfiGuid;
 
     type ChildProtocol: ProtocolInfo;
@@ -120,8 +120,8 @@ impl<'a, SBP: ServiceBindingProtocolInfo> Drop for ProtocolBinder<'a, SBP> {
         // Safety:
         // * `self.child_protocol.device` was created by a call to
         //   `self.service_protocol.create_child()`.
-        // * `self` owns the device handle and this is the only call to `destroy_child`;
-        //   there are no other open protocols on the device handle.
+        // * ProtocolBinder is neither Copy nor Clone, so there will be at most one
+        //   call to `destroy_child()` on this device handle via this interface.
         let _ = unsafe { self.service_protocol.destroy_child(self.child_protocol.device) };
     }
 }

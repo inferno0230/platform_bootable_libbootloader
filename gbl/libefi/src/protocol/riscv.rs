@@ -23,6 +23,7 @@ use efi_types::{EfiGuid, EfiRiscvBootProtocol, EFI_RISCV_BOOT_PROTOCOL_REVISION}
 use liberror::Result;
 
 /// RISCV_EFI_BOOT_PROTOCOL
+#[derive(Clone)]
 pub struct RiscvBootProtocol;
 
 versioned_protocol!(RiscvBootProtocol, EFI_RISCV_BOOT_PROTOCOL_REVISION);

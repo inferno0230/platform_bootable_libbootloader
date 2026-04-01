@@ -24,6 +24,7 @@ use efi_types::{
 use libutils::get_frame_ptr;
 
 /// Wraps `GBL_EFI_DEBUG_PROTOCOL`.
+#[derive(Clone)]
 pub struct GblDebugProtocol;
 
 versioned_protocol!(GblDebugProtocol, GBL_EFI_DEBUG_PROTOCOL_REVISION);

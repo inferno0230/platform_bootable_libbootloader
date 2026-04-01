@@ -140,6 +140,7 @@ unsafe impl HashAlgorithm for Sha512 {
 ///          and accessing the correct field in the output union.
 ///
 /// Callers should use the `hash` and `Hasher` interfaces instead.
+#[derive(Clone)]
 struct Hash2Protocol;
 
 impl ProtocolInfo for Hash2Protocol {
@@ -211,6 +212,7 @@ impl Protocol<'_, Hash2Protocol> {
 //
 // See https://uefi.org/specs/UEFI/2.11/37_Secure_Technologies.html#efi-hash2-service-binding-protocol
 // for more infformation.
+#[derive(Clone)]
 struct Hash2ServiceBindingProtocol;
 
 impl ServiceBindingProtocolInfo for Hash2ServiceBindingProtocol {

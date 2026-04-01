@@ -33,6 +33,7 @@ use liberror::{efi_status_to_result, Result};
 impl MaybeVersioned for EfiBlockIo2Protocol {}
 
 /// EFI_BLOCK_IO2_PROTOCOL
+#[derive(Clone)]
 pub struct BlockIo2Protocol;
 
 impl ProtocolInfo for BlockIo2Protocol {

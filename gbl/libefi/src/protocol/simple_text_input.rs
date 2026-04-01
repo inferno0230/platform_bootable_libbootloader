@@ -20,6 +20,7 @@ use efi_types::{EfiGuid, EfiInputKey, EfiSimpleTextInputProtocol};
 use liberror::{Error, Result};
 
 /// EFI_SIMPLE_TEXT_INPUT_PROTOCOL
+#[derive(Clone)]
 pub struct SimpleTextInputProtocol;
 
 impl MaybeVersioned for EfiSimpleTextInputProtocol {}

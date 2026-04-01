@@ -24,6 +24,7 @@ use zerocopy::{FromBytes, IntoBytes};
 impl MaybeVersioned for EfiRngProtocol {}
 
 /// Wraps `EFI_RANDOM_NUMBER_GENERATOR_PROTOCOL`
+#[derive(Clone)]
 pub struct RandomNumberGeneratorProtocol;
 
 impl ProtocolInfo for RandomNumberGeneratorProtocol {

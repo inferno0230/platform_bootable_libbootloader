@@ -20,6 +20,36 @@ use std::{
     ops::{Deref, DerefMut},
 };
 
+/// Define an aligned array type.
+#[macro_export]
+macro_rules! aligned_array {
+    ($name:ident, $align:expr, $size:expr) => {
+        #[derive(Debug, PartialEq)]
+        #[repr(align($align))]
+        struct $name([u8; $size]);
+
+        impl Default for $name {
+            fn default() -> Self {
+                Self([0u8; $size])
+            }
+        }
+
+        impl core::ops::Deref for $name {
+            type Target = [u8];
+
+            fn deref(&self) -> &Self::Target {
+                self.0.as_slice()
+            }
+        }
+
+        impl core::ops::DerefMut for $name {
+            fn deref_mut(&mut self) -> &mut Self::Target {
+                self.0.as_mut_slice()
+            }
+        }
+    };
+}
+
 /// Helper object for allocating aligned buffer.
 ///
 /// Typically this will be used with `u8` bytes, but is generic so it can
@@ -27,13 +57,13 @@ use std::{
 ///
 /// Using a non-byte-size `T` will cause a runtime panic.
 #[derive(Debug)]
-pub struct AlignedBuffer<T = u8> {
+pub struct AlignedTestBuffer<T = u8> {
     buffer: Vec<T>,
     size: usize,
     alignment: usize,
 }
 
-impl<T> AlignedBuffer<T> {
+impl<T> AlignedTestBuffer<T> {
     /// Returns the offset to the aligned part of `buffer`.
     fn offset(&self) -> usize {
         // This math doesn't make sense for non-byte-size `T`, and since
@@ -45,7 +75,7 @@ impl<T> AlignedBuffer<T> {
     }
 }
 
-impl<T: Default + Clone> AlignedBuffer<T> {
+impl<T: Default + Clone> AlignedTestBuffer<T> {
     /// Allocates a buffer with default contents.
     pub fn new(size: usize, alignment: usize) -> Self {
         Self { buffer: vec![Default::default(); alignment + size - 1], size, alignment }
@@ -59,7 +89,7 @@ impl<T: Default + Clone> AlignedBuffer<T> {
     }
 }
 
-impl<U> AlignedBuffer<MaybeUninit<U>>
+impl<U> AlignedTestBuffer<MaybeUninit<U>>
 where
     MaybeUninit<U>: Clone,
 {
@@ -71,7 +101,7 @@ where
     }
 }
 
-impl<T> Deref for AlignedBuffer<T> {
+impl<T> Deref for AlignedTestBuffer<T> {
     type Target = [T];
 
     fn deref(&self) -> &Self::Target {
@@ -80,7 +110,7 @@ impl<T> Deref for AlignedBuffer<T> {
     }
 }
 
-impl<T> DerefMut for AlignedBuffer<T> {
+impl<T> DerefMut for AlignedTestBuffer<T> {
     fn deref_mut(&mut self) -> &mut Self::Target {
         let offset = self.offset();
         &mut self.buffer[offset..][..self.size]
@@ -95,7 +125,7 @@ mod test {
     fn aligned_buffer_check_len_alignment() {
         let size = 128;
         let alignment = 8;
-        let buf: AlignedBuffer<u8> = AlignedBuffer::new(size, alignment);
+        let buf: AlignedTestBuffer<u8> = AlignedTestBuffer::new(size, alignment);
 
         assert_eq!(buf.len(), size);
         assert_eq!(buf.as_ptr().align_offset(alignment), 0);
@@ -105,7 +135,7 @@ mod test {
     fn aligned_buffer_check_alignment_data() {
         let alignment = 8;
         let data: Vec<u8> = (0..50).collect();
-        let buf = AlignedBuffer::new_with_data(&data, alignment);
+        let buf = AlignedTestBuffer::new_with_data(&data, alignment);
 
         assert_eq!(buf.as_ptr().align_offset(alignment), 0);
         assert_eq!(&buf[..], &data);
@@ -115,7 +145,7 @@ mod test {
     fn aligned_buffer_uninit_check_len_alignment() {
         let size = 128;
         let alignment = 8;
-        let buf: AlignedBuffer<MaybeUninit<u8>> = AlignedBuffer::new_uninit(128, size);
+        let buf: AlignedTestBuffer<MaybeUninit<u8>> = AlignedTestBuffer::new_uninit(128, size);
 
         assert_eq!(buf.len(), size);
         assert_eq!(buf.as_ptr().align_offset(alignment), 0);
@@ -124,7 +154,7 @@ mod test {
     #[test]
     fn aligned_buffer_check_alignment_data_after_modification() {
         let alignment = 8;
-        let mut buf = AlignedBuffer::new(10, alignment);
+        let mut buf = AlignedTestBuffer::new(10, alignment);
         let new_data: Vec<u8> = (0..10).collect();
         buf.copy_from_slice(&new_data);
 

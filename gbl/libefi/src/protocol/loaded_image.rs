@@ -24,6 +24,7 @@ use efi_types::{EfiGuid, EfiLoadedImageProtocol, EFI_LOADED_IMAGE_PROTOCOL_REVIS
 use liberror::{Error, Result};
 
 /// EFI_LOADED_IMAGE_PROTOCOL
+#[derive(Clone)]
 pub struct LoadedImageProtocol;
 
 versioned_protocol!(LoadedImageProtocol, EFI_LOADED_IMAGE_PROTOCOL_REVISION);

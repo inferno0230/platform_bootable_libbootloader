@@ -22,6 +22,7 @@ use liberror::{Error, Result};
 impl MaybeVersioned for EfiTimestampProtocol {}
 
 /// `EFI_TIMESTAMP_PROTOCOL` implementation.
+#[derive(Clone)]
 pub struct TimestampProtocol;
 
 impl ProtocolInfo for TimestampProtocol {

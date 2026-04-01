@@ -23,6 +23,7 @@ use efi_types::{EfiDtFixupProtocol, EfiGuid, EFI_DT_APPLY_FIXUPS, EFI_DT_FIXUP_P
 use liberror::Result;
 
 /// `EFI_DT_FIXUP_PROTOCOL` implementation.
+#[derive(Clone)]
 pub struct DtFixupProtocol;
 
 impl ProtocolInfo for DtFixupProtocol {

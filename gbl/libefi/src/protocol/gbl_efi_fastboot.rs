@@ -33,6 +33,7 @@ use efi_types::{
 use liberror::{result_to_efi_status, Error, Result};
 
 /// GBL_EFI_FASTBOOT_PROTOCOL
+#[derive(Clone)]
 pub struct GblFastbootProtocol;
 
 versioned_protocol!(GblFastbootProtocol, GBL_EFI_FASTBOOT_PROTOCOL_REVISION);

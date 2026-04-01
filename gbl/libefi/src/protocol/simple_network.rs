@@ -29,6 +29,7 @@ use efi_types::{
 use liberror::{Error, Result};
 
 /// EFI_SIMPLE_NETWORK_PROTOCOL
+#[derive(Clone)]
 pub struct SimpleNetworkProtocol;
 
 versioned_protocol!(SimpleNetworkProtocol, EFI_SIMPLE_NETWORK_PROTOCOL_REVISION);

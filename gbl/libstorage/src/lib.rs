@@ -22,7 +22,9 @@ use bytes::buf::UninitSlice;
 use core::{
     cell::RefMut,
     cmp::{max, min},
-    ops::{Bound, DerefMut, Index, IndexMut, RangeBounds},
+    num::NonZeroUsize,
+    ops::{Bound, Deref, DerefMut, Index, IndexMut, RangeBounds},
+    slice,
 };
 use gbl_async::block_on;
 use liberror::{Error, Result};
@@ -42,6 +44,130 @@ use algorithm::{erase_async, read_async, write_async};
 
 pub mod ram_block;
 pub use ram_block::RamBlockIo;
+
+/// An aligned buffer abstraction.
+/// This is used as part of a BlockIO abstraction that doesn't need a scratch buffer,
+/// making it easier to have concurrent access through the same object.
+///
+/// Note: IoAlignedBuffer doesn't own its backing store because that means
+///       we can get away with storing and manipulating just the slice;
+///       if the element was a vector, then we would also need to track start
+///       and length so that the underlying storage is still droppable.
+///       This makes construction in tests more annoying, but the production code
+///       works out the same either way, and the implementation is simpler if
+///       IoAlignedBuffer doesn't have to be generic.
+#[derive(Debug, Default, PartialEq)]
+pub struct IoAlignedBuffer<'a>(&'a mut [u8]);
+
+/// Unforgeable token to prevent calls to aligned write without verification.
+pub struct AlignmentToken(());
+impl AlignmentToken {
+    fn new() -> Self {
+        Self(())
+    }
+}
+
+impl<'a> IoAlignedBuffer<'a> {
+    /// Calculate the maximum alignment for which this buffer is valid.
+    pub fn max_align(&self) -> Option<NonZeroUsize> {
+        let ptr = self.0.as_ptr();
+        if ptr.is_null() {
+            return None;
+        }
+        // This is safe without checking the arithmetic because
+        // for all unsigned x, x.trailing_zeros() < log_2(x).
+        // This means that for all x, x > 0x1 << x.trailing_zeros().
+        // Since x is small enough to be a usize, 0x1 << x.trailing_zeros() is too.
+        NonZeroUsize::new(0x1 << (ptr.addr()).trailing_zeros())
+    }
+
+    /// Create a buffer aligned for disk IO and denomenated in `block_size` chunks.
+    pub fn create(backing_store: &'a mut [u8], block_size: u64, align: usize) -> Result<Self> {
+        if !align.is_power_of_two() || !block_size.is_power_of_two() {
+            return Err(Error::InvalidAlignment);
+        }
+
+        let addr = backing_store.as_mut_ptr();
+        // It is helpful to be at least u32 aligned
+        // even if the BlockIo alignment is more permissive.
+        let offset = addr.align_offset(max(align, core::mem::align_of::<u32>()));
+        if offset == usize::MAX || offset > backing_store.len() {
+            return Err(Error::InvalidAlignment);
+        }
+
+        // Can't overflow because offset <= backing_store.len()
+        let base = addr.map_addr(|a| a + offset);
+        let length: usize =
+            (SafeNum::from(backing_store.len()) - offset).round_down(block_size).try_into()?;
+        if length == 0 {
+            return Err(Error::InvalidInput);
+        }
+
+        // Safety:
+        // * `base` is a valid, mutable pointer to data within `backing_store`.
+        // * Provenance is preserved via `map_addr`.
+        // * We have exclusive, mutable access to all data backed by `backing_store`.
+        // * `base` + `length` falls within the bounds of the original slice.
+        Ok(Self(unsafe { slice::from_raw_parts_mut(base, length) }))
+    }
+
+    /// Helper for determining if a given aligned buffer is valid for a particular
+    /// block IO operation.
+    pub fn verify_access_validity(&self, block_size: u64, align: usize) -> Result<AlignmentToken> {
+        let Some(align) = NonZeroUsize::new(align) else {
+            return Err(Error::InvalidAlignment);
+        };
+
+        if align.is_power_of_two()
+            && self.max_align().map(|max_align| max_align >= align) == Some(true)
+            && SafeNum::from(self.as_ref().len()) % block_size == SafeNum::ZERO
+        {
+            Ok(AlignmentToken::new())
+        } else {
+            Err(Error::InvalidAlignment)
+        }
+    }
+
+    /// An empty aligned buffer, used for default construction.
+    pub const fn empty() -> Self {
+        Self(&mut [])
+    }
+}
+
+/// Provide the buffer to write into.
+///
+/// We have already guaranteed that the buffer is aligned and
+/// multiple of the block size, so there is no problem with letting the caller
+/// manipulate the data it stores.
+///
+/// If the buffer is going to be used for a disk write,
+/// the caller does need to be aware that the _entire_ buffer is going to be
+/// written to disk, not just the subslice that the caller manipulates.
+impl AsMut<[u8]> for IoAlignedBuffer<'_> {
+    fn as_mut(&mut self) -> &mut [u8] {
+        &mut self.0
+    }
+}
+
+impl AsRef<[u8]> for IoAlignedBuffer<'_> {
+    fn as_ref(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+impl Deref for IoAlignedBuffer<'_> {
+    type Target = [u8];
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+impl DerefMut for IoAlignedBuffer<'_> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.0
+    }
+}
 
 /// Provides checked indexing for a type which only has `[]`-style indexing.
 ///
@@ -255,6 +381,10 @@ pub unsafe trait BlockIo {
     fn erase_blocks_sync(&mut self, blk_offset: u64, num_blks: u64) -> Result<()> {
         block_on(self.erase_blocks(blk_offset, num_blks))
     }
+
+    /// Create an AlignedBlockWriter that uses the same underlying storage.
+    /// The implementation is responsible for managing concurrent access.
+    fn create_aligned_writer(&self) -> impl AlignedBlockWriter + use<Self>;
 }
 
 /// `BlockIoSync` wraps another BlockIo implementation and only uses its blocking IO interface
@@ -284,6 +414,10 @@ unsafe impl<T: BlockIo> BlockIo for BlockIoSync<T> {
 
     async fn erase_blocks(&mut self, blk_offset: u64, num_blks: u64) -> Result<()> {
         self.erase_blocks_sync(blk_offset, num_blks)
+    }
+
+    fn create_aligned_writer(&self) -> impl AlignedBlockWriter + use<T> {
+        self.0.create_aligned_writer()
     }
 }
 
@@ -329,6 +463,10 @@ where
     fn erase_blocks_sync(&mut self, blk_offset: u64, num_blks: u64) -> Result<()> {
         self.deref_mut().erase_blocks_sync(blk_offset, num_blks)
     }
+
+    fn create_aligned_writer(&self) -> impl AlignedBlockWriter + use<T> {
+        self.deref().create_aligned_writer()
+    }
 }
 
 /// An implementation of `BlockIo` of where all required methods are `unimplemented!()`
@@ -351,6 +489,56 @@ unsafe impl BlockIo for BlockIoNull {
 
     async fn erase_blocks(&mut self, _: u64, _: u64) -> Result<()> {
         unimplemented!();
+    }
+
+    fn create_aligned_writer(&self) -> impl AlignedBlockWriter + use<> {
+        Self {}
+    }
+}
+
+/// A reduced set of Block IO operations that only supports writes that are:
+/// 1. Aligned and sized on the blocks of the block device.
+/// 2. Written from a buffer that is aligned to at least the block device's requirements.
+pub trait AlignedBlockWriter {
+    /// Return the BlockInfo for the device.
+    fn block_info(&self) -> BlockInfo;
+
+    /// Write blocks of data to the block device
+    /// after checking the alignment, offset, and size of the write
+    /// are valid.
+    async fn write_blocks_aligned(
+        &mut self,
+        blk_offset: u64,
+        buffer: &mut IoAlignedBuffer<'_>,
+    ) -> Result<()> {
+        let info = self.block_info();
+        let token = buffer.verify_access_validity(info.block_size, info.alignment as usize)?;
+        self.write_blocks_aligned_helper(blk_offset, buffer, token).await
+    }
+
+    /// Helper to guarantee buffer alignment/sizing
+    async fn write_blocks_aligned_helper(
+        &mut self,
+        blk_offset: u64,
+        buffer: &mut IoAlignedBuffer<'_>,
+        _: AlignmentToken,
+    ) -> Result<()>;
+}
+
+/// Structs are not expected to implement AlignedBlockWriter directly but instead
+/// get the trait methods automatically by implementing BlockIo
+impl<B: BlockIo> AlignedBlockWriter for B {
+    fn block_info(&self) -> BlockInfo {
+        self.info()
+    }
+
+    async fn write_blocks_aligned_helper(
+        &mut self,
+        blk_offset: u64,
+        buffer: &mut IoAlignedBuffer<'_>,
+        _: AlignmentToken,
+    ) -> Result<()> {
+        self.write_blocks(blk_offset, buffer.as_mut()).await
     }
 }
 
@@ -672,7 +860,7 @@ impl<'a, T: BlockIo> Disk<RefMut<'a, T>, RefMut<'a, [u8]>> {
 
 impl<T, S> Disk<RamBlockIo<T>, S>
 where
-    T: DerefMut<Target = [u8]>,
+    T: DerefMut<Target = [u8]> + Clone,
     S: DerefMut<Target = [u8]> + Extend<u8> + Default,
 {
     /// Creates a new ram disk instance with allocated scratch buffer.
@@ -686,7 +874,7 @@ where
 mod test {
     use super::*;
     use gbl_async::block_on;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::{aligned_array, AlignedTestBuffer};
     use std::slice::SliceIndex;
 
     #[derive(Debug)]
@@ -802,7 +990,7 @@ mod test {
         // Make an aligned buffer. A misaligned version is created by taking a sub slice that
         // starts at an unaligned offset. Because of this we need to allocate
         // `case.misalignment` more to accommodate it.
-        let mut aligned_buf: AlignedBuffer<u8> = AlignedBuffer::new(
+        let mut aligned_buf: AlignedTestBuffer<u8> = AlignedTestBuffer::new(
             (case.rw_size + case.misalignment).try_into().unwrap(),
             case.alignment.try_into().unwrap(),
         );
@@ -829,7 +1017,7 @@ mod test {
         // Make an aligned buffer. A misaligned version is created by taking a sub slice that
         // starts at an unaligned offset. Because of this we need to allocate
         // `case.misalignment` more to accommodate it.
-        let mut aligned_buf = AlignedBuffer::new(
+        let mut aligned_buf = AlignedTestBuffer::new(
             (case.rw_size + case.misalignment).try_into().unwrap(),
             case.alignment.try_into().unwrap(),
         );
@@ -1186,5 +1374,97 @@ mod test {
     fn test_write_arithmetic_overflow() {
         let mut disk = TestDisk::new_ram_alloc(512, 512, vec![0u8; 512]).unwrap();
         assert!(block_on(disk.write(u64::MAX, &mut vec![0u8; 1])).is_err());
+    }
+
+    #[test]
+    fn test_io_aligned_buffer_construction() {
+        aligned_array!(SingleBlock, 32, 512);
+        let mut block: Box<SingleBlock> = Box::default();
+
+        // Non-power-of-two arguments
+        assert_eq!(
+            IoAlignedBuffer::create(block.deref_mut(), 512, 31),
+            Err(Error::InvalidAlignment)
+        );
+        assert_eq!(
+            IoAlignedBuffer::create(block.deref_mut(), 511, 32),
+            Err(Error::InvalidAlignment)
+        );
+
+        // Zero-length input slice
+        assert_eq!(IoAlignedBuffer::create(&mut [], 512, 32), Err(Error::InvalidAlignment));
+
+        aligned_array!(ShortArray, 32, 256);
+        let mut short: Box<ShortArray> = Box::default();
+
+        // Resulting length is zero
+        assert_eq!(IoAlignedBuffer::create(short.deref_mut(), 512, 32), Err(Error::InvalidInput));
+
+        // Non-aligned input buffer that requires too much adjustment.
+        aligned_array!(Skew, 32, 16);
+        let mut skew: Box<Skew> = Box::default();
+        assert_eq!(
+            IoAlignedBuffer::create(&mut skew.deref_mut()[1..], 32, 32),
+            Err(Error::InvalidAlignment)
+        );
+
+        // Block size is too big
+        assert_eq!(IoAlignedBuffer::create(block.deref_mut(), 1024, 32), Err(Error::InvalidInput));
+
+        // Valid construction
+        assert!(IoAlignedBuffer::create(block.deref_mut(), 512, 32).is_ok());
+    }
+
+    #[test]
+    fn test_io_aligned_buffer_access_validity() {
+        aligned_array!(SingleBlock, 32, 512);
+        let mut block: Box<SingleBlock> = Box::default();
+        let buf = IoAlignedBuffer::create(block.deref_mut(), 512, 32).unwrap();
+
+        // Smaller block size and looser alignment are okay.
+        assert!(buf.verify_access_validity(512, 32).is_ok());
+        assert!(buf.verify_access_validity(256, 32).is_ok());
+        assert!(buf.verify_access_validity(512, 16).is_ok());
+
+        // Non-power of two block size and alignment are forbidden.
+        assert!(buf.verify_access_validity(511, 32).is_err());
+        assert!(buf.verify_access_validity(512, 31).is_err());
+
+        // An empty buffer can't be valid for access.
+        assert!(IoAlignedBuffer::empty().verify_access_validity(512, 32).is_err());
+    }
+
+    #[test]
+    fn test_aligned_block_writer() {
+        aligned_array!(Block, 32, 512);
+
+        let mut io = RamBlockIo::new(
+            size_of::<Block>() as u64,
+            align_of::<Block>() as u64,
+            vec![0u8; size_of::<Block>() * 128],
+        );
+
+        let mut buffer: Box<Block> = Box::default();
+        buffer.deref_mut().fill(0xFF);
+        let mut b = IoAlignedBuffer::create(
+            buffer.deref_mut(),
+            io.info().block_size,
+            io.info().alignment as usize,
+        )
+        .unwrap();
+
+        assert!(block_on(async { io.write_blocks_aligned(1, &mut b).await }).is_ok());
+
+        let mut read: Box<Block> = Box::default();
+        assert!(io.read_blocks_sync(1, read.deref_mut().deref_mut()).is_ok());
+
+        assert_eq!(read, buffer);
+
+        buffer.deref_mut().fill(0x0);
+        assert!(io.read_blocks_sync(0, read.deref_mut().deref_mut()).is_ok());
+        assert_eq!(read, buffer);
+
+        assert!(io.read_blocks_sync(2, read.deref_mut().deref_mut()).is_ok());
+        assert_eq!(read, buffer);
     }
 }

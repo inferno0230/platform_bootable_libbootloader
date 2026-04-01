@@ -22,6 +22,7 @@ use liberror::Error;
 use safemath::SafeNum;
 
 /// `RamBlockIo` implements [BlockIo] backed by user provided buffer.
+#[derive(Clone)]
 pub struct RamBlockIo<T> {
     /// The storage block size in bytes.
     pub block_size: u64,
@@ -81,7 +82,7 @@ impl<T: DerefMut<Target = [u8]>> RamBlockIo<T> {
 
 // SAFETY:
 // `read_blocks` clones `out.len()` bytes to output which initializes all elements in `out`
-unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
+unsafe impl<T: DerefMut<Target = [u8]> + Clone> BlockIo for RamBlockIo<T> {
     fn info(&self) -> BlockInfo {
         BlockInfo {
             block_size: self.block_size,
@@ -115,5 +116,9 @@ unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
         let sz = (SafeNum::from(num_blks) * blk_sz).try_into().unwrap();
         // Erases by flipping the bits.
         Ok(self.storage[off..][..sz].iter_mut().for_each(|v| *v = !*v))
+    }
+
+    fn create_aligned_writer(&self) -> impl crate::AlignedBlockWriter + use<T> {
+        self.clone()
     }
 }

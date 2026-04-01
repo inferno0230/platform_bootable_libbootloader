@@ -27,6 +27,7 @@ use efi_types::{
 use liberror::{Error, Result};
 
 /// `GBL_EFI_OS_CONFIGURATION_PROTOCOL` implementation.
+#[derive(Clone)]
 pub struct GblOsConfigurationProtocol;
 
 versioned_protocol!(GblOsConfigurationProtocol, GBL_EFI_OS_CONFIGURATION_PROTOCOL_REVISION);

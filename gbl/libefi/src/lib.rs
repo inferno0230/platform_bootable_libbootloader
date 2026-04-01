@@ -2420,8 +2420,11 @@ mod test {
 
     macro_rules! TestProto {
         { $required:expr } => {
+            #[derive(Clone)]
             struct EfiTestProtocol;
             impl protocol::MaybeVersioned for EfiTestProtocol {}
+
+            #[derive(Clone)]
             struct TestProtocol;
 
             impl ProtocolInfo for TestProtocol /* NO DOCS */ {
@@ -2558,8 +2561,11 @@ mod test {
 
     #[test]
     fn test_protocol_default_required() {
+        #[derive(Clone)]
         struct EfiTestProtocol;
         impl protocol::MaybeVersioned for EfiTestProtocol {}
+
+        #[derive(Clone)]
         struct TestProtocol;
 
         impl ProtocolInfo for TestProtocol /* NO DOCS */ {
@@ -2600,6 +2606,7 @@ mod test {
 
     macro_rules! versioned_protocol {
         ($compile_time:expr, $run_time:expr) => {
+            #[derive(Clone)]
             struct EfiTestProtocol;
             impl protocol::MaybeVersioned for EfiTestProtocol {
                 const REVISION: Option<Revision> = $compile_time;
@@ -2608,6 +2615,7 @@ mod test {
                 }
             }
 
+            #[derive(Clone)]
             struct TestProtocol;
             impl ProtocolInfo for TestProtocol /* NO DOCS */ {
                 type InterfaceType = EfiTestProtocol;

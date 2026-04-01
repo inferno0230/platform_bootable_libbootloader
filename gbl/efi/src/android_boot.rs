@@ -28,7 +28,17 @@ pub fn efi_android_load<'a>(
 ) -> Result<(&'a [u8], &'a [u8], &'a [u8], &'a mut [u8])> {
     let entry = ops.efi_entry;
     gbl_println!(ops, "Try booting as Android");
-    Ok(android_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, fb))?)
+
+    let alignment = ops
+        .disks
+        .iter()
+        .map(|d| d.block_info().alignment as usize)
+        .max()
+        // It is convenient to at least be aligned for u32.
+        .unwrap_or(core::mem::size_of::<u32>());
+    let block_size = ops.disks.iter().map(|d| d.block_info().alignment).max().unwrap_or(1);
+
+    Ok(android_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, alignment, block_size, fb))?)
 }
 
 /// Exits boot services and boots loaded android images.

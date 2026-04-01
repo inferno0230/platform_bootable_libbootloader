@@ -115,10 +115,10 @@ use core::{marker::PhantomPinned, pin::Pin};
 /// 3. Make calls on the [Client] API
 /// 4. Drop the [Client]
 /// 5. Close the protocol
-#[derive(Debug)]
-pub struct Client<C: 'static + Identified>(&'static C);
+#[derive(Clone, Debug)]
+pub struct Client<C: 'static + Identified + Clone>(&'static C);
 
-impl<C: 'static + Identified> Client<C> {
+impl<C: 'static + Identified + Clone> Client<C> {
     /// Creates a new protocol client.
     ///
     /// # Arguments
@@ -436,6 +436,7 @@ pub(crate) mod test {
     /// Normally this would be defined in C and bindgen would convert it to
     /// Rust, but here we just define the Rust struct directly for simplicity.
     #[repr(C)]
+    #[derive(Clone)]
     struct CInterface {
         /// A raw value.
         pub value: u64,
@@ -594,7 +595,7 @@ pub(crate) mod test {
     /// This properly handles lifetimes and ownership when we control both the
     /// [Client] and [Provider] Rust objects, which lets us omit some `unsafe`
     /// blocks in each test.
-    pub(super) struct TestProtocolTunnel<'a, C: 'static + Identified + BridgeToRust<R>, R> {
+    pub(super) struct TestProtocolTunnel<'a, C: 'static + Identified + Clone + BridgeToRust<R>, R> {
         // Struct fields are dropped in declaration order
         // (https://doc.rust-lang.org/reference/destructors.html), so `client`
         // must come first so that provider outlives it.
@@ -605,7 +606,7 @@ pub(crate) mod test {
         _provider: Pin<Box<Provider<'a, C, R>>>,
     }
 
-    impl<'a, C: Identified + BridgeToRust<R>, R> TestProtocolTunnel<'a, C, R> {
+    impl<'a, C: Identified + Clone + BridgeToRust<R>, R> TestProtocolTunnel<'a, C, R> {
         pub(super) fn new(backend: &'a R) -> Self {
             let provider = Box::pin(Provider::<'a, C, R>::new(backend));
 

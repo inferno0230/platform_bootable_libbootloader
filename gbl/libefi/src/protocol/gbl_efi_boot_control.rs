@@ -33,6 +33,7 @@ use liberror::Result;
 use libgbl::slots::{Bootability, Slot, Suffix, UnbootableReason};
 
 /// Wraps `GBL_EFI_BOOT_CONTROL_PROTOCOL`.
+#[derive(Clone)]
 pub struct GblBootControlProtocol;
 
 versioned_protocol!(GblBootControlProtocol, GBL_EFI_BOOT_CONTROL_PROTOCOL_REVISION);

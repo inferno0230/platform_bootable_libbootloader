@@ -30,6 +30,7 @@ use liberror::{efi_status_to_result, Result};
 versioned_protocol!(EraseBlockProtocol, EFI_ERASE_BLOCK_PROTOCOL_REVISION);
 
 /// EFI_ERASE_BLOCK_PROTOCOL
+#[derive(Clone)]
 pub struct EraseBlockProtocol;
 
 impl ProtocolInfo for EraseBlockProtocol {

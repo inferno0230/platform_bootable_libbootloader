@@ -32,6 +32,7 @@ use zerocopy::FromBytes;
 impl MaybeVersioned for EfiDevicePathProtocol {}
 
 /// `EFI_DEVICE_PATH_PROTOCOL`
+#[derive(Clone)]
 pub struct DevicePathProtocol;
 
 impl ProtocolInfo for DevicePathProtocol {
@@ -120,6 +121,7 @@ impl<'a> Protocol<'a, DevicePathProtocol> {
 impl MaybeVersioned for EfiDevicePathToTextProtocol {}
 
 /// `EFI_DEVICE_PATH_TO_TEXT_PROTOCOL`
+#[derive(Clone)]
 pub struct DevicePathToTextProtocol;
 
 impl ProtocolInfo for DevicePathToTextProtocol {

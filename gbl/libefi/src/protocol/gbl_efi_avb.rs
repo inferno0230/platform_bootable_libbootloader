@@ -32,6 +32,7 @@ use liberror::{Error, Result};
 use libgbl::gbl_avb::{SpecializedPartition, Verification};
 
 /// `GBL_EFI_AVB_PROTOCOL` implementation.
+#[derive(Clone)]
 pub struct GblAvbProtocol;
 
 versioned_protocol!(GblAvbProtocol, GBL_EFI_AVB_PROTOCOL_REVISION);
