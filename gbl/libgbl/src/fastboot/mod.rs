@@ -26,6 +26,7 @@ use crate::{
     android_boot::{
         android_load_verify_fixup, get_boot_slot, load::sub_slice_range, BootBuffer, LoadedImages,
     },
+    constants::{KiB, MiB},
     gbl_avb::AvbDeviceStatus,
     gbl_println,
     misc::{read_bootloader_message_to, write_bootloader_message, AndroidBootMode},
@@ -59,7 +60,7 @@ use fastboot::{
     VarInfoSender, MAX_COMMAND_SIZE,
 };
 use gbl_async::{join, join_mut, yield_now};
-use gbl_storage::{BlockIo, Disk, Gpt};
+use gbl_storage::{BlockIo, Disk, Gpt, IoAlignedBuffer};
 use liberror::Error;
 use libutils::{next_arg, snprintf, FormattedBytes, FromHexStr};
 use safemath::SafeNum;
@@ -97,7 +98,13 @@ const FLASH_GPT_PART: &str = "gpt";
 const MAX_IO_PARTS: usize = 2;
 
 /// Represents the workload of a GBL Fastboot async task.
-enum TaskWorkload<'a, 'b, B: BlockIo, P: BufferPool> {
+enum TaskWorkload<
+    'a,
+    'b,
+    A: AsRef<[u8]> + AsMut<[u8]>,
+    B: BlockIo,
+    P: BufferPool<Buffer = IoAlignedBuffer<A>>,
+> {
     /// Image flashing task. (partition io, downloaded data, data size)
     Flash(MultiPartitionIo<'a, B, MAX_IO_PARTS, ReadWrite>, ScopedBuffer<'b, P>, usize),
     /// Sparse image flashing task. (partition io, downloaded data)
@@ -109,7 +116,14 @@ enum TaskWorkload<'a, 'b, B: BlockIo, P: BufferPool> {
     None,
 }
 
-impl<'a, 'b, B: BlockIo, P: BufferPool> TaskWorkload<'a, 'b, B, P> {
+impl<
+        'a,
+        'b,
+        B: BlockIo,
+        P: BufferPool<Buffer = IoAlignedBuffer<A>>,
+        A: AsRef<[u8]> + AsMut<[u8]>,
+    > TaskWorkload<'a, 'b, A, B, P>
+{
     /// Runs the task and returns the result, task will be reset to None.
     async fn run(&mut self) -> Result<(), Error> {
         let res = match self {
@@ -164,14 +178,27 @@ impl<'a, 'b, B: BlockIo, P: BufferPool> TaskWorkload<'a, 'b, B, P> {
 }
 
 /// Represents a GBL Fastboot async task.
-struct Task<'a, 'b, B: BlockIo, P: BufferPool> {
-    workload: TaskWorkload<'a, 'b, B, P>,
+struct Task<
+    'a,
+    'b,
+    A: AsRef<[u8]> + AsMut<[u8]>,
+    B: BlockIo,
+    P: BufferPool<Buffer = IoAlignedBuffer<A>>,
+> {
+    workload: TaskWorkload<'a, 'b, A, B, P>,
     context: [u8; MAX_COMMAND_SIZE],
 }
 
-impl<'a, 'b, B: BlockIo, P: BufferPool> Task<'a, 'b, B, P> {
+impl<
+        'a,
+        'b,
+        A: AsRef<[u8]> + AsMut<[u8]>,
+        B: BlockIo,
+        P: BufferPool<Buffer = IoAlignedBuffer<A>>,
+    > Task<'a, 'b, A, B, P>
+{
     /// Creates a new instance with the given workload.
-    fn new(workload: TaskWorkload<'a, 'b, B, P>) -> Self {
+    fn new(workload: TaskWorkload<'a, 'b, A, B, P>) -> Self {
         Self { workload, context: [0u8; MAX_COMMAND_SIZE] }
     }
 
@@ -205,7 +232,14 @@ impl<'a, 'b, B: BlockIo, P: BufferPool> Task<'a, 'b, B, P> {
     }
 }
 
-impl<'a, 'b, B: BlockIo, P: BufferPool> Default for Task<'a, 'b, B, P> {
+impl<
+        'a,
+        'b,
+        A: AsRef<[u8]> + AsMut<[u8]>,
+        B: BlockIo,
+        P: BufferPool<Buffer = IoAlignedBuffer<A>>,
+    > Default for Task<'a, 'b, A, B, P>
+{
     fn default() -> Self {
         // Creates a noop task. This is mainly used for type inference for inline declaration of
         // pre-allocated task pool.
@@ -378,13 +412,14 @@ pub(crate) struct GblFbData<'a> {
 /// * `P`: Type of `Self::buffer_pool` which implements [BufferPool].
 /// * `C`: Type of `Self::tasks` which implements [PinFutContainerTyped].
 /// * `F`: Type of [Future] stored by `Self::Tasks`.
-struct GblFastboot<'a, 'b, 'c, 'd, G, B, S, T, P, C, F>
+struct GblFastboot<'a, 'b, 'c, 'd, G, A, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
+    A: AsRef<[u8]> + AsMut<[u8]>,
     B: BlockIo,
     S: DerefMut<Target = [u8]>,
     T: DerefMut<Target = [u8]>,
-    P: BufferPool,
+    P: BufferPool<Buffer = IoAlignedBuffer<A>>,
 {
     pub(crate) gbl_ops: &'d mut G,
     // We store the partition devices returned by `gbl_ops.disks()` directly instead of getting it
@@ -395,7 +430,7 @@ where
     // to call `task_mapper` with a `Task` constructed from `GblDisk<Disk<impl BlockIO...>...>`.
     disks: &'a [GblDisk<Disk<B, S>, Gpt<T>>],
     buffer_pool: &'b Shared<P>,
-    task_mapper: fn(Task<'a, 'b, B, P>) -> F,
+    task_mapper: fn(Task<'a, 'b, A, B, P>) -> F,
     tasks: &'d Shared<C>,
     current_download_buffer: Option<ScopedBuffer<'b, P>>,
     current_download_size: usize,
@@ -414,13 +449,15 @@ where
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, S, T, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, G, A, B, S, T, P, C, F>
+    GblFastboot<'a, 'b, 'c, 'd, G, A, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
+    A: AsRef<[u8]> + AsMut<[u8]>,
     B: BlockIo,
     S: DerefMut<Target = [u8]>,
     T: DerefMut<Target = [u8]>,
-    P: BufferPool,
+    P: BufferPool<Buffer = IoAlignedBuffer<A>>,
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
 {
@@ -447,7 +484,7 @@ where
     fn new(
         gbl_ops: &'d mut G,
         disks: &'a [GblDisk<Disk<B, S>, Gpt<T>>],
-        task_mapper: fn(Task<'a, 'b, B, P>) -> F,
+        task_mapper: fn(Task<'a, 'b, A, B, P>) -> F,
         tasks: &'d Shared<C>,
         buffer_pool: &'b Shared<P>,
         data: GblFbData<'b>,
@@ -474,7 +511,9 @@ where
     /// Returns the shared task container.
     // Rust edition 2024 by default catpures all lifetimes, which is unnecessarily strict. Thus use
     // explicit `use` capture. Rust requires all type parameters be added in use.
-    fn tasks(&self) -> &'d Shared<impl PinFutContainerTyped<'c, F> + use<'c, G, B, S, T, P, C, F>> {
+    fn tasks(
+        &self,
+    ) -> &'d Shared<impl PinFutContainerTyped<'c, F> + use<'c, G, A, B, S, T, P, C, F>> {
         self.tasks
     }
 
@@ -720,10 +759,10 @@ where
     ///
     /// * `target`: the provided flash/fetch target.
     /// * `read_only`: true to restrict the IO to read-only.
-    async fn parse_and_get_partition_io<'s, A: AccessMode>(
+    async fn parse_and_get_partition_io<'s, M: AccessMode>(
         &mut self,
         target: &'s str,
-    ) -> CommandResult<MultiPartitionIo<'a, B, MAX_IO_PARTS, A>> {
+    ) -> CommandResult<MultiPartitionIo<'a, B, MAX_IO_PARTS, M>> {
         let (part, blk_id, off, sz) = self.parse_partition_arg(target)?;
         let mut device_status = LazyAvbDeviceStatus::default();
 
@@ -731,7 +770,7 @@ where
         //   * dev builds
         //   * unlocked prod builds for read-only access (i.e. `fastboot fetch`)
         if part.is_none() && cfg!(not(feature = "gbl_dev")) {
-            if A::IS_READ_ONLY {
+            if M::IS_READ_ONLY {
                 if !device_status.get(self.gbl_ops)?.is_unlocked {
                     return Err("fetching a raw partition is restricted to unlocked devices".into());
                 }
@@ -745,7 +784,7 @@ where
         // If we're writing a partition, get the attributes so we know:
         //  1. Whether this partition is critically-locked
         //  2. Whether we need to trigger FDR after modifying this partition
-        if !A::IS_READ_ONLY {
+        if !M::IS_READ_ONLY {
             // TODO(b/483148938) - handle the FDR flag.
             let (_fdr, critical) = match basename {
                 Some(basename) => self
@@ -793,7 +832,7 @@ where
 
             // TODO(b/483148938) - if this partition requires FDR, we should trigger FDR
             // after modifications are complete.
-            match crate::partition::create_multi_partition_io::<_, _, A>(self.disks, parts_info) {
+            match crate::partition::create_multi_partition_io::<_, _, M>(self.disks, parts_info) {
                 Err(Error::NotReady) => yield_now().await,
                 v => return Ok(v?),
             }
@@ -821,7 +860,7 @@ where
     ///   list. Otherwise it simply runs the task.
     async fn schedule_task(
         &mut self,
-        task: &mut Task<'a, 'b, B, P>,
+        task: &mut Task<'a, 'b, A, B, P>,
         responder: &mut impl InfoSender,
     ) -> CommandResult<()> {
         Ok(match self.enable_async_task {
@@ -1154,14 +1193,15 @@ where
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, G, B, S, T, P, C, F> FastbootImplementation
-    for GblFastboot<'a, 'b, 'c, '_, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, G, A, B, S, T, P, C, F> FastbootImplementation
+    for GblFastboot<'a, 'b, 'c, '_, G, A, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
+    A: AsRef<[u8]> + AsMut<[u8]>,
     B: BlockIo,
     S: DerefMut<Target = [u8]>,
     T: DerefMut<Target = [u8]>,
-    P: BufferPool,
+    P: BufferPool<Buffer = IoAlignedBuffer<A>>,
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
 {
@@ -1254,7 +1294,7 @@ where
                 //
                 // Other media such as USB where hardware is capable of delivering final data is
                 // not affected and as effective as without.
-                for v in v.chunks(4 * 1024) {
+                for v in v.chunks(KiB!(4)) {
                     hasher.update(v);
                     yield_now().await;
                 }
@@ -1272,7 +1312,7 @@ where
         // Progress logging task.
         let log = async {
             let _guard = TraceGuard::new(false);
-            if total < 128 * 1024 * 1024 {
+            if total < MiB!(128) {
                 return Ok(());
             }
             let recv = || channel.remaining().map(|v| total - v);
@@ -1447,9 +1487,9 @@ where
         }
     }
 
-    async fn stream<'d>(
+    async fn stream<'e>(
         &mut self,
-        command: StreamCommand<&'d str>,
+        command: StreamCommand<&'e str>,
         mut responder: impl InfoSender,
     ) -> CommandResult<()> {
         let part_io =
@@ -1701,7 +1741,9 @@ async fn download<'a>(
 /// * `'c`: Lifetime of `tasks`.
 pub(crate) async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c>(
     gbl_ops: &mut impl GblOps<'a>,
-    buffer_pool: &'b Shared<impl BufferPool>,
+    buffer_pool: &'b Shared<
+        impl BufferPool<Buffer = IoAlignedBuffer<impl AsRef<[u8]> + AsMut<[u8]> + 'c>>,
+    >,
     tasks: impl PinFutContainer<'c> + 'c,
     transports: &mut [impl GblGenericTransport],
     tcp: Option<impl GblTcpStream>,
@@ -1732,7 +1774,7 @@ pub(crate) async fn run_gbl_fastboot<'a: 'c, 'b: 'c, 'c>(
 /// * `tcp`: An optional implementation of [GblTcpStream].
 pub(crate) async fn run_gbl_fastboot_stack<'a, const N: usize>(
     gbl_ops: &mut impl GblOps<'a>,
-    buffer_pool: impl BufferPool,
+    buffer_pool: impl BufferPool<Buffer = IoAlignedBuffer<impl AsRef<[u8]> + AsMut<[u8]>>>,
     transports: &mut [impl GblGenericTransport],
     tcp: Option<impl GblTcpStream>,
     data: GblFbData<'_>,
@@ -1846,10 +1888,10 @@ pub(crate) mod test {
     use core::pin::{pin, Pin};
     use fastboot::{test_utils::TestUploadBuilder, CommandExecType, MAX_RESPONSE_SIZE};
     use gbl_async::{block_on, poll, poll_n_times};
-    use gbl_storage::GPT_GUID_LEN;
+    use gbl_storage::{max_align_and_block_size, GPT_GUID_LEN};
     use libbuild_number::BUILD_NUMBER;
     use liberror::Error;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::{aligned_array, AlignedTestBuffer};
     use libutils::cstr_buffer;
     use spin::{Mutex, MutexGuard};
     use std::{
@@ -1939,10 +1981,17 @@ pub(crate) mod test {
 
     #[test]
     fn test_resolve_slotted_partitions_exact_match() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", vec![0u8; KiB!(4)]);
 
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -1957,11 +2006,18 @@ pub(crate) mod test {
 
     #[test]
     fn test_resolve_slotted_partitions_ab_expansion() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"vendor_a", vec![0u8; KiB!(4)]);
         storage.add_raw_device(c"vendor_b", vec![0u8; KiB!(4)]);
 
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -1976,10 +2032,17 @@ pub(crate) mod test {
 
     #[test]
     fn test_resolve_slotted_partitions_fallback() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"system_a", vec![0u8; KiB!(4)]);
 
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -1994,9 +2057,17 @@ pub(crate) mod test {
 
     #[test]
     fn test_resolve_slotted_partitions_none() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", vec![0u8; KiB!(4)]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
 
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
@@ -2012,8 +2083,12 @@ pub(crate) mod test {
 
     #[test]
     fn test_get_var_gbl() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let storage = FakeGblOpsStorage::default();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2030,8 +2105,12 @@ pub(crate) mod test {
 
     #[test]
     fn test_get_var_slot_info() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let storage = FakeGblOpsStorage::default();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.slot_count = Some(Ok(3));
         gbl_ops.slot_infos =
@@ -2057,9 +2136,14 @@ pub(crate) mod test {
 
     #[test]
     fn test_get_var_partition_info() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
-        let mut load_buffer = AlignedBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
         let mut storage = FakeGblOpsStorage::default();
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
+
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_raw_device(c"raw_0", [0xaau8; KiB!(4)]);
@@ -2130,9 +2214,14 @@ pub(crate) mod test {
 
     #[test]
     fn test_stream_vars() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
-        let mut load_buffer = AlignedBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
         let mut storage = FakeGblOpsStorage::default();
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin",));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin",));
         let mut gbl_ops = FakeGblOps::new(&storage);
@@ -2176,9 +2265,14 @@ pub(crate) mod test {
 
     #[test]
     fn test_get_var_all() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
-        let mut load_buffer = AlignedBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
         let mut storage = FakeGblOpsStorage::default();
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
+
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
@@ -2289,7 +2383,8 @@ pub(crate) mod test {
 
     #[test]
     fn test_get_var_all_dont_abort_on_individual_failures() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], 1, 1).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = crate::ops::test::OpsAllUnsupported::default();
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2314,9 +2409,13 @@ pub(crate) mod test {
 
     #[test]
     fn test_flash_invalid_partition_arg() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2344,9 +2443,14 @@ pub(crate) mod test {
 
     #[test]
     fn test_erase_invalid_partition_arg() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2383,11 +2487,15 @@ pub(crate) mod test {
 
     #[test]
     fn test_fetch_invalid_partition_arg() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2451,12 +2559,16 @@ pub(crate) mod test {
 
     #[test]
     fn test_fetch_raw_block() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
         storage.add_gpt_device(disk_0);
         storage.add_gpt_device(disk_1);
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2472,12 +2584,20 @@ pub(crate) mod test {
 
     #[test]
     fn test_fetch_raw_block_unlocked() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
         storage.add_gpt_device(disk_0);
         storage.add_gpt_device(disk_1);
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
+
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         let tasks = vec![].into();
@@ -2528,12 +2648,17 @@ pub(crate) mod test {
 
     #[test]
     fn test_fetch_partition() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_raw_device(c"raw_0", [0xaau8; KiB!(4)]);
         storage.add_raw_device(c"raw_1", [0x55u8; KiB!(8)]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
+
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2608,12 +2733,21 @@ pub(crate) mod test {
     fn test_flash_partition() {
         let disk_0 = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let disk_1 = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(disk_0);
         storage.add_gpt_device(disk_1);
         storage.add_raw_device(c"raw_0", [0xaau8; KiB!(4)]);
         storage.add_raw_device(c"raw_1", [0x55u8; KiB!(8)]);
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         let tasks = vec![].into();
@@ -2663,12 +2797,17 @@ pub(crate) mod test {
     fn test_flash_partition_sparse() {
         let raw = include_bytes!("../../testdata/sparse_test_raw.bin");
         let sparse = include_bytes!("../../testdata/sparse_test.bin");
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw", vec![0u8; raw.len()]);
         storage.add_raw_device(c"raw_0_a", vec![0u8; raw.len()]);
         storage.add_raw_device(c"raw_0_b", vec![0u8; raw.len()]);
         storage.add_raw_device(c"raw_1_b", vec![0u8; raw.len()]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         let tasks = vec![].into();
@@ -2698,10 +2837,15 @@ pub(crate) mod test {
 
     #[test]
     fn test_flash_partition_ignore_slot_suffix_with_exact_match() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_ab", [0xaau8; KiB!(4)]);
         storage.add_raw_device(c"boot", [0xaau8; KiB!(4)]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         let tasks = vec![].into();
@@ -2719,8 +2863,12 @@ pub(crate) mod test {
     #[cfg(not(feature = "gbl_dev"))]
     #[test]
     fn test_flash_rejects_missing_partition() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let storage = FakeGblOpsStorage::default();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -2759,10 +2907,17 @@ pub(crate) mod test {
     #[test]
     fn test_flash_partition_critical_slotted() {
         const INITIAL_CONTENTS: [u8; KiB!(4)] = [0x11u8; KiB!(4)];
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"critical_a", INITIAL_CONTENTS);
         storage.add_raw_device(c"critical_b", INITIAL_CONTENTS);
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         // Mark the "critical" partition as critically-locked.
@@ -2808,9 +2963,17 @@ pub(crate) mod test {
     #[test]
     fn test_flash_partition_critical_unslotted() {
         const INITIAL_CONTENTS: [u8; KiB!(4)] = [0x11u8; KiB!(4)];
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"critical", INITIAL_CONTENTS);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         // Mark the "critical" partition as critically-locked.
@@ -2850,9 +3013,18 @@ pub(crate) mod test {
     #[test]
     fn test_flash_partition_raw_not_critical() {
         const INITIAL_CONTENTS: [u8; KiB!(8)] = [0x11u8; KiB!(8)];
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw", INITIAL_CONTENTS);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
+
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         let tasks = vec![].into();
@@ -2870,9 +3042,17 @@ pub(crate) mod test {
     #[test]
     fn test_flash_partition_raw_critical() {
         const INITIAL_CONTENTS: [u8; KiB!(8)] = [0x11u8; KiB!(8)];
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw", INITIAL_CONTENTS);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
+
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         // If any partition is critically-locked - even partitions that don't currently exist
@@ -2920,7 +3100,14 @@ pub(crate) mod test {
         gpt_builder.add("sparse", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, None).unwrap();
         block_on(gpt_builder.persist()).unwrap();
         let mut gbl_ops = FakeGblOps::new(&storage);
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
@@ -2969,10 +3156,18 @@ pub(crate) mod test {
 
     #[test]
     fn test_async_flash_block_on_busy_blk() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3025,9 +3220,17 @@ pub(crate) mod test {
         expected = "A Fastboot async task failed: Other(Some(\"test\")), context: flash:boot_a"
     )]
     fn test_async_flash_error() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         // Injects an error.
         storage[0].partition_io(None).unwrap().dev().io().error =
@@ -3052,10 +3255,18 @@ pub(crate) mod test {
 
     #[test]
     fn test_async_erase() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", [0xaau8; 4096]);
         storage.add_raw_device(c"raw_1", [0x55u8; 4096]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3100,9 +3311,17 @@ pub(crate) mod test {
 
     #[test]
     fn test_async_erase_unsupported_fallback_to_zeroize() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", [0xaau8; 4096]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         storage[0].get_blk_io().unwrap().error = Some(Error::Unsupported);
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
@@ -3121,9 +3340,16 @@ pub(crate) mod test {
         expected = "A Fastboot async task failed: Other(Some(\"test\")), context: erase:boot_a"
     )]
     fn test_async_erase_error() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
+
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         // Injects an error.
         storage[0].get_blk_io().unwrap().error = Some(Error::Other(Some("test")));
@@ -3145,11 +3371,19 @@ pub(crate) mod test {
 
     #[test]
     fn test_erase_multi_parts() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0_a", [0xaau8; KiB!(4)]);
         storage.add_raw_device(c"raw_0_b", [0xaau8; KiB!(8)]);
         storage.add_raw_device(c"raw_1_b", [0x55u8; KiB!(12)]);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.current_slot = Some(Ok(1));
         let tasks = vec![].into();
@@ -3187,7 +3421,6 @@ pub(crate) mod test {
 
     #[test]
     fn test_default_block() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let disk_dup = include_bytes!("../../../libstorage/test/gpt_test_2.bin");
@@ -3197,6 +3430,12 @@ pub(crate) mod test {
         let raw_b = [0x55u8; KiB!(8)];
         storage.add_raw_device(c"raw", raw_a);
         storage.add_raw_device(c"raw", raw_b);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap()];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3253,8 +3492,15 @@ pub(crate) mod test {
 
     #[test]
     fn test_set_default_block_invalid_arg() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let storage = FakeGblOpsStorage::default();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3272,9 +3518,16 @@ pub(crate) mod test {
 
     #[test]
     fn test_reboot_sync_all_blocks() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3308,9 +3561,16 @@ pub(crate) mod test {
 
     #[test]
     fn test_continue_sync_all_blocks() {
-        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+        let dl_buffers = Shared::from(pool.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3486,7 +3746,13 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3497,7 +3763,7 @@ pub(crate) mod test {
         listener.add_tcp_length_prefixed_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -3525,7 +3791,13 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", [0u8; KiB!(4)]);
         storage.add_raw_device(c"raw_1", [0u8; KiB!(8)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3534,7 +3806,7 @@ pub(crate) mod test {
         {
             let mut fb_fut = pin!(run_gbl_fastboot_stack::<3>(
                 &mut gbl_ops,
-                buffers,
+                pool.as_mut_slice(),
                 transports,
                 Some(tcp),
                 Default::default(),
@@ -3588,7 +3860,13 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot_download_oversize() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(1)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(1)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3597,7 +3875,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -3619,7 +3897,13 @@ pub(crate) mod test {
     #[cfg(feature = "fuchsia")]
     fn test_oem_add_staged_bootloader_file() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.get_zbi_bootloader_files_buffer().unwrap().fill(0);
         let listener: SharedTestListener = Default::default();
@@ -3636,7 +3920,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -3654,7 +3938,13 @@ pub(crate) mod test {
     #[cfg(feature = "fuchsia")]
     fn test_oem_add_staged_bootloader_file_missing_file_name() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3666,7 +3956,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -3690,7 +3980,13 @@ pub(crate) mod test {
     #[cfg(feature = "fuchsia")]
     fn test_oem_add_staged_bootloader_file_missing_download() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3700,7 +3996,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -3721,7 +4017,13 @@ pub(crate) mod test {
     #[test]
     fn test_oem_vendor_cmd() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3733,7 +4035,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -3799,8 +4101,17 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk);
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
-        let mut load_buffer = AlignedBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(128));
+        let mut pool = [
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+        ];
+
+        let mut load_buffer = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3825,7 +4136,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: load_buffer.as_mut().into(), ..Default::default() },
@@ -3953,7 +4264,14 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_gpt_device(&disk);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
+
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -3973,7 +4291,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4003,7 +4321,13 @@ pub(crate) mod test {
         let disk = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4013,7 +4337,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4036,7 +4360,13 @@ pub(crate) mod test {
         let disk = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4050,7 +4380,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4077,7 +4407,13 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(&disk_orig);
         storage.add_gpt_device(&disk_orig);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4094,7 +4430,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4121,7 +4457,13 @@ pub(crate) mod test {
         let disk_orig = include_bytes!("../../../libstorage/test/gpt_test_1.bin");
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", vec![0u8; KiB!(1024)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4133,7 +4475,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4159,7 +4501,13 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4176,7 +4524,7 @@ pub(crate) mod test {
 
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4202,7 +4550,13 @@ pub(crate) mod test {
     fn test_oem_erase_gpt_fail_on_raw_blk() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", vec![0u8; KiB!(1024)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4211,7 +4565,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4234,7 +4588,13 @@ pub(crate) mod test {
     fn test_run_gbl_fastboot_set_active_fuchsia_abr(slot_ch: char, slot: SlotIndex) {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; KiB!(4)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
         let listener: SharedTestListener = Default::default();
@@ -4256,7 +4616,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         let res = block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4304,7 +4664,13 @@ pub(crate) mod test {
     fn test_run_gbl_fastboot_set_active_fuchsia_abr_invalid_slot() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; KiB!(4)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
         let listener: SharedTestListener = Default::default();
@@ -4314,7 +4680,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4335,7 +4701,13 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot_set_active_android() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Android);
         let listener: SharedTestListener = Default::default();
@@ -4347,7 +4719,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         let res = block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4371,7 +4743,13 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot_set_active_multichar_slot() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4379,7 +4757,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4405,16 +4783,22 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"misc", [0u8; KiB!(4)]);
         let mut gbl_ops = FakeGblOps::new(&storage);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
-        let mut load_buffer = AlignedBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(MiB!(8), KERNEL_ALIGNMENT);
 
         listener.add_transport_input(reboot_command);
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: (&mut load_buffer[..]).into(), ..Default::default() },
@@ -4475,7 +4859,13 @@ pub(crate) mod test {
     fn test_run_gbl_fastboot_fuchsia_reboot_bootloader_abr() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; KiB!(4)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
         let listener: SharedTestListener = Default::default();
@@ -4485,7 +4875,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4514,7 +4904,13 @@ pub(crate) mod test {
     fn test_run_gbl_fastboot_fuchsia_reboot_recovery_abr() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"durable_boot", [0x00u8; KiB!(4)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
         let listener: SharedTestListener = Default::default();
@@ -4524,7 +4920,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4555,7 +4951,13 @@ pub(crate) mod test {
     fn test_legacy_fvm_partition_alias() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"fuchsia-fvm", [0x00u8; KiB!(4)]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.os = Some(Os::Fuchsia);
         let listener: SharedTestListener = Default::default();
@@ -4567,7 +4969,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4593,7 +4995,13 @@ pub(crate) mod test {
         let sparse = include_bytes!("../../testdata/sparse_test.bin");
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw", vec![0u8; sparse_raw.len() - 1]);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -4609,7 +5017,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4643,7 +5051,13 @@ pub(crate) mod test {
         let vbmeta = CString::new(format!("vbmeta_{suffix}")).unwrap();
         let vbmeta_img = read_test_data(format!("vbmeta_v2_{suffix}.img"));
         storage.add_raw_device(&vbmeta, vbmeta_img);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = default_test_gbl_ops(&storage);
         gbl_ops.current_slot = Some(Ok(idx));
         let listener: SharedTestListener = Default::default();
@@ -4657,7 +5071,7 @@ pub(crate) mod test {
 
         let res = block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: (&mut load_buffer[..]).into(), ..Default::default() },
@@ -4680,14 +5094,14 @@ pub(crate) mod test {
 
     #[test]
     fn test_fastboot_boot_slot_a() {
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let (ramdisk, _, kernel, _) = test_fastboot_boot_slot(0, 'a', &mut load_buffer);
         checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel);
     }
 
     #[test]
     fn test_fastboot_boot_slot_b() {
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let (ramdisk, _, kernel, _) = test_fastboot_boot_slot(1, 'b', &mut load_buffer);
         checks_loaded_v2_slot_b_normal_mode(ramdisk, kernel);
     }
@@ -4718,7 +5132,13 @@ pub(crate) mod test {
 
         let mut gbl_ops = default_test_gbl_ops(&storage);
         gbl_ops.get_partition_buffer_handler = Some(&get_partition_buffer_handler);
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
 
@@ -4735,10 +5155,10 @@ pub(crate) mod test {
         listener.add_transport_input(b"boot");
         listener.add_transport_input(b"continue");
 
-        let mut load_buffer = AlignedBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(8 * 1024 * 1024, KERNEL_ALIGNMENT);
         let res = block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: (&mut load_buffer[..]).into(), ..Default::default() },
@@ -4775,13 +5195,19 @@ pub(crate) mod test {
     #[test]
     fn test_fastboot_no_channels() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = default_test_gbl_ops(&storage);
         let no_transports: &mut [&SharedTestListener] = &mut [];
 
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             no_transports,
             None::<&SharedTestListener>,
             Default::default(),
@@ -4791,7 +5217,13 @@ pub(crate) mod test {
     #[test]
     fn test_fastboot_getvar_slot_count() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.slot_count = Some(Ok(123));
         let listener: SharedTestListener = Default::default();
@@ -4800,7 +5232,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4817,7 +5249,14 @@ pub(crate) mod test {
     #[test]
     fn test_upload() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(16));
+        let mut pool = [
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         // Uploads 2k of data
@@ -4836,7 +5275,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4847,8 +5286,7 @@ pub(crate) mod test {
             make_expected_transport_out(&[
                 b"INFOUploading 2048 bytes...",
                 b"DATA00000800",
-                &vec![0x55u8; 1024],
-                &vec![0x55u8; 1024],
+                &vec![0x55u8; 2048],
                 b"OKAY",
                 b"INFOSyncing storage...",
                 b"OKAY",
@@ -4861,8 +5299,13 @@ pub(crate) mod test {
     #[test]
     fn test_upload_recycle_download_buffer() {
         let storage = FakeGblOpsStorage::default();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(16));
         // Provides only 1 download buffer to test recycling.
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         // Uploads 2k of data
@@ -4883,7 +5326,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4897,8 +5340,7 @@ pub(crate) mod test {
                 b"INFOA previous download is discarded.",
                 b"INFOUploading 2048 bytes...",
                 b"DATA00000800",
-                &vec![0x55u8; 1024],
-                &vec![0x55u8; 1024],
+                &vec![0x55u8; 2048],
                 b"OKAY",
                 b"INFOSyncing storage...",
                 b"OKAY",
@@ -4911,7 +5353,13 @@ pub(crate) mod test {
     #[test]
     fn test_upload_no_data() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         let handler = &mut |_: &mut [u8]| Ok((0, 0));
@@ -4923,7 +5371,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4944,7 +5392,12 @@ pub(crate) mod test {
     #[test]
     fn test_upload_size_overflows() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(128)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         let handler = &mut |_: &mut [u8]| Ok((0, 0x80000000));
@@ -4956,7 +5409,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -4977,7 +5430,12 @@ pub(crate) mod test {
     #[test]
     fn test_upload_inconsistent_data_size() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         // Returns a `remains` that always equals 10.
@@ -4990,7 +5448,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5014,7 +5472,12 @@ pub(crate) mod test {
     #[test]
     fn test_fastboot_flashing_lock_unlock() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(128)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp) = (&mut [&listener], &listener);
@@ -5025,7 +5488,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5059,7 +5522,12 @@ pub(crate) mod test {
     #[test]
     fn test_fastboot_command_exec_custom_impl() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut download_trace = vec![];
         let mut handler = |cmd: Vec<String>, download: &mut [u8], download_used: usize| {
             assert_eq!(download.len(), download_used);
@@ -5091,7 +5559,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5118,7 +5586,12 @@ pub(crate) mod test {
     fn test_fastboot_command_exec_custom_no_reply() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", [0u8; KiB!(4)]);
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut download_trace = vec![];
         let mut handler = |cmd: Vec<String>, download: &mut [u8], download_used: usize| {
             assert_eq!(download.len(), download_used);
@@ -5136,7 +5609,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5156,7 +5629,13 @@ pub(crate) mod test {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"boot_a", [0u8; KiB!(4)]);
         const BUFFER_SIZE: usize = KiB!(2);
-        let buffers = vec![vec![0u8; BUFFER_SIZE]; 1];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, BUFFER_SIZE);
+        let mut pool =
+            [IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap()];
         let mut download_trace: Vec<(Vec<u8>, usize)> = vec![];
         let mut handler = |cmd: Vec<String>, download: &mut [u8], download_used: usize| {
             download_trace.push((download.to_vec(), download_used));
@@ -5178,7 +5657,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5208,7 +5687,12 @@ pub(crate) mod test {
     #[test]
     fn test_gbl_oem_dump_partition_info() {
         let mut storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_raw_device(c"raw_0", [0xaau8; KiB!(4)]);
@@ -5220,7 +5704,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5248,7 +5732,12 @@ pub(crate) mod test {
     #[test]
     fn test_gbl_getvar_slotted_partition() {
         let mut storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_2.bin"));
         storage.add_raw_device(c"raw_a", [0xaau8; KiB!(4)]);
@@ -5263,7 +5752,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5285,7 +5774,12 @@ pub(crate) mod test {
 
     fn gbl_getvar_unlocked_test_helper(command: &str, status: AvbDeviceStatus, expected_str: &str) {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
         *gbl_ops.avb_device_status = status;
         let listener: SharedTestListener = Default::default();
@@ -5294,7 +5788,7 @@ pub(crate) mod test {
         listener.add_transport_input(b"continue");
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5351,7 +5845,12 @@ pub(crate) mod test {
     #[test]
     fn test_gbl_oem_add_cmdline_bootconfig() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(1)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         let listener: SharedTestListener = Default::default();
@@ -5371,7 +5870,7 @@ pub(crate) mod test {
         let mut general = vec![0u8; 1024];
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: (&mut general[..]).into(), ..Default::default() },
@@ -5416,7 +5915,12 @@ pub(crate) mod test {
     #[test]
     fn test_gbl_oem_add_cmdline_bootconfig_fail_whiled_locked() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(1)]; 1];
+        let mut b = vec![0u8; KiB!(2)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = false;
         let listener: SharedTestListener = Default::default();
@@ -5431,7 +5935,7 @@ pub(crate) mod test {
         let mut general = vec![0u8; 1024];
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: (&mut general[..]).into(), ..Default::default() },
@@ -5459,7 +5963,12 @@ pub(crate) mod test {
     fn test_gbl_fastboot_disconnection() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw", [0u8; KiB!(2)]);
-        let buffers = vec![vec![0u8; KiB!(2)]; 1];
+        let mut b = vec![0u8; KiB!(2)];
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [IoAlignedBuffer::create(b.as_mut_slice(), align, block_size).unwrap()];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let mut transport_out_err = |v: &[u8]| -> Result<(), Error> {
             // The response is from "getvar:partition-size:raw"
@@ -5489,7 +5998,7 @@ pub(crate) mod test {
         let mut general = vec![0u8; 1024];
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             GblFbData { boot_buffer: (&mut general[..]).into(), ..Default::default() },
@@ -5517,7 +6026,13 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot_multiple_transports() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let listener1: SharedTestListener = Default::default();
@@ -5531,7 +6046,7 @@ pub(crate) mod test {
         listener.add_tcp_length_prefixed_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5567,7 +6082,13 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot_tcp_no_transports() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (transports, tcp): (&mut [&SharedTestListener], _) = (&mut [], &listener);
@@ -5577,7 +6098,7 @@ pub(crate) mod test {
         listener.add_tcp_length_prefixed_input(b"continue");
         block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             Some(tcp),
             Default::default(),
@@ -5594,12 +6115,18 @@ pub(crate) mod test {
     #[test]
     fn test_run_gbl_fastboot_no_transports() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(128)]; 2];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(128)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let transports: &mut [&SharedTestListener] = &mut [];
         let res = block_on(run_gbl_fastboot_stack::<3>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             transports,
             None::<&SharedTestListener>,
             Default::default(),
@@ -5611,7 +6138,13 @@ pub(crate) mod test {
     #[test]
     fn test_gbl_fastboot_download_crc_check() {
         let storage = FakeGblOpsStorage::default();
-        let buffers = vec![vec![0u8; KiB!(2)]; 1];
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut pool = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(2)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(2)], align, block_size).unwrap(),
+        ];
         let mut gbl_ops = FakeGblOps::new(&storage);
         let listener: SharedTestListener = Default::default();
         let (generic, tcp) = (&mut [&listener], &listener);
@@ -5640,7 +6173,7 @@ pub(crate) mod test {
         let mut general = vec![0u8; 1024];
         block_on(run_gbl_fastboot_stack::<2>(
             &mut gbl_ops,
-            buffers,
+            pool.as_mut_slice(),
             generic,
             Some(tcp),
             GblFbData { boot_buffer: (&mut general[..]).into(), ..Default::default() },
@@ -5672,17 +6205,27 @@ pub(crate) mod test {
     }
 
     #[test]
+
     fn test_gbl_stream_flash() {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        let buffers = vec![vec![0u8; KiB!(2)]; 1].into();
+
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        aligned_array!(AlignedArray, 32, KiB!(2));
+        let mut p = [
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+            IoAlignedBuffer::create(Box::<AlignedArray>::default(), align, block_size).unwrap(),
+        ];
+        let pool = Shared::from(p.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
         let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &buffers, boot_buffer);
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &pool, boot_buffer);
 
         let resp: TestResponder = Default::default();
         let img = &[0x55u8; KiB!(2)];
@@ -5730,14 +6273,21 @@ pub(crate) mod test {
     fn gbl_stream_fill_test_helper(fill_size: usize, offset: usize) {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        let buffers = vec![vec![0u8; KiB!(2)]; 1].into();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut p = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(2)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(2)], align, block_size).unwrap(),
+        ];
+        let pool = Shared::from(p.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
         let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &buffers, boot_buffer);
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &pool, boot_buffer);
         let resp: TestResponder = Default::default();
 
         let expected_data = vec![0xF005500Fu32; fill_size / size_of::<u32>()];
@@ -5773,14 +6323,22 @@ pub(crate) mod test {
     fn gbl_stream_fill_error_test_helper(cmd: StreamCommand<&str>, err: CommandError) {
         let mut storage = FakeGblOpsStorage::default();
         storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
-        let buffers = vec![vec![0u8; KiB!(2)]; 1].into();
+        let (align, block_size) =
+            max_align_and_block_size(storage.0.iter().map(|d| d.block_info()));
+
+        let mut p = [
+            IoAlignedBuffer::create(vec![0u8; KiB!(2)], align, block_size).unwrap(),
+            IoAlignedBuffer::create(vec![0u8; KiB!(2)], align, block_size).unwrap(),
+        ];
+
+        let pool = Shared::from(p.as_mut_slice());
         let mut gbl_ops = FakeGblOps::new(&storage);
 
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
         let mut gbl_fb =
-            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &buffers, boot_buffer);
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &pool, boot_buffer);
 
         let resp: TestResponder = Default::default();
         assert_eq!(block_on(gbl_fb.stream(cmd, &resp)), Err(err));

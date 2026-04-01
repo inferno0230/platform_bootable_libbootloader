@@ -1097,7 +1097,7 @@ pub(crate) mod test {
         pub(crate) fn add_gpt_device(&mut self, data: impl AsRef<[u8]>) {
             // For test GPT images, all block sizes are 512.
             self.0.push(TestGblDisk::new_gpt(
-                Disk::new_ram_alloc(512, 512, data.as_ref().to_vec()).unwrap(),
+                Disk::new_ram_alloc(512, 32, data.as_ref().to_vec()).unwrap(),
                 new_gpt_max(),
             ));
             let _ = block_on(self.0.last().unwrap().sync_gpt());

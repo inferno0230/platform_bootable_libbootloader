@@ -14,6 +14,7 @@
 
 use crate::{fastboot::efi_gbl_fastboot_entry, ops::Ops};
 use efi::{efi_println, exit_boot_services, EfiEntry};
+use gbl_storage::max_align_and_block_size;
 use libgbl::{
     android_boot::{android_main, BootBuffer},
     gbl_println, GblOps, Result,
@@ -28,7 +29,11 @@ pub fn efi_android_load<'a>(
 ) -> Result<(&'a [u8], &'a [u8], &'a [u8], &'a mut [u8])> {
     let entry = ops.efi_entry;
     gbl_println!(ops, "Try booting as Android");
-    Ok(android_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, fb))?)
+
+    let (alignment, block_size) =
+        max_align_and_block_size(ops.disks.iter().map(|d| d.block_info()));
+
+    Ok(android_main(ops, load, |fb| efi_gbl_fastboot_entry(entry, alignment, block_size, fb))?)
 }
 
 /// Exits boot services and boots loaded android images.

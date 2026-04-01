@@ -28,7 +28,7 @@ use core::{
 };
 use fastboot::{CommandError, CommandResult, VarInfoSender};
 use gbl_async::{block_on, select, yield_now};
-use gbl_storage::BlockIo;
+use gbl_storage::{BlockIo, IoAlignedBuffer};
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
 use libutils::{next_arg, snprintf, FromHexStr};
@@ -174,13 +174,15 @@ fn yes_no_str(value: bool) -> &'static str {
 }
 
 // See definition of [GblFastboot] for docs on lifetimes and generics parameters.
-impl<'a: 'c, 'b: 'c, 'c, 'd, G, B, S, T, P, C, F> GblFastboot<'a, 'b, 'c, 'd, G, B, S, T, P, C, F>
+impl<'a: 'c, 'b: 'c, 'c, 'd, G, A, B, S, T, P, C, F>
+    GblFastboot<'a, 'b, 'c, 'd, G, A, B, S, T, P, C, F>
 where
     G: GblOps<'a>,
+    A: AsRef<[u8]> + AsMut<[u8]>,
     B: BlockIo,
     S: DerefMut<Target = [u8]>,
     T: DerefMut<Target = [u8]>,
-    P: BufferPool,
+    P: BufferPool<Buffer = IoAlignedBuffer<A>>,
     C: PinFutContainerTyped<'c, F>,
     F: Future<Output = ()> + 'c,
 {

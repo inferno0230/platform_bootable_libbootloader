@@ -31,6 +31,7 @@ use efi::{
 };
 use fastboot::{Transport, MAX_COMMAND_SIZE};
 use gbl_async::{block_on_mut, YieldCounter};
+use gbl_storage::IoAlignedBuffer;
 use liberror::{Error, Result};
 use libgbl::{
     fastboot::{FutContext, GblGenericTransport, GblTcpStream, PinFutContainer, TcpStream},
@@ -285,10 +286,12 @@ impl<'a> PinFutContainer<'a> for VecPinFut<'a> {
 /// Helper for handling fastboot mode.
 pub(crate) fn efi_gbl_fastboot_entry<'a, G: GblOps<'a>>(
     entry: &EfiEntry,
+    buffer_alignment_hint: usize,
+    block_size: u64,
     fb: GblFastbootEntry<'_, G>,
 ) {
     // Not expected to fail since this function is the only user of the buffer.
-    let mut buffer = FastbootBuffer::new(entry).unwrap();
+    let mut buffer = FastbootBuffer::new(entry, buffer_alignment_hint).unwrap();
     let buffer = buffer.get();
 
     let boot_services = entry.system_table().boot_services();
@@ -369,8 +372,10 @@ pub(crate) fn efi_gbl_fastboot_entry<'a, G: GblOps<'a>>(
     // We currently only consider 1 parallel flash + 1 parallel download.
     // This can be made configurable if necessary.
     const GBL_FB_N: usize = 2;
-    let mut bufs = Vec::from_iter(buffer.chunks_exact_mut(buffer.len() / GBL_FB_N));
-    let bufs = &(&mut bufs[..]).into();
+    let mut bufs = Vec::from_iter(buffer.chunks_exact_mut(buffer.len() / GBL_FB_N).map(|chunk| {
+        IoAlignedBuffer::create(chunk, buffer_alignment_hint, block_size).unwrap_or_default()
+    }));
+    let bufs = &(bufs.as_mut_slice()).into();
     let mut fut = Box::pin(fb.run(bufs, VecPinFut::default(), &mut transport_protocols, tcp));
     block_on_mut(&mut fut);
 }

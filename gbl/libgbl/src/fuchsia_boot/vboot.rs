@@ -143,7 +143,7 @@ mod test {
         ops::test::FakeGblOps,
     };
     use avb::{IoError, CERT_PIK_VERSION_LOCATION, CERT_PSK_VERSION_LOCATION};
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
     use zbi::ZBI_ALIGNMENT_USIZE;
 
     // The cert test keys were both generated with rollback version 42.
@@ -166,7 +166,7 @@ mod test {
     fn zbi_contains_vbmeta_items(zbi_items_buffer: &[u8]) -> bool {
         let normalized = normalize_zbi(&zbi_items_buffer);
 
-        let mut empty_zbi = AlignedBuffer::new(1024, ZBI_ALIGNMENT_USIZE);
+        let mut empty_zbi = AlignedTestBuffer::new(1024, ZBI_ALIGNMENT_USIZE);
         ZbiContainer::new(&mut empty_zbi[..]).unwrap();
         if normalize_zbi(&empty_zbi) == normalized {
             return false;
@@ -213,12 +213,12 @@ mod test {
         ops: &mut FakeGblOps,
         slot_booted_successfully: bool,
         kernel_state: KernelState,
-    ) -> GblResult<(AlignedBuffer, AlignedBuffer)> {
-        // Create the [AlignedBuffer] objects for the load buffer and ZBI items.
+    ) -> GblResult<(AlignedTestBuffer, AlignedTestBuffer)> {
+        // Create the [AlignedTestBuffer] objects for the load buffer and ZBI items.
         let zbi = &read_test_data(ZIRCON_A_ZBI_FILE);
-        let mut load_buffer = AlignedBuffer::new(zbi.len(), ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(zbi.len(), ZIRCON_KERNEL_ALIGNMENT);
         load_buffer[..zbi.len()].clone_from_slice(zbi);
-        let mut zbi_items_buffer = AlignedBuffer::new(1024, ZBI_ALIGNMENT_USIZE);
+        let mut zbi_items_buffer = AlignedTestBuffer::new(1024, ZBI_ALIGNMENT_USIZE);
 
         if kernel_state == KernelState::Corrupted {
             // Corrupt the first kernel byte, past two ZBI headers. This was

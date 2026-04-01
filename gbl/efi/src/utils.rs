@@ -16,7 +16,7 @@
 
 use crate::efi;
 use ::efi::{efi_println, EfiMemoryAttributesTable};
-use core::time::Duration;
+use core::{num::NonZeroUsize, time::Duration};
 use efi::{
     protocol::{
         device_path::{DevicePathProtocol, DevicePathText, DevicePathToTextProtocol},
@@ -229,12 +229,12 @@ pub(crate) fn get_boot_buffer(entry: &EfiEntry, default: usize) -> Result<GblEfi
         GBL_EFI_BOOT_BUFFER_TYPE_FDT,
         GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA,
     ]
-    .map(|v| match gbl_get_boot_buffer(entry, v, 0) {
+    .map(|v| match gbl_get_boot_buffer(entry, v, 0, None) {
         Err(Error::NotFound) => Ok(None),
         v => v.map(|v| Some(v)),
     });
 
-    let general = gbl_get_boot_buffer(entry, GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD, default)?;
+    let general = gbl_get_boot_buffer(entry, GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD, default, None)?;
     Ok(GblEfiBootBuffer {
         general,
         kernel: kernel?,
@@ -253,11 +253,12 @@ pub(crate) struct FastbootBuffer<'a> {
 
 impl<'a> FastbootBuffer<'a> {
     /// Requests the buffer.
-    pub(crate) fn new(entry: &'a EfiEntry) -> Result<Self> {
+    pub(crate) fn new(entry: &'a EfiEntry, alignment_hint: usize) -> Result<Self> {
         let buffer = Some(gbl_get_boot_buffer(
             entry,
             GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD,
             512 * SZ_MB,
+            NonZeroUsize::new(alignment_hint),
         )?);
         Ok(FastbootBuffer { entry, buffer })
     }

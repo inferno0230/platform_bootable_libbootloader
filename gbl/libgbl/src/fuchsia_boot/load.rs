@@ -196,7 +196,7 @@ mod test {
         ABR_MAX_TRIES_REMAINING,
     };
     use avb_bindgen::{AVB_CERT_PIK_VERSION_LOCATION, AVB_CERT_PSK_VERSION_LOCATION};
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
     use std::string::String;
     use zbi::{ZbiItem, ZBI_ALIGNMENT_USIZE};
 
@@ -219,8 +219,8 @@ mod test {
     pub(crate) fn make_expected_zbi_items(
         slot: SlotIndex,
         expected_kernel: &[u8],
-    ) -> AlignedBuffer {
-        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+    ) -> AlignedTestBuffer {
+        let mut expected_zbi_items = AlignedTestBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
         let mut items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
         items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
         append_cmd_line(&mut expected_zbi_items, FakeGblOps::ADDED_ZBI_COMMANDLINE_CONTENTS);
@@ -285,7 +285,7 @@ mod test {
     fn test_zircon_main_unsuccessful_slot(slot: SlotIndex) {
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         set_next_boot_slot(&mut ops, slot);
         let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
             zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
@@ -334,7 +334,7 @@ mod test {
     fn test_zircon_main_successful_slot(slot: SlotIndex) {
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         mark_slot_active(&mut GblAbrOps(&mut ops), slot).unwrap();
         mark_slot_successful(&mut GblAbrOps(&mut ops), slot).unwrap();
         let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
@@ -361,7 +361,7 @@ mod test {
         let part = format!("zircon_{}", char::from(slot));
         // Corrupt offset = 64. Skips the ZBI header
         ops.flip_partition_bytes(&part, 64, 1);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         set_next_boot_slot(&mut ops, slot);
         let _ = mark_slot_successful(&mut GblAbrOps(&mut ops), slot);
         assert!(zircon_main(&mut ops, &mut load_buffer[..], |_| {}).is_err());
@@ -390,7 +390,7 @@ mod test {
         ops.avb_ops
             .rollbacks
             .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         set_next_boot_slot(&mut ops, slot);
         let _ = mark_slot_successful(&mut GblAbrOps(&mut ops), slot);
         assert!(zircon_main(&mut ops, &mut load_buffer[..], |_| {}).is_err());
@@ -428,7 +428,7 @@ mod test {
         ops.avb_ops
             .rollbacks
             .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         set_next_boot_slot(&mut ops, slot);
         let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
             zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
@@ -455,8 +455,8 @@ mod test {
     pub(crate) fn make_expected_zbi_items_wo_avb(
         slot: SlotIndex,
         expected_kernel: &[u8],
-    ) -> AlignedBuffer {
-        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+    ) -> AlignedTestBuffer {
+        let mut expected_zbi_items = AlignedTestBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
         let mut items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
         items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
         append_cmd_line(&mut expected_zbi_items, FakeGblOps::ADDED_ZBI_COMMANDLINE_CONTENTS);
@@ -476,7 +476,7 @@ mod test {
         ops.avb_device_status.is_unlocked = true;
         let part = format!("vbmeta_{}", char::from(slot));
         ops.flip_partition_bytes(&part, 0, 64);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         set_next_boot_slot(&mut ops, slot);
         let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
             zircon_main(&mut ops, &mut load_buffer[..], |_| {}).unwrap();
@@ -517,7 +517,7 @@ mod test {
             listener.add_transport_input(&bootimg);
             listener.add_transport_input(b"boot");
             listener.add_transport_input(b"continue");
-            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], &mut [listener], Some(listener));
+            fb.run_n::<2>(&mut vec![0u8; 256 * 1024], 32, 512, &mut [listener], Some(listener));
         })
     }
 
@@ -526,7 +526,7 @@ mod test {
         let listener = SharedTestListener::default();
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let bootimg = read_test_data("zircon_fastboot_bootimg");
         set_next_boot_slot(&mut ops, slot);
         let LoadedVerifiedZircon { zbi_items, kernel, slot: booted_slot } =
@@ -571,7 +571,7 @@ mod test {
         let listener = SharedTestListener::default();
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let mut bootimg = read_test_data("zircon_fastboot_bootimg");
         bootimg[4096 + 64] = !bootimg[4096 + 64];
         let LoadedVerifiedZircon { zbi_items, kernel, .. } =
@@ -601,7 +601,7 @@ mod test {
         ops.avb_ops
             .rollbacks
             .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let bootimg = read_test_data("zircon_fastboot_bootimg");
         assert!(
             zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).is_err()
@@ -630,7 +630,7 @@ mod test {
         ops.avb_ops
             .rollbacks
             .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let bootimg = read_test_data("zircon_fastboot_bootimg");
         let LoadedVerifiedZircon { zbi_items, kernel, .. } =
             zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).unwrap();
@@ -661,7 +661,7 @@ mod test {
         ops.avb_ops
             .rollbacks
             .insert(TEST_ROLLBACK_INDEX_LOCATION, Ok(TEST_ROLLBACK_INDEX_VALUE + 1));
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let mut bootimg = read_test_data("zircon_fastboot_bootimg");
         let kernel_len = read_test_data("zircon_slotless.zbi").len();
         bootimg[4096 + kernel_len..].fill(0);
@@ -689,14 +689,14 @@ mod test {
     fn test_zircon_load_verify_fixup_slotless() {
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let (zbi_items, kernel) =
             zircon_load_verify_fixup(&mut ops, None, true, &mut load_buffer).unwrap();
 
         let expected_kernel = read_test_data(ZIRCON_SLOTLESS_ZBI_FILE);
 
         // Create ZBI Items without slot (mostly taken from make_expected_zbi_items_wo_avb)
-        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+        let mut expected_zbi_items = AlignedTestBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
         let mut items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
         items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
         append_zbi_file(&mut expected_zbi_items, FakeGblOps::TEST_BOOTLOADER_FILE_1);
@@ -715,7 +715,7 @@ mod test {
         let mut ops = create_gbl_ops(&storage);
         let zircon_a_zbi = read_test_data(ZIRCON_A_ZBI_FILE);
         // Allocate a buffer that is too small.
-        let mut load_buffer = AlignedBuffer::new(
+        let mut load_buffer = AlignedTestBuffer::new(
             zircon_a_zbi.len() + TEST_KERNEL_RESERVED_MEMORY_SIZE - 1,
             ZIRCON_KERNEL_ALIGNMENT,
         );
@@ -727,7 +727,7 @@ mod test {
     fn test_zircon_load_verify_abr_with_buffer_exhaust_retries() {
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
 
         for _ in 0..ABR_MAX_TRIES_REMAINING {
             let result = zircon_load_verify_abr_with_buffer(&mut ops, &mut load_buffer).unwrap();
@@ -746,7 +746,7 @@ mod test {
     fn test_zircon_load_verify_abr_with_buffer_legacy_naming() {
         let storage = create_storage_legacy_names();
         let mut ops = create_gbl_ops(&storage);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
 
         // Tests by exhausting all slots retries so it exercises all legacy name matching code
         // paths.
@@ -769,7 +769,7 @@ mod test {
         let mut ops = create_gbl_ops(&storage);
         // Ensure no bootloader files are present.
         ops.zbi_bootloader_files_buffer.fill(0);
-        let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
+        let mut load_buffer = AlignedTestBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
 
         let (zbi_items, kernel) =
             zircon_load_verify_fixup(&mut ops, Some(SlotIndex::A), true, &mut load_buffer).unwrap();
@@ -777,7 +777,7 @@ mod test {
         let expected_kernel = read_test_data(ZIRCON_A_ZBI_FILE);
 
         // Make ZBI items without bootloader (make_expected_zbi_items() as reference).
-        let mut expected_zbi_items = AlignedBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
+        let mut expected_zbi_items = AlignedTestBuffer::new(256 * 1024, ZBI_ALIGNMENT_USIZE);
         let mut items = ZbiContainer::new(&mut expected_zbi_items[..]).unwrap();
         items.extend(&ZbiContainer::parse(&expected_kernel[..]).unwrap()).unwrap();
         append_cmd_line(&mut expected_zbi_items, FakeGblOps::ADDED_ZBI_COMMANDLINE_CONTENTS);

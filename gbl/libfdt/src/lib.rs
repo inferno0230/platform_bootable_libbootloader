@@ -584,7 +584,7 @@ mod test {
     extern crate libc_deps_posix;
 
     use super::*;
-    use libtestutils::AlignedBuffer;
+    use libtestutils::AlignedTestBuffer;
 
     /// Checks to verify `overlay_*_by_path`/`overlay_*_by_reference` are successfully applied
     fn check_overlays_are_applied(fdt: &[u8]) {
@@ -853,7 +853,7 @@ mod test {
         let init = include_bytes!("../test/data/base.dtb").to_vec();
 
         const HEADER_SIZE: usize = size_of::<FdtHeader>();
-        let mut bytes = AlignedBuffer::new(HEADER_SIZE + 1, 8);
+        let mut bytes = AlignedTestBuffer::new(HEADER_SIZE + 1, 8);
 
         // Guaranteed not to be 8 bytes aligned.
         let unaligned = &mut bytes[1..];
@@ -1079,7 +1079,7 @@ mod test {
 
     #[test]
     fn test_create_fdt_from_empty() {
-        let mut dt_buf = AlignedBuffer::new(256, 8);
+        let mut dt_buf = AlignedTestBuffer::new(256, 8);
         let mut dt = Fdt::new_empty(&mut dt_buf[..]).unwrap();
 
         dt.find_node_offset("/").unwrap();

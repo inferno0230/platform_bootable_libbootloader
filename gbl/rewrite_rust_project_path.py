@@ -77,7 +77,7 @@ def traverse(obj: dict, arch: str):
         obj[key] = [os.path.realpath(d) for d in val]
         continue
       elif key == "cfg" and isinstance(val, list):
-        obj[key] = [o for o in val if o != "test"]
+        obj[key] = val
         continue
       elif key == "CARGO_CFG_TARGET_OS":
         obj[key] = "uefi"

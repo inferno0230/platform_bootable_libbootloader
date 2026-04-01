@@ -2422,6 +2422,7 @@ mod test {
         { $required:expr } => {
             struct EfiTestProtocol;
             impl protocol::MaybeVersioned for EfiTestProtocol {}
+
             struct TestProtocol;
 
             impl ProtocolInfo for TestProtocol /* NO DOCS */ {
@@ -2560,6 +2561,7 @@ mod test {
     fn test_protocol_default_required() {
         struct EfiTestProtocol;
         impl protocol::MaybeVersioned for EfiTestProtocol {}
+
         struct TestProtocol;
 
         impl ProtocolInfo for TestProtocol /* NO DOCS */ {
