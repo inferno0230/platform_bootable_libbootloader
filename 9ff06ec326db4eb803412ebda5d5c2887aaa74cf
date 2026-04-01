@@ -34,6 +34,24 @@
       "parentUuid": "d0eddbdb_6d1a8496",
       "revId": "9ff06ec326db4eb803412ebda5d5c2887aaa74cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d081965_3ab55620",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-01T07:36:44Z",
+      "side": 1,
+      "message": "I have the exact same debate about \"leave a link to README.md\" vs. \"repeat GEMINI.md and README.md\" when updating the \"build and test\" section previously.\n\nI ended up taking the \"repeat\" choice after consulting GEMINI. What I learned from GEMINI\u0027s claim is that.\n\n* Leaving links to documentations in GEMINI.md is usually not useful. If the requested task is not in the current memory context (loaded GEMINI.md), then GEMINI already knows how to scan for documentations in the source tree. Well established filenames like README / CONTRIBUTING.md are always looked first. This means leaving in-tree file links in GEMINI.md just waste tokens and provide little benefit.\n* Repeating can make gemini more reliable and \"snappy\". Like you said, linked files in GEMINI.md are loaded conditionally, and this conditional trigger can be sometimes unreliable or adds lag to user experience. Repeating important commands in GEMINI.md eliminates this lag for those common operations. Also helps keeping the loaded context small (token efficiency).",
+      "parentUuid": "2602cc23_7236534b",
+      "revId": "9ff06ec326db4eb803412ebda5d5c2887aaa74cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
