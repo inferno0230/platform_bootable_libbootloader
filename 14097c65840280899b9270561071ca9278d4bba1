@@ -52,6 +52,24 @@
       "parentUuid": "b72b9913_121cdf11",
       "revId": "14097c65840280899b9270561071ca9278d4bba1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b6953b_d60fc22b",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-01T12:16:23Z",
+      "side": 1,
+      "message": "\u003e However, FIT specification does allow embedded images\n\nYes, but it seems to me that we should not adopt this approach in Android. It is important for us to ensure that the metadata and the actual payloads remain separate. This separation is critical for executing AVB on the metadata independently, allowing us to then perform AVB only on the selected payloads (this is not done in libavb/GBL now, but we really want). This avoids the overhead of verifying everything when the device isn\u0027t using it. The \"embedded images\" feature fundamentally ruins this optimization.\n\n\u003e The change (4015307) LGTM.\n\nThanks, merging it then, so give it a try now.",
+      "parentUuid": "438f5e1f_8579931e",
+      "revId": "14097c65840280899b9270561071ca9278d4bba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
