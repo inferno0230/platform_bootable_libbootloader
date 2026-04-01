@@ -34,6 +34,24 @@
       "parentUuid": "e8bed36f_f06d69b3",
       "revId": "14097c65840280899b9270561071ca9278d4bba1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438f5e1f_8579931e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1956396
+      },
+      "writtenOn": "2026-04-01T06:30:09Z",
+      "side": 1,
+      "message": "External payloads should be able to meet the current requirement. The change (4015307) LGTM.\nHowever, FIT specification does allow embedded images. In case such requirement come up later, we might need to extend libfit to accommodate it.",
+      "parentUuid": "b72b9913_121cdf11",
+      "revId": "14097c65840280899b9270561071ca9278d4bba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
