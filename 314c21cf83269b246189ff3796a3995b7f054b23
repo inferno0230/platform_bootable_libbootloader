@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2e59ea_934d699c",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-08T12:19:03Z",
+      "side": 1,
+      "message": "I\u0027m curious—how did this work previously, and how did you encounter this issue? Did it just so happen that the PE offset was within 2 bytes, allowing it to work by chance?",
+      "revId": "314c21cf83269b246189ff3796a3995b7f054b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
