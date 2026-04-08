@@ -16,6 +16,24 @@
       "message": "I\u0027m curious—how did this work previously, and how did you encounter this issue? Did it just so happen that the PE offset was within 2 bytes, allowing it to work by chance?",
       "revId": "314c21cf83269b246189ff3796a3995b7f054b23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601d21d1_5f50e1ba",
+        "filename": "gbl/signtool/gblsigntool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-08T14:48:18Z",
+      "side": 1,
+      "message": "correct. The DOS header is small, and PE header usually comes immediately after DOS header, so `e_lfanew` is usually pretty small. In theory the linker *may* hide stuff between DOS and PE header, but most sane linkers don\u0027t.\n\nSo it just happens to work most of the time previously.",
+      "parentUuid": "0f2e59ea_934d699c",
+      "revId": "314c21cf83269b246189ff3796a3995b7f054b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
