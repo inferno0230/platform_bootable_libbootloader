@@ -740,6 +740,34 @@ impl<'a> BootServices<'a> {
             )
         })
     }
+
+    /// Wrapper of `EFI_BOOT_SERVICES.InstallConfigurationTable()`.
+    ///
+    /// # Args
+    ///
+    /// * `guid` - The GUID of the configuration table.
+    /// * `table` - The configuration table. The memory will be leaked after the call.
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - The configuration table was installed successfully.
+    /// * `Err(Error::InvalidInput)` - The configuration table is empty.
+    /// * `Err(_)` - For all other errors
+    pub fn install_configuration_table(&self, guid: &EfiGuid, table: Vec<u8>) -> Result<()> {
+        if table.is_empty() {
+            return Err(Error::InvalidInput);
+        }
+        // SAFETY:
+        // * `guid` is a valid pointer, outlives the call and is not retained.
+        // * `table` is a valid pointer with static lifetime after leak.
+        unsafe {
+            efi_call!(
+                self.boot_services.install_configuration_table,
+                guid as *const _,
+                table.leak() as *mut _ as _,
+            )
+        }
+    }
 }
 
 /// `RuntimeServices` provides methods for accessing various EFI_RUNTIME_SERVICES interfaces.
