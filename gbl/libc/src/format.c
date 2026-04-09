@@ -47,6 +47,7 @@
 
 #include <limits.h>
 #include <stdarg.h>
+#include <stdio.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -346,3 +347,40 @@ void gbl_printf(const char *fmt, va_list args) {
   gbl_printf_buffer(fmt, args, output_buffer, sizeof(output_buffer));
   gbl_print_string(output_buffer);
 }
+
+int vsnprintf(char *str, size_t size, const char *format, va_list ap) {
+  gbl_printf_buffer(format, ap, str, size);
+  return -1;
+}
+
+int snprintf(char *str, size_t size, const char *format, ...) {
+  va_list ap;
+  va_start(ap, format);
+  int ret = vsnprintf(str, size, format, ap);
+  va_end(ap);
+  return ret;
+}
+
+FILE *fopen(const char *path, const char *mode) { return NULL; }
+int fclose(FILE *fp) { return -1; }
+size_t fread(void *ptr, size_t size, size_t nmemb, FILE *stream) { return 0; }
+size_t fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream) { return 0; }
+int fseek(FILE *stream, long offset, int whence) { return -1; }
+long ftell(FILE *stream) { return -1; }
+int feof(FILE *stream) { return 0; }
+int ferror(FILE *stream) { return 0; }
+int fflush(FILE *stream) { return -1; }
+char *fgets(char *s, int size, FILE *stream) { return NULL; }
+int fputs(const char *str, FILE *stream) { return -1; }
+int remove(const char *filename) { return -1; }
+
+FILE *stdin = (FILE*)1;
+FILE *stdout = (FILE*)2;
+FILE *stderr = (FILE*)3;
+
+int fprintf(FILE *stream, const char *format, ...) { return -1; }
+int vasprintf(char **strp, const char *fmt, va_list ap) { return -1; }
+int vsscanf(const char *str, const char *format, va_list ap) { return -1; }
+int sscanf(const char *str, const char *format, ...) { return -1; }
+char *strerror(int errnum) { return "unknown"; }
+void perror(const char *s) {}
