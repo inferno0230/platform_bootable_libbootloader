@@ -22,6 +22,30 @@
       },
       "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f23c43_e595d171",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-09T19:01:29Z",
+      "side": 0,
+      "message": "yea i thought they were similar and not necessary. I can add them back though if we think its valuable information.",
+      "parentUuid": "51de2ee7_a7a115dc",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
