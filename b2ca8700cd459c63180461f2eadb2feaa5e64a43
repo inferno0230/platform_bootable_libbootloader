@@ -46,6 +46,30 @@
       },
       "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec27f10_16f7fcee",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-09T19:08:07Z",
+      "side": 0,
+      "message": "Acknowledged. Personally I don\u0027t mind sounding redundant so that reader don\u0027t have to guess or speculate. But no strong opinion here.",
+      "parentUuid": "80f23c43_e595d171",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
