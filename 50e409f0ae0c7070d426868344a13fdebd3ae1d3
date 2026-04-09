@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f44eee_f960ed0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-09T19:56:16Z",
+      "side": 1,
+      "message": "I thought you had a good point about keeping more info in the docs as opposed to less. I added them back in with a little wording.",
+      "revId": "50e409f0ae0c7070d426868344a13fdebd3ae1d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
