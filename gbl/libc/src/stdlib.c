@@ -59,6 +59,8 @@ void qsort(void *base, size_t nmemb, size_t size,
 
 int errno = 0;
 
+
+#ifndef __linux__
 char *setlocale(int category, const char *locale) {
     return NULL;
 }
@@ -92,14 +94,10 @@ long long strtoll_l(const char *nptr, char **endptr, int base, locale_t loc) { r
 unsigned long long strtoull_l(const char *nptr, char **endptr, int base, locale_t loc) { return 0; }
 long double strtold_l(const char *nptr, char **endptr, locale_t loc) { return 0.0L; }
 
-#include <nl_types.h>
-
 nl_catd catopen(const char* name, int oflag) { return (nl_catd)-1; }
 char* catgets(nl_catd catd, int set_id, int msg_id, const char* s) { return (char*)s; }
 int catclose(nl_catd catd) { return -1; }
 
-void *malloc(size_t size) { return NULL; }
-void *realloc(void *ptr, size_t size) { return NULL; }
-void free(void *ptr) {}
 int getentropy(void *buffer, size_t length) { return -1; }
 char *getenv(const char *name) { return NULL; }
+#endif

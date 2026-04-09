@@ -16,6 +16,21 @@
 
 #include <ctype.h>
 
+#undef isalnum
+#undef isalpha
+#undef isblank
+#undef iscntrl
+#undef isdigit
+#undef isgraph
+#undef islower
+#undef isprint
+#undef ispunct
+#undef isspace
+#undef isupper
+#undef isxdigit
+#undef tolower
+#undef toupper
+
 int isalnum(int c) { return isalpha(c) || isdigit(c); }
 int isalpha(int c) { return islower(c) || isupper(c); }
 int isblank(int c) { return c == ' ' || c == '\t'; }

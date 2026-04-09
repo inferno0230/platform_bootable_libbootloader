@@ -22,18 +22,19 @@ use core::ffi::{c_char, CStr};
 ///
 /// # Safety:
 ///
-/// * `s` must be a valid null-terminated C string.
+/// * \`s\` must be a valid null-terminated C string.
 #[no_mangle]
 pub unsafe extern "C" fn gbl_print_string(s: *const c_char) {
     if s.is_null() {
         return;
     }
-    // SAFETY: `s` must be a valid nul-terminated C string.
+    // SAFETY: \`s\` must be a valid nul-terminated C string.
     let cstr = unsafe { CStr::from_ptr(s) };
 
     // Safety:
-    // * `gbl_print` is expected to be statically linked and expected
+    // * \`gbl_print\` is expected to be statically linked and expected
     // core::fmt::Display compatible types.
+    #[allow(unused_unsafe)]
     unsafe {
         gbl_print(&cstr.to_string_lossy());
     }

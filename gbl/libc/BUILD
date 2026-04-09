@@ -35,6 +35,7 @@ rust_library(
 
 rust_test(
     name = "libc_test",
+    deps = [":libc_deps_posix"],
     crate = ":libc",
     rustc_flags = ANDROID_RUST_LINTS,
 )
