@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c4f76a_2009c68f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-09T06:22:42Z",
+      "side": 1,
+      "message": "@dimorinny@google.com Ping for CR-vote",
+      "revId": "0de27b92dddb4198cc78f37508dfdf7f9723312b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
