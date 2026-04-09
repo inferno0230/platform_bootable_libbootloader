@@ -132,6 +132,7 @@ new_local_repository(
     path = "external/rust/android-crates-io/crates/tinyjson",
 )
 
+
 internal_deps = use_extension("@rules_rust//rust/private:internal_extensions.bzl", "i")
 
 override_repo(internal_deps, "rules_rust_tinyjson")

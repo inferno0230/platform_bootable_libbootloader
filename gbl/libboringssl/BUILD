@@ -13,7 +13,9 @@
 # limitations under the License.
 
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
+load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
 load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@rules_rust_bindgen//:defs.bzl", "rust_bindgen")
 
 package(
     default_applicable_licenses = ["@gbl//licensing:gbl_license"],
@@ -24,11 +26,60 @@ exports_files(glob(["**/*"]))
 
 rust_library(
     name = "sysdeps",
-    srcs = glob(["**/*.rs"]),
+    srcs = ["src/lib.rs"],
     crate_name = "boringssl_sysdeps",
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
         "@gbl//libc",
+    ],
+)
+
+link_static_cc_library(
+    name = "libcrypto_c_baremetal_static",
+    cc_library = "@boringssl//:crypto_baremetal",
+)
+
+rust_bindgen(
+    name = "bssl_sys_bindgen",
+    bindgen_flags = [
+        "--use-core",
+        "--raw-line=#![no_std]",
+        "--ctypes-prefix=core::ffi",
+    ],
+    cc_lib = "@boringssl//:crypto_baremetal",
+    clang_flags = [
+        "-Iexternal/boringssl/src/include",
+    ],
+    header = "@boringssl//:src/rust/bssl-sys/wrapper.h",
+)
+
+rust_library(
+    name = "bssl-sys-raw",
+    srcs = [":bssl_sys_bindgen"],
+    crate_name = "bssl_sys_raw",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+)
+
+rust_library(
+    name = "bssl-sys",
+    srcs = ["src/bssl_sys.rs"],
+    crate_name = "bssl_sys",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        ":bssl-sys-raw",
+    ],
+)
+
+rust_library(
+    name = "bssl-crypto",
+    srcs = ["@boringssl//:rust_bssl_crypto_sources"],
+    crate_name = "bssl_crypto",
+    edition = "2021",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        ":bssl-sys",
     ],
 )
