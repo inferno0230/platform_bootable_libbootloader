@@ -18,11 +18,13 @@
 #![no_main]
 
 use efi::{efi_println, initialize, EfiAllocator};
-use efi_types::{EfiHandle, EfiSystemTable};
+use efi_types::{EfiHandle, EfiSystemTable, EFI_DTB_TABLE_GUID};
 
 #[unsafe(no_mangle)]
 #[global_allocator]
 static mut EFI_GLOBAL_ALLOCATOR: EfiAllocator = EfiAllocator::new();
+
+extern crate alloc;
 
 /// Pull in the sysdeps required by libavb so the linker can find them.
 extern crate avb_sysdeps;
@@ -43,6 +45,18 @@ pub unsafe extern "C" fn efi_main(image_handle: EfiHandle, systab_ptr: *mut EfiS
         return;
     };
     efi_println!(entry, "Launcher started");
+    semihosting::println!("Semihosting enabled.");
+
+    let mut file = semihosting::File::open(c"fdt.dtb", semihosting::OpenMode::ReadBinary).unwrap();
+    let file_len = file.len().unwrap();
+    let mut fdt_buffer = alloc::vec![0u8; file_len];
+    let read_size = file.read(&mut fdt_buffer).unwrap();
+    semihosting::println!("Loaded FDT with {} bytes", read_size);
+    entry
+        .system_table()
+        .boot_services()
+        .install_configuration_table(&EFI_DTB_TABLE_GUID, fdt_buffer)
+        .unwrap();
     // TODO(b/499359597): Mock EFI protocols and launch GBL.
     entry.system_table().runtime_services().shutdown().unwrap();
 }

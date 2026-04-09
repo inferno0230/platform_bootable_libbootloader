@@ -740,6 +740,20 @@ impl<'a> BootServices<'a> {
             )
         })
     }
+
+    /// Wrapper of `EFI_BOOT_SERVICES.InstallConfigurationTable()`.
+    pub fn install_configuration_table(&self, guid: &EfiGuid, table: Vec<u8>) -> Result<()> {
+        // SAFETY:
+        // * `guid` is a valid pointer, outlives the call and is not retained.
+        // * `table` is a valid pointer with static lifetime after leak.
+        unsafe {
+            efi_call!(
+                self.boot_services.install_configuration_table,
+                guid as *const _,
+                table.leak() as *mut _ as _,
+            )
+        }
+    }
 }
 
 /// `RuntimeServices` provides methods for accessing various EFI_RUNTIME_SERVICES interfaces.

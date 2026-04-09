@@ -79,3 +79,7 @@ macro_rules! flag_impls {
 
 flag_impls!(EfiMemoryAttribute);
 flag_impls!(GblEfiPartitionBufferFlag);
+
+/// The GUID for the EFI DTB table.
+pub const EFI_DTB_TABLE_GUID: EfiGuid =
+    EfiGuid::new(0xb1b621d5, 0xf19c, 0x41a5, [0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0]);

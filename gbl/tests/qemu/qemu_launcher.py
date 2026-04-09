@@ -58,27 +58,33 @@ def launch_qemu(args):
     shutil.copyfile(args.efi, esp_part_dir / "bootaa64.efi")
     # Make sure a log file always eixsts
     (test_dir / "console.log").write_text("")
+
+    cmd_args = [qemu, "-nographic", "-cpu", "max"]
+    cmd_args += ["-m", "256M"]  # 256mb is minimum requirement by edk2
+    # Skips the 5 seconds delay spent waiting for user input in the boot menu
+    cmd_args += ["-boot", "menu=on,splash-time=0"]
+    # EDK2 firmware
+    cmd_args += ["-bios", bios]
+    # ESP partition
+    cmd_args += ["-drive", "format=raw,file=fat:rw:esp"]
+    # Re-direct all sources of serial log to a log file
+    cmd_args += ["-serial", "chardev:console"]
+    cmd_args += ["-monitor", "chardev:console"]
+    cmd_args += ["-semihosting"]
+    cmd_args += ["-semihosting-config", "chardev=console"]
+    cmd_args += [
+        "-chardev",
+        "socket,id=console,path=con_in.sock,server=on,wait=off,mux=on,logfile=console.log",
+    ]
+
+    # Generate FDT
+    cmd_args_dumpdtb = cmd_args + ["-machine", "virt,dumpdtb=fdt.dtb"]
+    subprocess.run(cmd_args_dumpdtb, check=True, cwd=test_dir, env=env)
+    os.system(f"ls -lh {test_dir / 'fdt.dtb'}")
     failed = False
     try:
-      cmd_args = [qemu, "-nographic", "-machine", "virt", "-cpu", "max"]
-      cmd_args += ["-m", "256M"]  # 256mb is minimum requirement by edk2
-      # Skips the 5 seconds delay spent waiting for user input in the boot menu
-      cmd_args += ["-boot", "menu=on,splash-time=0"]
-      # EDK2 firmware
-      cmd_args += ["-bios", bios]
-      # ESP partition
-      cmd_args += ["-drive", "format=raw,file=fat:rw:esp"]
-      # Re-direct all sources of serial log to a log file
-      cmd_args += ["-serial", "chardev:console"]
-      cmd_args += ["-monitor", "chardev:console"]
-      cmd_args += ["-semihosting"]
-      cmd_args += ["-semihosting-config", "chardev=console"]
-      cmd_args += [
-          "-chardev",
-          "socket,id=console,path=con_in.sock,server=on,wait=off,mux=on,logfile=console.log",
-      ]
       subprocess.run(
-          cmd_args,
+          cmd_args + ["-machine", "virt"],
           timeout=args.timeout,
           check=True,
           stderr=subprocess.STDOUT,
