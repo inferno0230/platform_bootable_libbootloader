@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <locale.h>
+#include <nl_types.h>
 
 void *bsearch(const void *key, const void *base, size_t nmemb, size_t size,
               int (*compar)(const void *, const void *)) {
@@ -60,7 +61,7 @@ void qsort(void *base, size_t nmemb, size_t size,
 int errno = 0;
 
 
-#ifndef __linux__
+#ifdef __GBL_LIBC_STUBS__
 char *setlocale(int category, const char *locale) {
     return NULL;
 }
@@ -100,4 +101,26 @@ int catclose(nl_catd catd) { return -1; }
 
 int getentropy(void *buffer, size_t length) { return -1; }
 char *getenv(const char *name) { return NULL; }
+#endif
+
+#ifdef __GBL_LIBC_STUBS__
+extern void *gbl_malloc(size_t request_size, size_t alignment);
+extern void gbl_free(void *ptr, size_t alignment);
+void *malloc(size_t size) { return gbl_malloc(size, 8); }
+void free(void *ptr) { gbl_free(ptr, 8); }
+void *realloc(void *ptr, size_t size) {
+    if (!ptr) return malloc(size);
+    if (!size) { free(ptr); return NULL; }
+    extern void *memcpy(void *dest, const void *src, size_t n);
+    size_t *s_ptr = (size_t*)ptr;
+    size_t offset = s_ptr[-1];
+    size_t total_size = s_ptr[-2];
+    void *new_ptr = malloc(size);
+    if (new_ptr) {
+        size_t old_usable = total_size - offset;
+        memcpy(new_ptr, ptr, size < old_usable ? size : old_usable);
+        free(ptr);
+    }
+    return new_ptr;
+}
 #endif

@@ -30,10 +30,18 @@ cc_library(
 
 cc_library(
     name = "aarch64_cache_helper",
-    srcs = [
-        "disable_cache_mmu.S",
-        "@arm_trusted_firmware//:lib/aarch64/cache_helpers.S",
-    ],
+    target_compatible_with = ["@platforms//cpu:aarch64"],
+    srcs = select({
+        "@gbl//toolchain:gbl_rust_uefi_aarch64": [
+            "disable_cache_mmu.S",
+            "@arm_trusted_firmware//:lib/aarch64/cache_helpers.S",
+        ],
+        "@gbl//toolchain:gbl_rust_uefi_aarch64_debug": [
+            "disable_cache_mmu.S",
+            "@arm_trusted_firmware//:lib/aarch64/cache_helpers.S",
+        ],
+        "//conditions:default": [],
+    }),
     hdrs = ["@arm_trusted_firmware//:include/arch/aarch64/asm_macros.S"],
     defines = ["__ASSEMBLER__"],
     deps = [

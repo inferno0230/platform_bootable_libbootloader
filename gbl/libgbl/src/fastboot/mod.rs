@@ -856,9 +856,9 @@ where
         let (ramdisk, fdt, kernel, _) =
             android_load_verify_fixup(&mut ramboot_ops, slot, false, boot_buffer)?;
         self.result.loaded_image_info = LoadedImageInfo::Android {
-            ramdisk: ramdisk.as_ptr_range(),
-            fdt: fdt.as_ptr_range(),
-            kernel: kernel.as_ptr_range(),
+            ramdisk: (ramdisk as &[u8]).as_ptr_range(),
+            fdt: (fdt as &[u8]).as_ptr_range(),
+            kernel: (kernel as &[u8]).as_ptr_range(),
         };
         resp.send_formatted_info(|f| {
             write!(f, "Boot image as Android slot {}", slot.suffix.as_char()).unwrap()
@@ -888,7 +888,7 @@ where
             zircon_load_verify_abr_with_buffer(&mut ramboot_ops, load_buffer)?;
         self.result.loaded_image_info = LoadedImageInfo::Fuchsia {
             zbi_items: zbi_items.as_ptr_range(),
-            kernel: kernel.as_ptr_range(),
+            kernel: (kernel as &[u8]).as_ptr_range(),
             slot,
         };
         resp.send_formatted_info(|f| {

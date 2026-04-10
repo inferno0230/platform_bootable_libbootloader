@@ -96,7 +96,7 @@ cc_test(
         "@boringssl//:crypto_baremetal",
         "@gbl//libavb:sysdeps",
         "@gbl//libboringssl:sysdeps",
-        "@gbl//libc:libc_deps_posix",
+        
         "@gbl//libefi_types:efi_c_headers",
         "@googletest//:gtest_main",
     ],

@@ -77,6 +77,10 @@ cc_library(
 
 cc_library(
     name = "libc_c",
+    copts = select({
+        "@platforms//os:linux": [],
+        "//conditions:default": ["-D__GBL_LIBC_STUBS__"],
+    }),
     srcs = [
         "src/format.c",
         "src/ctype.c",

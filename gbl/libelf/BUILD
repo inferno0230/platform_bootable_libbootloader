@@ -39,7 +39,7 @@ cc_library(
 )
 
 cc_test(
-    name = "relocation_test",
+    name = "relocation_test_custom",
     size = "small",
     srcs = ["relocation_test.cpp"],
     target_compatible_with = [

@@ -115,7 +115,6 @@ rust_test(
         "@gbl//libasync:cyclic_executor",
         "@gbl//libavb:sysdeps",
         "@gbl//libboringssl:sysdeps",
-        "@gbl//libc:libc_deps_posix",
         "@gbl//libutils:libtestutils",
         "@spin",
         "@static_assertions",

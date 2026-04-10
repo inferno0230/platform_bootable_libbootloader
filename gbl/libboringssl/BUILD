@@ -47,11 +47,12 @@ rust_bindgen(
         "--raw-line=#![no_std]",
         "--ctypes-prefix=core::ffi",
     ],
-    cc_lib = "@boringssl//:crypto_baremetal",
+    cc_lib = "@boringssl//src:crypto_baremetal",
     clang_flags = [
         "-Iexternal/boringssl/src/include",
+        "-Iexternal/boringssl/src",
     ],
-    header = "@boringssl//:src/rust/bssl-sys/wrapper.h",
+    header = "@boringssl//src:rust/bssl-sys/wrapper.h",
 )
 
 rust_library(
