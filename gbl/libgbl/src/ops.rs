@@ -1187,6 +1187,9 @@ pub(crate) mod test {
         /// For return by `Self::avb_read_device_status` in case `avb_device_status_error` is None
         pub avb_device_status: AvbDeviceStatus,
 
+        /// For return by `Self::fastboot_read_lock_state`
+        pub fastboot_lock_state: Option<LockState>,
+
         /// For return by `Self::avb_validate_vbmeta_public_key`
         pub avb_key_validation_status: Option<AvbIoResult<KeyValidationStatus>>,
 
@@ -1705,6 +1708,10 @@ pub(crate) mod test {
         }
 
         fn fastboot_read_lock_state(&mut self, lock_type: LockType) -> Result<LockState, Error> {
+            if let Some(state) = self.fastboot_lock_state {
+                return Ok(state);
+            }
+
             let status = self.avb_read_device_status()?;
 
             let unlocked = match lock_type {
