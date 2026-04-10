@@ -1232,6 +1232,10 @@ pub(crate) mod test {
         /// Tracks the number of times `Self::factory_data_reset` is called, or returns the error.
         pub factory_data_reset_count: DefaultOk<usize, Error>,
 
+        /// Custom handler for `avb_read_device_status`
+        pub avb_read_device_status_handler:
+            Option<&'a mut dyn FnMut() -> AvbIoResult<AvbDeviceStatus>>,
+
         /// For return by `Self::avb_validate_vbmeta_public_key`
         pub avb_key_validation_status: Option<AvbIoResult<KeyValidationStatus>>,
 
@@ -1486,6 +1490,9 @@ pub(crate) mod test {
         }
 
         fn avb_read_device_status(&mut self) -> AvbIoResult<AvbDeviceStatus> {
+            if let Some(ref mut f) = self.avb_read_device_status_handler {
+                return (*f)();
+            }
             self.avb_device_status.0.clone()
         }
 

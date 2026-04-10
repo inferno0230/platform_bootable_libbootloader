@@ -36,6 +36,21 @@ The following variables are used to construct targets across various commands:
 - `<size>` (Optional): A 64-bit integer that defaults to the rest of the
   partition after `offset` if not given.
 
+## Lock Policy
+
+To ensure device security, GBL Fastboot enforces that most data modification and
+extraction commands are only available when the device is **unlocked**:
+
+- `fastboot flash`: Requires the device to be unlocked for all partitions and raw disk access.
+- `fastboot erase`: Requires the device to be unlocked for all partitions and raw disk access.
+- `fastboot fetch`: Requires the device to be unlocked for all partitions and raw disk access.
+- `fastboot boot`: Requires the device to be unlocked.
+- `fastboot flashing lock_critical`: Requires the device to be unlocked.
+- `fastboot flashing unlock_critical`: Requires the device to be unlocked.
+
+Attempts to run these commands on a locked device will result in a
+`FAILDevice is not unlocked` error.
+
 ## The Partition Argument
 
 Fastboot commands such as `fastboot flash`, `fastboot fetch` and
@@ -82,7 +97,8 @@ the supported syntaxes for the partition name argument in fastboot.
   omitting the partition name is only supported for the `fastboot fetch` command,
   and additionally requires the device's bootloader to be unlocked. On development
   builds (`gbl_dev`), omitting the partition name to access the raw block device is
-  fully permitted for `fetch`, `flash`, and `erase` operations regardless of lock state.
+  permitted for `fetch`, `flash`, and `erase` operations, but `flash` and `erase`
+  may require the critical lock if critical partitions are defined.
 
   ```
   /[<storage_id>]
@@ -209,8 +225,9 @@ $ cat zircon_a.zbi vbmeta_a > zircon_fastboot.img
 $ fastboot boot zircon_fastboot.img
 ```
 
-Note: In unlocked mode, it's possible to omit the vbmeta image. Verification
-will fail as expected, but boot will proceed since it is unlocked.
+Note: The `boot` command requires the device to be unlocked. In unlocked mode,
+it's possible to omit the vbmeta image. Verification will fail as expected, but
+boot will proceed since it is unlocked.
 
 ## Pause in Fastboot after Loading OS
 
