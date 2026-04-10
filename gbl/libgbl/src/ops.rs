@@ -1171,6 +1171,8 @@ pub(crate) mod test {
         /// For return by `Self::avb_read_device_status` in case `avb_device_status_error` is None
         pub avb_device_status: AvbDeviceStatus,
 
+
+
         /// For return by `Self::avb_validate_vbmeta_public_key`
         pub avb_key_validation_status: Option<AvbIoResult<KeyValidationStatus>>,
 
@@ -1687,6 +1689,8 @@ pub(crate) mod test {
 
             Ok(())
         }
+
+
 
         fn fastboot_get_unlock_ability(&mut self) -> Result<Unlockability, Error> {
             Ok(self
