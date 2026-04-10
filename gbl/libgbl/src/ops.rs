@@ -1221,6 +1221,10 @@ pub(crate) mod test {
         /// For return by `Self::avb_read_device_status`
         pub avb_device_status: DefaultOk<AvbDeviceStatus, AvbIoError>,
 
+        /// Custom handler for `avb_read_device_status`
+        pub avb_read_device_status_handler:
+            Option<&'a mut dyn FnMut() -> AvbIoResult<AvbDeviceStatus>>,
+
         /// For return by `Self::avb_validate_vbmeta_public_key`
         pub avb_key_validation_status: Option<AvbIoResult<KeyValidationStatus>>,
 
@@ -1475,6 +1479,9 @@ pub(crate) mod test {
         }
 
         fn avb_read_device_status(&mut self) -> AvbIoResult<AvbDeviceStatus> {
+            if let Some(ref mut f) = self.avb_read_device_status_handler {
+                return (*f)();
+            }
             self.avb_device_status.0.clone()
         }
 
