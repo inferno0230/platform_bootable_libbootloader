@@ -19,14 +19,11 @@
 //! it's available.
 
 #[cfg(target_os = "uefi")]
-#[cfg(target_os = "uefi")]
 use crate::efi_try_print;
-#[cfg(target_os = "uefi")]
 #[cfg(target_os = "uefi")]
 use liberror::Result;
 
 /// EFI framework-based print implementation required by GBL `libc`.
-#[cfg(target_os = "uefi")]
 #[cfg(target_os = "uefi")]
 #[no_mangle]
 pub extern "Rust" fn gbl_print(s: &dyn core::fmt::Display) {

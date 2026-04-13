@@ -581,9 +581,8 @@ impl<T: AsRef<[u8]>> AsRef<[u8]> for Fdt<T> {
 
 #[cfg(test)]
 mod test {
-    
-
     use super::*;
+
     use libtestutils::AlignedBuffer;
 
     /// Checks to verify `overlay_*_by_path`/`overlay_*_by_reference` are successfully applied

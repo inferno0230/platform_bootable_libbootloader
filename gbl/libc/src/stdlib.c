@@ -60,7 +60,6 @@ void qsort(void *base, size_t nmemb, size_t size,
 
 int errno = 0;
 
-
 #ifdef __GBL_LIBC_STUBS__
 char *setlocale(int category, const char *locale) {
     return NULL;
@@ -101,9 +100,7 @@ int catclose(nl_catd catd) { return -1; }
 
 int getentropy(void *buffer, size_t length) { return -1; }
 char *getenv(const char *name) { return NULL; }
-#endif
 
-#ifdef __GBL_LIBC_STUBS__
 extern void *gbl_malloc(size_t request_size, size_t alignment);
 extern void gbl_free(void *ptr, size_t alignment);
 void *malloc(size_t size) { return gbl_malloc(size, 8); }

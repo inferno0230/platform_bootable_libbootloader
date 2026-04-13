@@ -361,7 +361,6 @@ int snprintf(char *str, size_t size, const char *format, ...) {
   return ret;
 }
 
-
 #ifdef __GBL_LIBC_STUBS__
 FILE *stdin = (FILE*)1;
 FILE *stdout = (FILE*)2;
@@ -386,9 +385,6 @@ int fflush(FILE *stream) { return -1; }
 char *fgets(char *s, int size, FILE *stream) { return NULL; }
 int fputs(const char *str, FILE *stream) { return -1; }
 int remove(const char *filename) { return -1; }
-#endif
-
-#ifdef __GBL_LIBC_STUBS__
 int puts(const char *s) { return -1; }
 #endif
 

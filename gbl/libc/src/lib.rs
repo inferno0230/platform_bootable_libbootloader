@@ -50,8 +50,6 @@ extern "C" {
 
 // Linking the platform-specific functionality expected to be provided by the
 // library/app, which includes the GBL `libc`.
-#[cfg(not(test))]
-
 #[cfg(test)]
 #[no_mangle]
 extern "Rust" fn gbl_print(d: &dyn core::fmt::Display) {
