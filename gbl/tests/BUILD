@@ -42,7 +42,7 @@ build_and_run_tests(
         "@gbl//libasync:libasync_test",
         "@gbl//libbootimg:libbootimg_test",
         "@gbl//libbootparams:test",
-
+        "@gbl//libc:libc_c_test",
         "@gbl//libc:libc_test",
         "@gbl//libdttable:libdttable_test",
         "@gbl//libefi:efi_avb_test",
@@ -51,7 +51,7 @@ build_and_run_tests(
         "@gbl//libefi:mocks_test",
         "@gbl//libefi_types:gbl_protocols_license_test",
         "@gbl//libefi_types:libefi_types_test",
-
+        "@gbl//libelf:relocation_test_custom",
         "@gbl//liberror:liberror_test",
         "@gbl//libfastboot:libfastboot_test",
         "@gbl//libfdt:libfdt_test",

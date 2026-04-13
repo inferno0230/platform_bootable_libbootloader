@@ -23,7 +23,7 @@ use core::ffi::{c_char, CStr};
 ///
 /// * `s` must be a valid null-terminated C string.
 #[no_mangle]
-pub unsafe extern "C" fn gbl_print_rust(s: *const c_char) {
+pub unsafe extern "C" fn gbl_print_string(s: *const c_char) {
     if s.is_null() {
         return;
     }

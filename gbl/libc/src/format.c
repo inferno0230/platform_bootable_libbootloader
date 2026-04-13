@@ -387,9 +387,3 @@ int fputs(const char *str, FILE *stream) { return -1; }
 int remove(const char *filename) { return -1; }
 int puts(const char *s) { return -1; }
 #endif
-
-// Implementation of gbl_print_string in C to ensure linker finds it
-extern void gbl_print_rust(const char *s);
-void gbl_print_string(const char *s) {
-    gbl_print_rust(s);
-}

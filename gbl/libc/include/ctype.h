@@ -32,7 +32,6 @@ int isprint(int c);
 int ispunct(int c);
 int isspace(int c);
 int isupper(int c);
-int xdigit(int c);
 int isxdigit(int c);
 
 int tolower(int c);

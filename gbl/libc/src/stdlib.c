@@ -16,6 +16,7 @@
 
 #include <stdlib.h>
 #include <stddef.h>
+#include <string.h>
 #include <locale.h>
 #include <nl_types.h>
 
@@ -108,7 +109,6 @@ void free(void *ptr) { gbl_free(ptr, 8); }
 void *realloc(void *ptr, size_t size) {
     if (!ptr) return malloc(size);
     if (!size) { free(ptr); return NULL; }
-    extern void *memcpy(void *dest, const void *src, size_t n);
     size_t *s_ptr = (size_t*)ptr;
     size_t offset = s_ptr[-1];
     size_t total_size = s_ptr[-2];

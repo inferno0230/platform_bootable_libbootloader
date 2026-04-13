@@ -33,7 +33,6 @@ char *strchr(const char *str, int c);
 size_t strnlen(const char *s, size_t maxlen);
 int strcmp(const char *s1, const char *s2);
 int strncmp(const char *s1, const char *s2, size_t n);
-unsigned long int strtoul(const char *s, char **endptr, int base);
 char *strerror(int errnum);
 
 __END_DECLS
