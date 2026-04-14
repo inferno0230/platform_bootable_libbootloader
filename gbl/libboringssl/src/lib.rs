@@ -18,22 +18,7 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::ffi::{c_char, c_int, c_uint, c_void};
-use libc::{abort, gbl_free, gbl_malloc, memcmp, memset};
-
-/// int CRYPTO_memcmp(const void *a, const void *b, size_t len);
-///
-/// Safety
-///
-/// `src1` and `src2` must each be non‑null and point to memory blocks of at least `n` bytes.
-#[no_mangle]
-pub unsafe extern "C" fn CRYPTO_memcmp(
-    src1: *const c_void,
-    src2: *const c_void,
-    n: usize,
-) -> c_int {
-    // SAFETY: GBL libc implementation calls are compatible with libc counterparts
-    unsafe { memcmp(src1, src2, n) }
-}
+use libc::{abort, gbl_free, gbl_malloc};
 
 /// void *OPENSSL_malloc(size_t size);
 ///
@@ -55,20 +40,6 @@ pub unsafe extern "C" fn OPENSSL_malloc(size: usize) -> *mut c_void {
 pub unsafe extern "C" fn OPENSSL_free(ptr: *mut c_void) {
     // SAFETY: GBL libc implementation calls are compatible with libc counterparts
     unsafe { gbl_free(ptr, 8) }
-}
-
-/// void OPENSSL_cleanse(void *ptr, size_t len);
-///
-/// BoringSSL provides this in crypto/mem.cc, which is complex to compile for a no_std
-/// MSVC clang target. We implement it at the GBL sysdeps level instead.
-///
-/// Safety
-///
-/// `dest` must be non-null and point to a writable memory region of at least `n` bytes.
-#[no_mangle]
-pub unsafe extern "C" fn OPENSSL_cleanse(dest: *mut c_void, n: usize) {
-    // SAFETY: GBL libc implementation calls are compatible with libc counterparts
-    unsafe { memset(dest, 0, n) };
 }
 
 /// int RAND_bytes(uint8_t *buf, size_t len);
