@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db685081_028dc603",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-14T19:18:25Z",
+      "side": 1,
+      "message": "This one is a bit awkward as it might allow usage like this:\n\n1. `fastboot flashing unlock`\n2. `fastboot flashing unlock-critical`\n3. `fastboot flashing lock`\n4. `fastboot flashing lock-critical` \u003c-- oops, this fails, now we can\u0027t lock-critical\n\nOur docs do allow this:\n\n\u003e Note: The DEVICE and CRITICAL locks are independent, i.e. a device does not need to prevent (DEVICE \u003d\u003d locked, CRITICAL \u003d\u003d unlocked). However, the CRITICAL lock has no effect in this state since the DEVICE lock prohibits fastboot access to all partitions anyway.\n\nwhich I think is technically accurate, but it feels awkward from a usability perspective. Probably not something we need to solve in this CL, but maybe add a comment here calling out the issue in case we want to revisit.",
+      "range": {
+        "startLine": 1395,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 9
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c62c20_bb85988a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-14T19:18:25Z",
+      "side": 1,
+      "message": "nit: could this be `part.is_some()`, or is there a use case where we expect `part` might be `Some(\"\")` that we need to handle?",
+      "range": {
+        "startLine": 2233,
+        "startChar": 11,
+        "endLine": 2233,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3ea224c8_ef0b0bd5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 2233,
+                "startChar": 0,
+                "endLine": 2234,
+                "endChar": 0
+              },
+              "replacement": "        if part.is_some() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90b090b_bed7b7ea",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-14T19:18:25Z",
+      "side": 1,
+      "message": "optional: it may help readability to extract this string to a constant for self-documentation, so it\u0027s clear that this test is comparing against e.g. `DEVICE_NOT_UNLOCKED_ERROR`",
+      "range": {
+        "startLine": 2238,
+        "startChar": 16,
+        "endLine": 2238,
+        "endChar": 40
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

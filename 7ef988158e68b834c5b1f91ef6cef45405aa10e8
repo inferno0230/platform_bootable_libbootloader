@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f311d09d_2c94f873",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-14T19:18:25Z",
+      "side": 0,
+      "message": "After looking over the ddocs, I think this is OK on prod builds, with the caveat that we should restrict raw-disk flash behind the critical lock rather than the normal lock.\n\nThe reason is that the intent of the critical lock is footgun-protection, to guarantee that as long as you remain critically locked you won\u0027t brick your device (from fastboot at least). Once you critically-unlock, all bets are off. However, with raw disk writes, it would be *very* easy to accidentally overwrite the bootloader or some other critical partition and brick your device.\n\nWould it be feasible to restrict raw-disk modifications to critically-unlocked? (Or potentially just restrict all raw-disk API to critically-unlocked)",
+      "range": {
+        "startLine": 668,
+        "startChar": 11,
+        "endLine": 668,
+        "endChar": 59
+      },
+      "revId": "7ef988158e68b834c5b1f91ef6cef45405aa10e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
