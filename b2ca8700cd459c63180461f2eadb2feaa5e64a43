@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52addaad_e0450319",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-14T16:16:30Z",
+      "side": 0,
+      "message": "By \"context pollution,\" I mean that this project-level GEMINI.md propagates into the gemini-cli context of every monorepo containing the GBL project (most notably GKI). For example, when running `gemini` from the GKI root, I can reproduce the following:\n\n```\n\u003e /memory list\n\nℹ There are 3 GEMINI.md file(s) in use:\n  /usr/local/google/home/dimorinny/.gemini/GEMINI.md\n  /usr/local/google/home/dimorinny/android/common-android-mainline/bootable/libbootloader/gbl/GEMINI.md\n  /usr/local/google/home/dimorinny/android/common-android-mainline/external/bazelbuild-bazel-central-registry/GEMINI.md\n```\n\nThe proposed solution to avoid this is to place the GEMINI.md file dynamically during `repo sync` using linkfiles.",
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
