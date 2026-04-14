@@ -35,6 +35,7 @@ rust_library(
 
 rust_test(
     name = "libc_test",
+    deps = [":libc_deps_posix"],
     crate = ":libc",
     rustc_flags = ANDROID_RUST_LINTS,
 )
@@ -50,14 +51,21 @@ cc_library(
     name = "headers",
     hdrs = [
         "include/assert.h",
+        "include/ctype.h",
         "include/bits/types/mbstate_t.h",
         "include/debug.h",
+        "include/fcntl.h",
+        "include/errno.h",
         "include/features.h",
         "include/gbl/defs.h",
         "include/gbl/print.h",
         "include/intrin.h",
+        "include/io.h",
         "include/inttypes.h",
         "include/limits.h",
+        "include/locale.h",
+        "include/nl_types.h",
+        "include/unistd.h",
         "include/stdio.h",
         "include/stdlib.h",
         "include/string.h",
@@ -69,8 +77,14 @@ cc_library(
 
 cc_library(
     name = "libc_c",
+    copts = select({
+        "@platforms//os:linux": [],
+        "//conditions:default": ["-D__GBL_LIBC_STUBS__"],
+    }),
     srcs = [
         "src/format.c",
+        "src/ctype.c",
+        "src/stdlib.c",
     ],
     deps = [
         ":headers",

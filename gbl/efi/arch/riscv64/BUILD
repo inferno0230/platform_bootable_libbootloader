@@ -19,6 +19,7 @@ package(
 
 cc_library(
     name = "efi_arch_deps_riscv64",
+    target_compatible_with = ["@platforms//cpu:riscv64"],
     srcs = [
         "deps.cpp",
         "riscv64_efi_header.S",
