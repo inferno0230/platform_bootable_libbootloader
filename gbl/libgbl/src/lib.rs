@@ -28,6 +28,8 @@
 #![feature(never_type)]
 #![cfg_attr(not(any(test, android_dylib)), no_std)]
 #![allow(async_fn_in_trait)]
+#[cfg(any(test, android_baremetal_host_test))]
+pub(crate) mod test_data;
 extern crate avb;
 extern crate core;
 extern crate gbl_storage;
@@ -58,9 +60,8 @@ mod tests {
     extern crate avb_sysdeps;
     extern crate avb_test;
     extern crate boringssl_sysdeps;
-    extern crate libc_deps_posix;
 
-    use std::{fs, path::Path};
+    use std::fs;
 
     pub(crate) const TEST_PERMANENT_ATTRIBUTES_PATH: &str = "cert_permanent_attributes.bin";
     pub(crate) const TEST_PERMANENT_ATTRIBUTES_HASH_PATH: &str = "cert_permanent_attributes.hash";
@@ -72,7 +73,7 @@ mod tests {
     /// # Arguments
     /// * `path`: file path relative to libgbl's `testdata/` directory.
     pub(crate) fn testdata(path: &str) -> Vec<u8> {
-        let full_path = Path::new("external/gbl+/libgbl/testdata").join(path);
+        let full_path = crate::test_data::get_test_data_path(path);
         fs::read(full_path).unwrap()
     }
 }
