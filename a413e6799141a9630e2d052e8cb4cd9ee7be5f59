@@ -46,6 +46,30 @@
       },
       "revId": "a413e6799141a9630e2d052e8cb4cd9ee7be5f59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd56108_ff91dd66",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-14T14:34:06Z",
+      "side": 1,
+      "message": "This was resolved in https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/4025259",
+      "parentUuid": "8b5cec81_a6892fe9",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "a413e6799141a9630e2d052e8cb4cd9ee7be5f59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
