@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc46f7f_be0f077b",
+        "filename": "gbl/gemini/skills/gbl-building-testing/SKILL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-14T17:16:58Z",
+      "side": 1,
+      "message": "optional: it might be simpler to just standardize on `./bazel.sh` since that\u0027s more flexible, i.e. something like:\n\n```\nThe build script is at `bootable/libbootloader/gbl/bazel.sh` relative to the repo root.\n\nBuilding the EFI application: `bazel.sh run ...`\n\nRunning unit tests: `bazel.sh test ...`\n```\n\nBut if that turns out to confuse Gemini more, leaving it as-is works too",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 5
+      },
+      "revId": "aa87a17a866e3d160c04811de9dc4e878ad4be5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2905b1eb_83130ddd",
+        "filename": "gbl/gemini/skills/gbl-engineering-standards/SKILL.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-14T17:16:58Z",
+      "side": 1,
+      "message": "Do we want to say anything about minimizing alloc as much as possible?",
+      "range": {
+        "startLine": 16,
+        "startChar": 68,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "aa87a17a866e3d160c04811de9dc4e878ad4be5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
