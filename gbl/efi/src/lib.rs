@@ -157,3 +157,7 @@ mod test {
         assert_eq!(BOARD_TYPE_STR, "prod");
     }
 }
+
+#[cfg(test)]
+#[unsafe(no_mangle)]
+static mut EFI_GLOBAL_ALLOCATOR: ::efi::EfiAllocator = ::efi::EfiAllocator::new();
