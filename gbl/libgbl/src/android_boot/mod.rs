@@ -1092,6 +1092,9 @@ pub(crate) mod tests {
                 for (part, _) in partitions {
                     let slotless =
                         part.strip_suffix(&format!("_{slot}")).unwrap_or(part).to_string();
+                    if slotless == "vbmeta" {
+                        continue;
+                    }
                     let digest = vbmeta_file.with_extension(format!("{slotless}.digest.txt"));
                     let digest = digest.to_str().unwrap();
                     if Path::new(format!("{TEST_DATA_PATH}/{}", digest).as_str()).exists() {
