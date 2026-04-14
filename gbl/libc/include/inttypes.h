@@ -18,9 +18,28 @@
 #ifndef __STDLIB_INTTYPES_H__
 #define __STDLIB_INTTYPES_H__
 
+#ifdef __UINT32_FMTx__
+#define PRIx32 __UINT32_FMTx__
+#else
 #define PRIx32 "x"
+#endif
+
+#ifdef __UINT32_FMTX__
+#define PRIX32 __UINT32_FMTX__
+#else
 #define PRIX32 "X"
+#endif
+
+#ifdef __UINT64_FMTu__
+#define PRIu64 __UINT64_FMTu__
+#else
 #define PRIu64 "llu"
+#endif
+
+#ifdef __UINT64_FMTx__
+#define PRIx64 __UINT64_FMTx__
+#else
 #define PRIx64 "llx"
+#endif
 
 #endif  // __STDLIB_INTTYPES_H__
