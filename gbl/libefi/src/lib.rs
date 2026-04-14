@@ -94,6 +94,9 @@ where
 #[cfg(not(test))]
 pub mod libc;
 
+#[cfg(all(not(test), not(target_os = "linux")))]
+mod efi_rng_c;
+
 #[cfg(not(test))]
 pub use allocation::EfiAllocator;
 
