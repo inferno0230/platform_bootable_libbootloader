@@ -4,4 +4,7 @@ gbl/bazel-gbl
 gbl/bazel-out
 gbl/bazel-testlogs
 
+# Ignore the following Gemini CLI symlinks created by repo sync
+gbl/.gemini/
+
 MODULE.bazel.lock
