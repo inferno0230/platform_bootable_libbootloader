@@ -748,7 +748,6 @@ pub(crate) mod tests {
         cell::RefCell,
         collections::{BTreeMap, HashMap},
         ffi::CString,
-        fs,
         path::Path,
         str::from_utf8,
         string::String,
@@ -775,7 +774,6 @@ pub(crate) mod tests {
     ];
 
     // Test data path
-    const TEST_DATA_PATH: &str = "external/gbl+/libgbl/testdata/android";
 
     // Expected FDT properties provided by `dtb_a`.
     const EXPECTED_DTB_PROPS_A: &[(&str, &CStr, Option<&[u8]>)] =
@@ -804,13 +802,17 @@ pub(crate) mod tests {
     /// Reads a data file under libgbl/testdata/
     pub(crate) fn read_test_data(file: impl AsRef<str>) -> Vec<u8> {
         println!("reading file: {}", file.as_ref());
-        fs::read(Path::new(format!("{TEST_DATA_PATH}/{}", file.as_ref()).as_str())).unwrap()
+        std::fs::read(crate::test_data::get_test_data_path(&format!("android/{}", file.as_ref())))
+            .unwrap()
     }
 
     /// Reads a data file as string under libgbl/testdata/
     pub(crate) fn read_test_data_as_str(file: impl AsRef<str>) -> String {
-        fs::read_to_string(Path::new(format!("{TEST_DATA_PATH}/{}", file.as_ref()).as_str()))
-            .unwrap()
+        std::fs::read_to_string(crate::test_data::get_test_data_path(&format!(
+            "android/{}",
+            file.as_ref()
+        )))
+        .unwrap()
     }
 
     /// Generates a readable string for a bootconfig bytes.
@@ -1092,9 +1094,10 @@ pub(crate) mod tests {
                 for (part, _) in partitions {
                     let slotless =
                         part.strip_suffix(&format!("_{slot}")).unwrap_or(part).to_string();
+                    if slotless == "vbmeta" { continue; }
                     let digest = vbmeta_file.with_extension(format!("{slotless}.digest.txt"));
                     let digest = digest.to_str().unwrap();
-                    if Path::new(format!("{TEST_DATA_PATH}/{}", digest).as_str()).exists() {
+                    if crate::test_data::get_test_data_path(&format!("android/{}", digest)).exists() {
                         builder.partition_digests.insert(slotless, read_test_data_as_str(digest));
                     }
                 }

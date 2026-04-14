@@ -18,22 +18,7 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::ffi::{c_char, c_int, c_uint, c_void};
-use libc::{abort, gbl_free, gbl_malloc, memcmp, memset};
-
-/// int CRYPTO_memcmp(const void *a, const void *b, size_t len);
-///
-/// Safety
-///
-/// `src1` and `src2` must each be non‑null and point to memory blocks of at least `n` bytes.
-#[no_mangle]
-pub unsafe extern "C" fn CRYPTO_memcmp(
-    src1: *const c_void,
-    src2: *const c_void,
-    n: usize,
-) -> c_int {
-    // SAFETY: GBL libc implementation calls are compatible with libc counterparts
-    unsafe { memcmp(src1, src2, n) }
-}
+use libc::{abort, gbl_free, gbl_malloc};
 
 /// void *OPENSSL_malloc(size_t size);
 ///
@@ -59,16 +44,35 @@ pub unsafe extern "C" fn OPENSSL_free(ptr: *mut c_void) {
 
 /// void OPENSSL_cleanse(void *ptr, size_t len);
 ///
-/// BoringSSL provides this in crypto/mem.cc, which is complex to compile for a no_std
-/// MSVC clang target. We implement it at the GBL sysdeps level instead.
-///
 /// Safety
 ///
 /// `dest` must be non-null and point to a writable memory region of at least `n` bytes.
 #[no_mangle]
 pub unsafe extern "C" fn OPENSSL_cleanse(dest: *mut c_void, n: usize) {
     // SAFETY: GBL libc implementation calls are compatible with libc counterparts
-    unsafe { memset(dest, 0, n) };
+    unsafe { core::ptr::write_bytes(dest as *mut u8, 0, n) };
+}
+
+/// int CRYPTO_memcmp(const void *a, const void *b, size_t len);
+///
+/// Constant-time comparison to prevent timing attacks.
+///
+/// Safety
+///
+/// `src1` and `src2` must each be non‑null and point to memory blocks of at least `n` bytes.
+#[no_mangle]
+pub unsafe extern "C" fn CRYPTO_memcmp(
+    src1: *const c_void,
+    src2: *const c_void,
+    n: usize,
+) -> c_int {
+    let a = unsafe { core::slice::from_raw_parts(src1 as *const u8, n) };
+    let b = unsafe { core::slice::from_raw_parts(src2 as *const u8, n) };
+    let mut result = 0u8;
+    for i in 0..n {
+        result |= a[i] ^ b[i];
+    }
+    result as c_int
 }
 
 /// int RAND_bytes(uint8_t *buf, size_t len);
