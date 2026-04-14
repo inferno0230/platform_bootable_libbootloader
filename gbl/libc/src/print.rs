@@ -15,7 +15,6 @@
 //! This module provides printing back-end functions to be used by GBL format
 //! printing implementation: libc/src/print.c
 
-use crate::gbl_print;
 use core::ffi::{c_char, CStr};
 
 /// Back-end function to print a nul-terminated string.
@@ -34,7 +33,31 @@ pub unsafe extern "C" fn gbl_print_string(s: *const c_char) {
     // Safety:
     // * `gbl_print` is expected to be statically linked and expected
     // core::fmt::Display compatible types.
+    #[allow(unused_unsafe)]
     unsafe {
         gbl_print(&cstr.to_string_lossy());
+    }
+}
+
+#[cfg(any(target_os = "uefi", test))]
+extern "Rust" {
+    fn gbl_print(d: &dyn core::fmt::Display);
+}
+
+/// Default implementation of `gbl_print` for non-UEFI targets.
+///
+/// This uses the C `puts` function which is expected to be provided by the platform.
+#[cfg(all(not(target_os = "uefi"), not(test)))]
+#[no_mangle]
+extern "Rust" fn gbl_print(d: &dyn core::fmt::Display) {
+    use alloc::string::ToString;
+    let s = d.to_string();
+    let s_c = alloc::format!("{}\0", s);
+    extern "C" {
+        fn puts(s: *const core::ffi::c_char) -> core::ffi::c_int;
+    }
+    // SAFETY: `s_c` is a valid null-terminated string.
+    unsafe {
+        puts(s_c.as_ptr() as *const core::ffi::c_char);
     }
 }
