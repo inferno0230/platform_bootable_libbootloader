@@ -23,6 +23,7 @@ cc_library(
         "deps.cpp",
         "riscv64_efi_header.S",
     ],
+    target_compatible_with = ["@platforms//cpu:riscv64"],
     visibility = ["//visibility:public"],
     deps = ["@gbl//libelf:relocation"],
 )

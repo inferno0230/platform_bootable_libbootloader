@@ -51,7 +51,7 @@ build_and_run_tests(
         "@gbl//libefi:mocks_test",
         "@gbl//libefi_types:gbl_protocols_license_test",
         "@gbl//libefi_types:libefi_types_test",
-        "@gbl//libelf:relocation_test",
+        "@gbl//libelf:relocation_test_custom",
         "@gbl//liberror:liberror_test",
         "@gbl//libfastboot:libfastboot_test",
         "@gbl//libfdt:libfdt_test",
