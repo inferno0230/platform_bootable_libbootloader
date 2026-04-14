@@ -30,6 +30,8 @@ use safemath::SafeNum;
 
 pub use strcmp::{strcmp, strncmp};
 
+/// Binary search implementation.
+pub mod bsearch;
 pub mod print;
 pub mod strchr;
 pub mod strcmp;
@@ -50,13 +52,10 @@ extern "C" {
 
 // Linking the platform-specific functionality expected to be provided by the
 // library/app, which includes the GBL `libc`.
-extern "Rust" {
-    /// GBL `libc` expects user to provide platform-specific text output implementation
-    /// to allow libc to expose it for external C libraries.
-    ///
-    /// A default POSIX-based implementation is available at `libc/deps/posix.rs`.
-    /// An EFI-specific implementation is provided by `libefi/src/libc.rs`.
-    fn gbl_print(d: &dyn core::fmt::Display);
+#[cfg(test)]
+#[no_mangle]
+extern "Rust" fn gbl_print(d: &dyn core::fmt::Display) {
+    print!("{}", d);
 }
 
 /// Extended version of void *malloc(size_t size) with ptr alignment configuration support.
@@ -176,6 +175,51 @@ pub unsafe extern "C" fn gbl_free(ptr: *mut c_void, alignment: usize) {
     };
 }
 
+/// Extended version of void *realloc(void *ptr, size_t size) with alignment support.
+///
+/// This implementation allocates a new block, copies the data, and frees the old block.
+/// This avoids complex re-alignment logic that would be needed if the underlying allocator moved the block.
+///
+/// # Safety
+///
+/// * `ptr` must be a pointer allocated by `gbl_malloc` or null.
+/// * `gbl_realloc` must be called with the same `alignment` as the corresponding `gbl_malloc` call.
+#[no_mangle]
+pub unsafe extern "C" fn gbl_realloc(
+    ptr: *mut c_void,
+    new_size: usize,
+    alignment: usize,
+) -> *mut c_void {
+    if ptr.is_null() {
+        return unsafe { gbl_malloc(new_size, alignment) };
+    }
+    if new_size == 0 {
+        // Safety:
+        // * `ptr` is a pointer allocated by `gbl_malloc` and is not null.
+        unsafe { gbl_free(ptr, alignment) };
+        return null_mut();
+    }
+
+    let ret_ptr = ptr as *mut usize;
+    // SAFETY: We assume `ptr` was allocated by `gbl_malloc` and has metadata at -1 and -2.
+    let offset = unsafe { ret_ptr.offset(-1).read() };
+    let old_total_size = unsafe { ret_ptr.offset(-2).read() };
+
+    let new_ptr = unsafe { gbl_malloc(new_size, alignment) };
+    if new_ptr.is_null() {
+        return null_mut();
+    }
+
+    let old_usable = old_total_size - offset;
+    let copy_size = core::cmp::min(new_size, old_usable);
+
+    // SAFETY: `ptr` and `new_ptr` are valid for `copy_size` bytes, and non-overlapping.
+    unsafe { core::ptr::copy_nonoverlapping(ptr as *const u8, new_ptr as *mut u8, copy_size) };
+
+    unsafe { gbl_free(ptr, alignment) };
+    new_ptr
+}
+
 /// void *memchr(const void *ptr, int ch, size_t count);
 ///
 /// # Safety
@@ -216,4 +260,67 @@ pub unsafe extern "C" fn strnlen(s: *const c_char, maxlen: usize) -> usize {
 #[no_mangle]
 pub extern "C" fn abort() -> ! {
     panic!("aborted by 3d party code")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_gbl_realloc_malloc() {
+        let ptr = unsafe { gbl_realloc(core::ptr::null_mut(), 100, 8) };
+        assert!(!ptr.is_null());
+        unsafe { gbl_free(ptr, 8) };
+    }
+
+    #[test]
+    fn test_gbl_realloc_free() {
+        let ptr = unsafe { gbl_malloc(100, 8) };
+        assert!(!ptr.is_null());
+        let new_ptr = unsafe { gbl_realloc(ptr, 0, 8) };
+        assert!(new_ptr.is_null());
+        // Note: Original `ptr` is freed by `gbl_realloc`, so we do not free it again.
+    }
+
+    #[test]
+    fn test_gbl_realloc_grow() {
+        let ptr = unsafe { gbl_malloc(10, 8) };
+        assert!(!ptr.is_null());
+        // Fill with sequential data
+        for i in 0..10 {
+            unsafe { *(ptr as *mut u8).add(i) = i as u8 };
+        }
+
+        // Grow to 100 bytes
+        let new_ptr = unsafe { gbl_realloc(ptr, 100, 8) };
+        assert!(!new_ptr.is_null());
+
+        // Verify old data is preserved
+        for i in 0..10 {
+            assert_eq!(unsafe { *(new_ptr as *const u8).add(i) }, i as u8);
+        }
+
+        unsafe { gbl_free(new_ptr, 8) };
+    }
+
+    #[test]
+    fn test_gbl_realloc_shrink() {
+        let ptr = unsafe { gbl_malloc(100, 8) };
+        assert!(!ptr.is_null());
+        // Fill with sequential data
+        for i in 0..100 {
+            unsafe { *(ptr as *mut u8).add(i) = i as u8 };
+        }
+
+        // Shrink to 10 bytes
+        let new_ptr = unsafe { gbl_realloc(ptr, 10, 8) };
+        assert!(!new_ptr.is_null());
+
+        // Verify old data is preserved up to the new size
+        for i in 0..10 {
+            assert_eq!(unsafe { *(new_ptr as *const u8).add(i) }, i as u8);
+        }
+
+        unsafe { gbl_free(new_ptr, 8) };
+    }
 }
