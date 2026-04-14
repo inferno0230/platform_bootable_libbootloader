@@ -35,9 +35,9 @@ rust_library(
     deps = [
         "@avb",
         "@avb//:libavb_c_sha_staticlib",
-        "@boringssl//:libcrypto_c_baremetal_static",
         "@cfg_if",
         "@gbl//libavb:sysdeps",
+        "@gbl//libboringssl:libcrypto_c_baremetal_static",
         "@gbl//libboringssl:sysdeps",
         "@gbl//libefi",
         "@gbl//libefi_types",
