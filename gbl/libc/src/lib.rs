@@ -30,6 +30,8 @@ use safemath::SafeNum;
 
 pub use strcmp::{strcmp, strncmp};
 
+/// Binary search implementation.
+pub mod bsearch;
 pub mod print;
 pub mod strchr;
 pub mod strcmp;
@@ -176,6 +178,53 @@ pub unsafe extern "C" fn gbl_free(ptr: *mut c_void, alignment: usize) {
     };
 }
 
+/// Extended version of void *realloc(void *ptr, size_t size) with alignment support.
+///
+/// This implementation allocates a new block, copies the data, and frees the old block.
+/// This avoids complex re-alignment logic that would be needed if the underlying allocator moved
+/// the block.
+///
+/// # Safety
+///
+/// * `ptr` must be a pointer allocated by `gbl_malloc` or null.
+/// * `gbl_realloc` must be called with the same `alignment` as the corresponding `gbl_malloc` call.
+#[no_mangle]
+pub unsafe extern "C" fn gbl_realloc(
+    ptr: *mut c_void,
+    new_size: usize,
+    alignment: usize,
+) -> *mut c_void {
+    if ptr.is_null() {
+        return unsafe { gbl_malloc(new_size, alignment) };
+    }
+    if new_size == 0 {
+        // Safety:
+        // * `ptr` is a pointer allocated by `gbl_malloc` and is not null.
+        unsafe { gbl_free(ptr, alignment) };
+        return null_mut();
+    }
+
+    let ret_ptr = ptr as *mut usize;
+    // SAFETY: We assume `ptr` was allocated by `gbl_malloc` and has metadata at -1 and -2.
+    let offset = unsafe { ret_ptr.offset(-1).read() };
+    let old_total_size = unsafe { ret_ptr.offset(-2).read() };
+
+    let new_ptr = unsafe { gbl_malloc(new_size, alignment) };
+    if new_ptr.is_null() {
+        return null_mut();
+    }
+
+    let old_usable = old_total_size - offset;
+    let copy_size = core::cmp::min(new_size, old_usable);
+
+    // SAFETY: `ptr` and `new_ptr` are valid for `copy_size` bytes, and non-overlapping.
+    unsafe { core::ptr::copy_nonoverlapping(ptr as *const u8, new_ptr as *mut u8, copy_size) };
+
+    // SAFETY: `ptr` is pointer allocated by gbl_malloc as per function safety.
+    unsafe { gbl_free(ptr, alignment) };
+    new_ptr
+}
+
 /// void *memchr(const void *ptr, int ch, size_t count);
 ///
 /// # Safety
@@ -216,4 +265,82 @@ pub unsafe extern "C" fn strnlen(s: *const c_char, maxlen: usize) -> usize {
 #[no_mangle]
 pub extern "C" fn abort() -> ! {
     panic!("aborted by 3d party code")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_gbl_realloc_malloc() {
+        // SAFETY: passing null is allowed. And should just allocate.
+        let ptr = unsafe { gbl_realloc(core::ptr::null_mut(), 100, 8) };
+        assert!(!ptr.is_null());
+        // SAFETY: ptr is returned by `gbl_reallor()` (and internaly `gbl_malloc`)
+        unsafe { gbl_free(ptr, 8) };
+    }
+
+    #[test]
+    fn test_gbl_realloc_free() {
+        // SAFETY: checking returned value is not null before using.
+        let ptr = unsafe { gbl_malloc(100, 8) };
+        assert!(!ptr.is_null());
+        // SAFETY: ptr is valid pointer not null after check.
+        let new_ptr = unsafe { gbl_realloc(ptr, 0, 8) };
+        assert!(new_ptr.is_null());
+        // Note: Original `ptr` is freed by `gbl_realloc`, so we do not free it again.
+    }
+
+    #[test]
+    fn test_gbl_realloc_grow() {
+        // SAFETY: checking returned value is not null before using.
+        let ptr = unsafe { gbl_malloc(10, 8) };
+        assert!(!ptr.is_null());
+        // Fill with sequential data
+        for i in 0..10 {
+            // SAFETY: `ptr` is valid [u8; 10] pointer. And index i < 10;
+            unsafe { *(ptr as *mut u8).add(i) = i as u8 };
+        }
+
+        // Grow to 100 bytes
+        // SAFETY: checking returned value is not null before using.
+        // `ptr` is not null ptr returned by gbl_malloc.
+        let new_ptr = unsafe { gbl_realloc(ptr, 100, 8) };
+        assert!(!new_ptr.is_null());
+
+        // Verify old data is preserved
+        for i in 0..10 {
+            // SAFETY: `ptr` is valid [u8; 10] pointer. And index i < 10;
+            assert_eq!(unsafe { *(new_ptr as *const u8).add(i) }, i as u8);
+        }
+
+        // SAFETY: new_ptr is returned by `gbl_reallor()` (and internaly `gbl_malloc`)
+        unsafe { gbl_free(new_ptr, 8) };
+    }
+
+    #[test]
+    fn test_gbl_realloc_shrink() {
+        // SAFETY: checking returned value is not null before using.
+        let ptr = unsafe { gbl_malloc(100, 8) };
+        assert!(!ptr.is_null());
+        // Fill with sequential data
+        for i in 0..100 {
+            // SAFETY: `ptr` is valid [u8; 100] pointer. And index i < 100;
+            unsafe { *(ptr as *mut u8).add(i) = i as u8 };
+        }
+
+        // Shrink to 10 bytes
+        // SAFETY: ptr is valid pointer from `gbl_malloc`. Result is checked for null.
+        let new_ptr = unsafe { gbl_realloc(ptr, 10, 8) };
+        assert!(!new_ptr.is_null());
+
+        // Verify old data is preserved up to the new size
+        for i in 0..10 {
+            // SAFETY: `ptr` is valid [u8; 10] pointer. And index i < 10;
+            assert_eq!(unsafe { *(new_ptr as *const u8).add(i) }, i as u8);
+        }
+
+        // SAFETY: ptr is returned by `gbl_reallor()` (and internaly `gbl_malloc`)
+        unsafe { gbl_free(new_ptr, 8) };
+    }
 }

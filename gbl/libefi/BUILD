@@ -93,7 +93,7 @@ cc_test(
         "@avb//:avb_crypto_ops",
         "@avb//:headers",
         "@avb//:libavb_c",
-        "@boringssl//:libcrypto_c_baremetal",
+        "@boringssl//:crypto_baremetal",
         "@gbl//libavb:sysdeps",
         "@gbl//libboringssl:sysdeps",
         "@gbl//libc:libc_deps_posix",
