@@ -16,6 +16,24 @@
       "message": "By \"context pollution,\" I mean that this project-level GEMINI.md propagates into the gemini-cli context of every monorepo containing the GBL project (most notably GKI). For example, when running `gemini` from the GKI root, I can reproduce the following:\n\n```\n\u003e /memory list\n\nℹ There are 3 GEMINI.md file(s) in use:\n  /usr/local/google/home/dimorinny/.gemini/GEMINI.md\n  /usr/local/google/home/dimorinny/android/common-android-mainline/bootable/libbootloader/gbl/GEMINI.md\n  /usr/local/google/home/dimorinny/android/common-android-mainline/external/bazelbuild-bazel-central-registry/GEMINI.md\n```\n\nThe proposed solution to avoid this is to place the GEMINI.md file dynamically during `repo sync` using linkfiles.",
       "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66106595_ead376c0",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-15T07:48:18Z",
+      "side": 0,
+      "message": "isn\u0027t this ... intended behavior of gemini-cli? It\u0027s actively discovering context from files in tree, and gemini should be able to look at the prompt / task / file name and decide if the loaded context should be relevant. \n\nFor example, if working on the file `common/kernel/Makefile`, gemini should be smart enough to figure out that instructions in bootable/libbootloader/gbl/GEMINI.md does not apply\n\nI think placing GEMINI.md in project or module subdir is standard practice, and we shouldn\u0027t try to outsmart the system to fight it. Just let the model decide if these context should be loaded or used.\n\nIn fact, I just found that the exact issue you described in gemini-cli \u0027s bug tracker, and it should be fixed recently https://github.com/google-gemini/gemini-cli/issues/11488\ngemini-cli should be more intelligent in discovering context files",
+      "parentUuid": "52addaad_e0450319",
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

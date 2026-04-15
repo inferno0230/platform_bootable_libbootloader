@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5f3501_98b6ad0c",
+        "filename": "gbl/gemini/skills/pedantic-pair-programming/SKILL.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-15T07:48:18Z",
+      "side": 1,
+      "message": "QQ, Have you tried this a few times?\n\nI been using this for the past two weeks and I feel like it is doing .... almost nothing?\n\nMy intention was to hint the model to do more critical thinking and engage discussion with me, but my experience is that the model just acts so obedient and don\u0027t have the courage to debate or refute me, so they just ignore these instructions.\n\nOr I need to rework this, maybe give it more concrete examples of what critical thinking looks like..",
+      "revId": "9ca731eedee23bec0ea0d549e4f07ebe9bfeae7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
