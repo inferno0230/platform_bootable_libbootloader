@@ -31,6 +31,7 @@ use gbl_async::{block_on, select, yield_now};
 use gbl_storage::BlockIo;
 use libbuild_number::BUILD_NUMBER;
 use liberror::Error;
+use liblp::LpMetadataPartition;
 use libutils::{next_arg, snprintf, FromHexStr};
 use zerocopy::{error::SizeError, FromBytes, IntoBytes, Unaligned};
 
@@ -101,6 +102,17 @@ struct PartHasSlot(RawName, u8);
 impl PartHasSlot {
     const NO: u8 = 0;
     const YES: u8 = 1;
+}
+
+use crate::android_boot::hasher::{Hasher, Sha256};
+
+/// Extracts the partition name from `LpMetadataPartition`.
+fn lp_partition_name(partition: &LpMetadataPartition) -> Option<&str> {
+    let name_bytes: &[u8] = unsafe {
+        core::slice::from_raw_parts(partition.name.as_ptr() as *const u8, partition.name.len())
+    };
+    let end = name_bytes.iter().position(|&b| b == 0).unwrap_or(name_bytes.len());
+    core::str::from_utf8(&name_bytes[..end]).ok()
 }
 
 /// A vector backed by a borrowed slice.
@@ -570,19 +582,23 @@ where
     /// Returns a `&[PartHasSlot]`.
     fn get_part_has_slot_table(&mut self) -> Result<&[PartHasSlot], Error> {
         let default_slot = self.slots_iter()?.next().ok_or("Missing slot info")??.suffix.as_char();
+
+        let dynamic_parts = self.get_dynamic_partition_names().unwrap_or_default();
+
         // The table size could theoretically be as large as the number of total partitions, so
         // stack allocation would be insufficient. We instead dynamically allocate a memory slice
         // on the boot_buffer scratch pad.
-        let partition_count =
+        let partition_count: usize =
             self.disks.iter().map(|b| b.num_partitions().unwrap_or_default()).sum();
+        let max_dynamic_partitions: usize = 32;
         let buf = <[PartHasSlot]>::mut_from_prefix_with_elems(
             self.data.boot_buffer.scratch(),
-            partition_count,
+            partition_count + max_dynamic_partitions,
         )
         .map_err(|e| match e.into() {
-            SizeError { .. } => {
-                Error::BufferTooSmall(Some(partition_count * size_of::<PartHasSlot>()))
-            }
+            SizeError { .. } => Error::BufferTooSmall(Some(
+                (partition_count + max_dynamic_partitions) * size_of::<PartHasSlot>(),
+            )),
         })?
         .0;
         let mut part_has_slot = SliceVec::new(buf);
@@ -604,7 +620,63 @@ where
                 }
             }
         }
+
+        // Dynamic partitions (e.g., system_a) are in super, not GPT, but still need has-slot.
+        for raw_name in dynamic_parts {
+            let part_name = raw_name.to_str();
+            if let Some((name, suffix)) = split_partition_suffix(part_name) {
+                if suffix == default_slot && part_has_slot.iter().all(|p| p.0.to_str() != name) {
+                    if let Ok(base_name) = name.try_into() {
+                        part_has_slot.push(PartHasSlot(base_name, PartHasSlot::YES));
+                    }
+                }
+            }
+        }
+
         Ok(part_has_slot.into())
+    }
+
+    /// Reads the super partition and extracts dynamic partition names from LP metadata.
+    ///
+    /// Returns an empty list if super partition doesn't exist or metadata parsing fails.
+    fn get_dynamic_partition_names(&self) -> Result<arrayvec::ArrayVec<RawName, 32>, Error> {
+        // 256KB is sufficient to read LP geometry + metadata (primary + backup).
+        const SUPER_METADATA_SIZE: usize = 256 * 1024;
+        let mut result = arrayvec::ArrayVec::new();
+
+        let super_part = check_part_unique(self.disks, "super");
+        if super_part.is_err() {
+            return Ok(result);
+        }
+        let (blk_idx, _) = super_part?;
+
+        let mut buffer = [0u8; SUPER_METADATA_SIZE];
+        let disk = &self.disks[blk_idx];
+        let read_result = block_on(async {
+            let mut io = disk.partition_io(Some("super"))?;
+            io.read(0, &mut buffer[..]).await
+        });
+        if read_result.is_err() {
+            return Ok(result);
+        }
+
+        let mut hasher = Sha256::new();
+        let metadata = match liblp::parse(&buffer, &mut hasher) {
+            Ok(m) => m,
+            Err(_) => return Ok(result),
+        };
+
+        for partition in metadata.partitions.iter() {
+            if let Some(name) = lp_partition_name(partition) {
+                if let Ok(raw_name) = RawName::try_from(name) {
+                    if result.try_push(raw_name).is_err() {
+                        break;
+                    }
+                }
+            }
+        }
+
+        Ok(result)
     }
 
     /// "fastboot getvar has-slot:<partition-name-without-slot-suffix>"
