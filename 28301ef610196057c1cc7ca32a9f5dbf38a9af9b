@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc576b9_7c8eb732",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-15T17:03:32Z",
+      "side": 1,
+      "message": "Is this documented anywhere as a constant?",
+      "range": {
+        "startLine": 598,
+        "startChar": 43,
+        "endLine": 598,
+        "endChar": 46
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748b483b_42511891",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-15T17:03:32Z",
+      "side": 1,
+      "message": "Personal preference nit: What do you think about a let-else here?\n\n```\nlet Ok(super_part) \u003d check_part_unique(self.disks, \"super\") else {\n    return Ok(result);\n};\n```",
+      "range": {
+        "startLine": 652,
+        "startChar": 8,
+        "endLine": 655,
+        "endChar": 9
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527c88a3_323310d8",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-15T17:03:32Z",
+      "side": 1,
+      "message": "Nit: what do you think about making this a let-else block instead?\n\n```\nlet Ok(metadata) \u003d liblp::parse(\u0026buffer, \u0026mut hasher) else {\n    return Ok(result);\n};\n```",
+      "range": {
+        "startLine": 669,
+        "startChar": 8,
+        "endLine": 672,
+        "endChar": 10
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b5b957_3316d162",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-15T17:03:32Z",
+      "side": 1,
+      "message": "We should probably log something if there are more dynamic partitions than we expect.",
+      "range": {
+        "startLine": 678,
+        "startChar": 20,
+        "endLine": 678,
+        "endChar": 30
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cddce3_96db781a",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-15T17:03:32Z",
+      "side": 1,
+      "message": "Personal preference nit: deeply nested control flow is tricky to read. What do you think about\n\n```\nfor raw_name in metadata\n    .partitions\n    .iter()\n    .filter_map(lp_partition_name)\n    .filter_map(|name| RawName::try_from(name).ok()) {\n    if result.try_push(raw_name).is_err() {\n        break;\n    }\n}\n```",
+      "range": {
+        "startLine": 674,
+        "startChar": 8,
+        "endLine": 682,
+        "endChar": 9
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
