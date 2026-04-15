@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5695c672_bd6e0925",
+        "filename": "gbl/libc/src/stdlib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-15T07:28:25Z",
+      "side": 1,
+      "message": "This `qsort` implementation uses a bubble sort, which has a time complexity of O(n²). For a function named `qsort`, a more performant algorithm like insertion sort (for small n) or a standard quicksort is expected. While this might be acceptable in a bootloader context if `nmemb` is always small, it could become a performance bottleneck.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "94809fb6ca5a09e5aee14085641a10ac0eb3a6eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4ae51a_a98996c1",
+        "filename": "gbl/libc/src/stdlib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-15T07:28:25Z",
+      "side": 1,
+      "message": "This `realloc` implementation is inefficient as it always allocates, copies, and frees. A more standard implementation would attempt to extend the existing allocation in-place.\n\nAlso, deriving the original size from `s_ptr[-1]` and `s_ptr[-2]` is brittle as it depends on the internal memory layout of `gbl_malloc`. It might be safer to expose a `gbl_realloc` function that encapsulates this logic.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "94809fb6ca5a09e5aee14085641a10ac0eb3a6eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
