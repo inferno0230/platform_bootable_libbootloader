@@ -49,6 +49,168 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "597e6b89_94d382fd",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-15T17:30:36Z",
+      "side": 1,
+      "message": "This is too much for stack. I think we need to use`self.data.boot_buffer.scratch()` similar to `get_part_has_slot_table`.",
+      "range": {
+        "startLine": 658,
+        "startChar": 7,
+        "endLine": 658,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f1b1b7a8_240e48ce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 658,
+                "startChar": 0,
+                "endLine": 659,
+                "endChar": 0
+              },
+              "replacement": "        let (buffer, _) \u003d \u003c[u8]\u003e::mut_from_prefix(self.data.boot_buffer.scratch(), SUPER_METADATA_SIZE)\n            .map_err(|e| match e.into() {\n                SizeError { .. } \u003d\u003e Error::BufferTooSmall(Some(SUPER_METADATA_SIZE)),\n            })?;\n\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 662,
+                "startChar": 0,
+                "endLine": 663,
+                "endChar": 0
+              },
+              "replacement": "            io.read(0, buffer).await\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad14f86_107e4324",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-15T17:30:36Z",
+      "side": 1,
+      "message": "if the disk is busy with a previous flash, partition_io will return `Error::NotReady`. This might not be what you want. I think you can consider using \"wait_partition_io()\" and make this function and its caller async, so that it will wait for the disk to be idle. `wait_partition_io` currently borrows self, so may cause you trouble using other fields. You can consider moving the method into GblDisk or re-implement the wait loop here using self.disk directly.",
+      "range": {
+        "startLine": 661,
+        "startChar": 12,
+        "endLine": 661,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "16a8ecae_63cba64a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 222,
+                "startChar": 0,
+                "endLine": 223,
+                "endChar": 0
+              },
+              "replacement": "            HAS_SLOT \u003d\u003e self.get_var_has_slot(args_str, out).await?,\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 588,
+                "startChar": 0,
+                "endLine": 589,
+                "endChar": 0
+              },
+              "replacement": "    async fn get_part_has_slot_table(\u0026mut self) -\u003e Result\u003c\u0026[PartHasSlot], Error\u003e {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 591,
+                "startChar": 0,
+                "endLine": 592,
+                "endChar": 0
+              },
+              "replacement": "        let dynamic_parts \u003d self.get_dynamic_partition_names().await.unwrap_or_default();\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 647,
+                "startChar": 0,
+                "endLine": 648,
+                "endChar": 0
+              },
+              "replacement": "    async fn get_dynamic_partition_names(\u0026self) -\u003e Result\u003carrayvec::ArrayVec\u003cRawName, 32\u003e, Error\u003e {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 660,
+                "startChar": 0,
+                "endLine": 665,
+                "endChar": 0
+              },
+              "replacement": "\n        let mut io;\n        loop {\n            match disk.partition_io(Some(\"super\")) {\n                Ok(pio) \u003d\u003e {\n                    io \u003d pio;\n                    break;\n                }\n                Err(Error::NotReady) \u003d\u003e {\n                    // Disk is busy, yield and retry.\n                    yield_now().await;\n                }\n                Err(e) \u003d\u003e {\n                    gbl_println!(self.gbl_ops, \"Failed to get partition_io for super: {e}\");\n                    return Ok(result);\n                }\n            }\n        }\n\n        if io.read(0, \u0026mut buffer[..]).await.is_err() {\n            gbl_println!(self.gbl_ops, \"Failed to read super partition\");\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 688,
+                "startChar": 0,
+                "endLine": 689,
+                "endChar": 0
+              },
+              "replacement": "    async fn get_var_has_slot\u003c\u0027t, \u0027s\u003e(\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 695,
+                "startChar": 0,
+                "endLine": 696,
+                "endChar": 0
+              },
+              "replacement": "            .get_part_has_slot_table()\n            .await?\n"
+            },
+            {
+              "path": "gbl/libgbl/src/fastboot/vars.rs",
+              "range": {
+                "startLine": 716,
+                "startChar": 0,
+                "endLine": 717,
+                "endChar": 0
+              },
+              "replacement": "        let res \u003d self.get_part_has_slot_table().await;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "527c88a3_323310d8",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 3
