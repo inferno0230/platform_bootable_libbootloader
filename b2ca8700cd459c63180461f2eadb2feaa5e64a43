@@ -34,6 +34,24 @@
       "parentUuid": "52addaad_e0450319",
       "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242570b6_b95ac93d",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-15T08:28:00Z",
+      "side": 0,
+      "message": "I just tried the above feature and it worked. you can enable this now by adding the experimental flag (https://geminicli.com/docs/reference/configuration/#experimental) `experimental.jitContext`\n\nWith that option, when starting a gemini session from rpeo root, only the top-level GEMINI.md would be loaded. Sub-dir GEMINI.md is loaded only if files in that directory is accessed.",
+      "parentUuid": "66106595_ead376c0",
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

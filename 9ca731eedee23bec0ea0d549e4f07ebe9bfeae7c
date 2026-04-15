@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1130a71_3b1e21ef",
+        "filename": "gbl/gemini/gbl_gemini.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-15T08:28:00Z",
+      "side": 1,
+      "message": "I think we should either just @-include these files here, or merge these four skills into one. \n\nThe reasons are:\n\n- I don\u0027t see a sensible use case of enabling `gbl-building-testing` but not `gbl-engineering-standards`, or enabling `gbl-formatting` but not `gbl-contribution`. My point being, these skills are highly related to each other and the user likely wanted, or needed, to enable all or none. Thus these skills should not be separated.\n- Most of these SKILLs are pretty small. Some of the skill headers are almost as large as the skill body. This probably mean we should just load these into context unconditionally instead of package as skill file.\n\nThe way SKILL\u0027s are loaded is that only the skill headers are loaded into model memory, and the model use these \"pointers\" to decide when to load the entire SKILL file (enable_skill).\nThis comes with some pitfalls:\n\n- If all four skills are loaded, then the total consumed context would be larger then the previous single GEMINI.md context approach, because we added more text (SKILL header descriptions) in to the loaded context when splitting these skills.\n- Installing too many specialized skills might cause the model to not select the correct skill in the end. For example, the model might thought enabling `gbl-building-testing` is enough and skip enabling `gbl-engineering-standards`\n- Model might not enable the correct skill, because the skill description is not precise enough. If we try to provide a more precise skill description, then we end up using up more context. So it\u0027s a no-win situation.\n\nThus I think considering the project-level GEMINI.md is already pretty small (86-lines), we should just keep it as a single context file, or single skill, not multiple small skills. This way we actually used up less context window, and we reliably load all relevant GBL-related instructions into memory up-front, rather than rely on enable_skill to decide.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "9ca731eedee23bec0ea0d549e4f07ebe9bfeae7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b5f3501_98b6ad0c",
         "filename": "gbl/gemini/skills/pedantic-pair-programming/SKILL.md",
         "patchSetId": 3
