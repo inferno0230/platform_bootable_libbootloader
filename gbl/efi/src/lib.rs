@@ -103,9 +103,18 @@ fn get_target_os(_entry: &EfiEntry, _disks: &[EfiGblDisk]) -> TargetOs {
 #[cfg(not(test))]
 pub fn app_main(entry: EfiEntry) -> Result<()> {
     use libutils::get_sp;
+
+    #[cfg(any(debug_assertions, feature = "gbl_dev"))]
+    {
+        efi_println!(entry, "Running BoringSSL EC test...");
+        boringssl_sysdeps::test_boringssl_ecdsa();
+        efi_println!(entry, "BoringSSL EC test passed.");
+    }
+
     efi_println!(entry, "**** Generic Bootloader (GBL) ****");
     efi_println!(entry, "Version: {BUILD_NUMBER}");
     efi_println!(entry, "Board type: {BOARD_TYPE_STR}");
+
     if let Ok(v) = loaded_image_path(&entry) {
         efi_println!(entry, "Image path: {v}");
     }

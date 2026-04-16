@@ -403,6 +403,11 @@ gbl_rust_crate_repository(
 
 gbl_new_local_repository(
     name = "boringssl",
+    build_file = "@gbl//libboringssl:BUILD.boringssl.bazel",
+    exclude_files = [
+        "BUILD",
+        "src/BUILD.bazel",
+    ],
     path = "external/boringssl",
 )
 
