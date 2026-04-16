@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d36a693_326d362f",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "No, I just re-write to use the actual partition number in the super partition, which is more reasonable.",
+      "parentUuid": "6fc576b9_7c8eb732",
+      "range": {
+        "startLine": 598,
+        "startChar": 43,
+        "endLine": 598,
+        "endChar": 46
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "748b483b_42511891",
         "filename": "gbl/libgbl/src/fastboot/vars.rs",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-15T17:03:32Z",
       "side": 1,
       "message": "Personal preference nit: What do you think about a let-else here?\n\n```\nlet Ok(super_part) \u003d check_part_unique(self.disks, \"super\") else {\n    return Ok(result);\n};\n```",
+      "range": {
+        "startLine": 652,
+        "startChar": 8,
+        "endLine": 655,
+        "endChar": 9
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc06539_5f9bdd59",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, applied in the new patchset.",
+      "parentUuid": "748b483b_42511891",
       "range": {
         "startLine": 652,
         "startChar": 8,
@@ -94,6 +142,30 @@
           ]
         }
       ],
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee0123b_7ff076c9",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597e6b89_94d382fd",
+      "range": {
+        "startLine": 658,
+        "startChar": 7,
+        "endLine": 658,
+        "endChar": 52
+      },
       "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -209,6 +281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6840eb9c_1eb49af7",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad14f86_107e4324",
+      "range": {
+        "startLine": 661,
+        "startChar": 12,
+        "endLine": 661,
+        "endChar": 59
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "527c88a3_323310d8",
@@ -222,6 +318,30 @@
       "writtenOn": "2026-04-15T17:03:32Z",
       "side": 1,
       "message": "Nit: what do you think about making this a let-else block instead?\n\n```\nlet Ok(metadata) \u003d liblp::parse(\u0026buffer, \u0026mut hasher) else {\n    return Ok(result);\n};\n```",
+      "range": {
+        "startLine": 669,
+        "startChar": 8,
+        "endLine": 672,
+        "endChar": 10
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30de476_0893719a",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527c88a3_323310d8",
       "range": {
         "startLine": 669,
         "startChar": 8,
@@ -255,6 +375,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df12bc38_cb30b73c",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b5b957_3316d162",
+      "range": {
+        "startLine": 678,
+        "startChar": 20,
+        "endLine": 678,
+        "endChar": 30
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7cddce3_96db781a",
@@ -268,6 +412,30 @@
       "writtenOn": "2026-04-15T17:03:32Z",
       "side": 1,
       "message": "Personal preference nit: deeply nested control flow is tricky to read. What do you think about\n\n```\nfor raw_name in metadata\n    .partitions\n    .iter()\n    .filter_map(lp_partition_name)\n    .filter_map(|name| RawName::try_from(name).ok()) {\n    if result.try_push(raw_name).is_err() {\n        break;\n    }\n}\n```",
+      "range": {
+        "startLine": 674,
+        "startChar": 8,
+        "endLine": 682,
+        "endChar": 9
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66faaf27_63475a22",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7cddce3_96db781a",
       "range": {
         "startLine": 674,
         "startChar": 8,
