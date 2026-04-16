@@ -99,7 +99,6 @@ nl_catd catopen(const char* name, int oflag) { return (nl_catd)-1; }
 char* catgets(nl_catd catd, int set_id, int msg_id, const char* s) { return (char*)s; }
 int catclose(nl_catd catd) { return -1; }
 
-int getentropy(void *buffer, size_t length) { return -1; }
 char *getenv(const char *name) { return NULL; }
 
 extern void *gbl_malloc(size_t request_size, size_t alignment);
