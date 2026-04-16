@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a48b390_3caa1b75",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d36a693_326d362f",
+      "range": {
+        "startLine": 598,
+        "startChar": 43,
+        "endLine": 598,
+        "endChar": 46
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "748b483b_42511891",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Thanks for the suggestion, applied in the new patchset.",
       "parentUuid": "748b483b_42511891",
+      "range": {
+        "startLine": 652,
+        "startChar": 8,
+        "endLine": 655,
+        "endChar": 9
+      },
+      "revId": "28301ef610196057c1cc7ca32a9f5dbf38a9af9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152b2792_c9349674",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-16T15:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc06539_5f9bdd59",
       "range": {
         "startLine": 652,
         "startChar": 8,
