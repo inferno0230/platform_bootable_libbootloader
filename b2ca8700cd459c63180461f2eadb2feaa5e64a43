@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb569207_ebdfdbd5",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-16T03:42:19Z",
+      "side": 0,
+      "message": "is it necessary? check why tests fail",
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
