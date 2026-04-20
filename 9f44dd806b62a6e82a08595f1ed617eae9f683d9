@@ -1,0 +1,59 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783a9141_fc197873",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-20T00:10:34Z",
+      "side": 1,
+      "message": "Just to clarify.\nThis `AlignedMultiWriter` is used to write same data to multiple (slotted) partitions of the same size. So when we write here, we write same buffer to different locations (partitions). Right?",
+      "fixSuggestions": [
+        {
+          "fixId": "9fbd8971_348985b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/partition.rs",
+              "range": {
+                "startLine": 440,
+                "startChar": 0,
+                "endLine": 441,
+                "endChar": 0
+              },
+              "replacement": "    /// Write the aligned buffer to each underlying partition.\n    /// The same buffer is written to all partitions managed by this writer.\n"
+            },
+            {
+              "path": "gbl/libgbl/src/partition.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "            // Writes the same buffer to each partition.\n"
+            },
+            {
+              "path": "gbl/libgbl/src/partition.rs",
+              "range": {
+                "startLine": 453,
+                "startChar": 0,
+                "endLine": 454,
+                "endChar": 0
+              },
+              "replacement": "    /// Create a subrange AlignedMultiWriter using an offset and size in bytes for each\n    /// underlying partition.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
