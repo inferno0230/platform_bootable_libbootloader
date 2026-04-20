@@ -54,6 +54,24 @@
       ],
       "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c18ca7c_d719243e",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-20T17:07:49Z",
+      "side": 1,
+      "message": "That\u0027s correct. The abstractions introduced are\n\n`AlignedBlockWriter`, which is a more restrictive `BlockIo`, `IoAlignedBuffer`, which is a more restrictive/aligned buffer, `AlignedWriter` which is a thin writer wrapper for a single partition, and `AlignedMultiWriter`, which handles multicast write to slotted partitions.",
+      "parentUuid": "783a9141_fc197873",
+      "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
