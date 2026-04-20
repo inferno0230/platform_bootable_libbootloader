@@ -72,6 +72,24 @@
       "parentUuid": "783a9141_fc197873",
       "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f60cc5_0c5ca83d",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-20T22:22:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c18ca7c_d719243e",
+      "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
