@@ -110,6 +110,13 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
         efi_println!(entry, "Image path: {v}");
     }
 
+    #[cfg(any(debug_assertions, feature = "gbl_dev"))]
+    {
+        efi_println!(entry, "Running BoringSSL EC test...");
+        boringssl_sysdeps::test_boringssl_ecdsa();
+        efi_println!(entry, "BoringSSL EC test passed.");
+    }
+
     let disks = find_block_devices(&entry).inspect_err(|e| {
         report_error_and_reset(&entry, e, efi_types::GBL_EFI_DEBUG_ERROR_TAG_PARTITION)
     })?;
