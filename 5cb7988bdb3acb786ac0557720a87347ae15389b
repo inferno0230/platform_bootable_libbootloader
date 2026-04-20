@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c44726_0aa4f1f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-20T18:01:01Z",
+      "side": 1,
+      "message": "Looks good, just a few questions and comments.",
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2d4d6a_46eceffe",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-20T18:01:01Z",
+      "side": 1,
+      "message": "We can prevent an unwrap with `insert`.\n\n```\nlet status \u003d \u0026mut self.status;\nif let Some(cached) \u003d status {\n\tOk(cached)\n} else {\n\tstatus.insert...\n}\n```",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 41
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de22e494_d42d9798",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-20T18:01:01Z",
+      "side": 1,
+      "message": "The comment is misleading because pre parse `part` isn\u0027t an option. Maybe reword to \"the given partition name, or the empty string for raw disk access\".",
+      "range": {
+        "startLine": 712,
+        "startChar": 10,
+        "endLine": 712,
+        "endChar": 74
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3461ad_0f0e05f0",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-20T18:01:01Z",
+      "side": 1,
+      "message": "Is the eventual use of `fdr` for implementation of b/483148938?",
+      "range": {
+        "startLine": 742,
+        "startChar": 17,
+        "endLine": 742,
+        "endChar": 21
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5290b22_1d841e33",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-20T18:01:01Z",
+      "side": 1,
+      "message": "Do we have a test anywhere that raw disk writes are prohibited on prod builds regardless of lock state?",
+      "range": {
+        "startLine": 2832,
+        "startChar": 1,
+        "endLine": 2832,
+        "endChar": 51
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
