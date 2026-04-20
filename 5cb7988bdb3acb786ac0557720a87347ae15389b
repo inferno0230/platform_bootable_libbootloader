@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2894c93c_037a9ff8",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-20T20:25:16Z",
+      "side": 1,
+      "message": "Nice thanks! Switched to `match` also, feels much cleaner now",
+      "parentUuid": "3b2d4d6a_46eceffe",
+      "range": {
+        "startLine": 236,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 41
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de22e494_d42d9798",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-04-20T18:01:01Z",
       "side": 1,
       "message": "The comment is misleading because pre parse `part` isn\u0027t an option. Maybe reword to \"the given partition name, or the empty string for raw disk access\".",
+      "range": {
+        "startLine": 712,
+        "startChar": 10,
+        "endLine": 712,
+        "endChar": 74
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b21647_1bfbe8ae",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-20T20:25:16Z",
+      "side": 1,
+      "message": "Oops thanks good catch, done. Clarified the documentation overall as well.",
+      "parentUuid": "de22e494_d42d9798",
       "range": {
         "startLine": 712,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a52d858_4d2a3090",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-20T20:25:16Z",
+      "side": 1,
+      "message": "Yeah exactly, that will be hopefully coming shortly but seemed large enough that it was better to keep for a separate CL.",
+      "parentUuid": "bd3461ad_0f0e05f0",
+      "range": {
+        "startLine": 742,
+        "startChar": 17,
+        "endLine": 742,
+        "endChar": 21
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5290b22_1d841e33",
@@ -100,6 +172,30 @@
       "writtenOn": "2026-04-20T18:01:01Z",
       "side": 1,
       "message": "Do we have a test anywhere that raw disk writes are prohibited on prod builds regardless of lock state?",
+      "range": {
+        "startLine": 2832,
+        "startChar": 1,
+        "endLine": 2832,
+        "endChar": 51
+      },
+      "revId": "5cb7988bdb3acb786ac0557720a87347ae15389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fe9344_2f80baae",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2832,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-20T20:25:16Z",
+      "side": 1,
+      "message": "Yep, `test_flash_rejects_missing_partition()` in this file tests that case (although I think Austin will be landing a CL shortly to change this behavior, we\u0027re going to try to simplify to provide the same behavior in prod or dev builds)",
+      "parentUuid": "a5290b22_1d841e33",
       "range": {
         "startLine": 2832,
         "startChar": 1,
