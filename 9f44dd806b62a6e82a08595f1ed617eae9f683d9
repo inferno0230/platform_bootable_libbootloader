@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6822f84_14ca2e86",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-21T17:47:11Z",
+      "side": 1,
+      "message": "Why is this file removed? Did some AI think it\u0027s unnecessary?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8edb6421_6ab4822a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": ".gitignore",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "783a9141_fc197873",
         "filename": "gbl/libgbl/src/partition.rs",
         "patchSetId": 1
