@@ -17,22 +17,22 @@
 #ifndef __LOCALE_H__
 #define __LOCALE_H__
 
-#include <gbl/defs.h>
 #include <ctype.h>
+#include <gbl/defs.h>
 
 __BEGIN_DECLS
 
 struct lconv {
-  char *decimal_point;
-  char *thousands_sep;
-  char *grouping;
-  char *int_curr_symbol;
-  char *currency_symbol;
-  char *mon_decimal_point;
-  char *mon_thousands_sep;
-  char *mon_grouping;
-  char *positive_sign;
-  char *negative_sign;
+  char* decimal_point;
+  char* thousands_sep;
+  char* grouping;
+  char* int_curr_symbol;
+  char* currency_symbol;
+  char* mon_decimal_point;
+  char* mon_thousands_sep;
+  char* mon_grouping;
+  char* positive_sign;
+  char* negative_sign;
   char int_frac_digits;
   char frac_digits;
   char p_cs_precedes;
@@ -62,10 +62,12 @@ struct lconv {
 #define LC_NUMERIC_MASK (1 << LC_NUMERIC)
 #define LC_TIME_MASK (1 << LC_TIME)
 #define LC_MESSAGES_MASK (1 << 6)
-#define LC_ALL_MASK (LC_COLLATE_MASK | LC_CTYPE_MASK | LC_MONETARY_MASK | LC_NUMERIC_MASK | LC_TIME_MASK | LC_MESSAGES_MASK)
+#define LC_ALL_MASK                                                       \
+  (LC_COLLATE_MASK | LC_CTYPE_MASK | LC_MONETARY_MASK | LC_NUMERIC_MASK | \
+   LC_TIME_MASK | LC_MESSAGES_MASK)
 
-char *setlocale(int category, const char *locale);
-struct lconv *localeconv(void);
+char* setlocale(int category, const char* locale);
+struct lconv* localeconv(void);
 
 typedef void* _locale_t;
 typedef _locale_t locale_t;
@@ -73,13 +75,15 @@ locale_t uselocale(locale_t newloc);
 
 double _strtod_l(const char* nptr, char** endptr, _locale_t loc);
 long long _strtoi64_l(const char* nptr, char** endptr, int base, _locale_t loc);
-unsigned long long _strtoui64_l(const char* nptr, char** endptr, int base, _locale_t loc);
+unsigned long long _strtoui64_l(const char* nptr, char** endptr, int base,
+                                _locale_t loc);
 
-float strtof_l(const char *nptr, char **endptr, locale_t loc);
-long double strtold_l(const char *nptr, char **endptr, locale_t loc);
-double strtod_l(const char *nptr, char **endptr, locale_t loc);
-long long strtoll_l(const char *nptr, char **endptr, int base, locale_t loc);
-unsigned long long strtoull_l(const char *nptr, char **endptr, int base, locale_t loc);
+float strtof_l(const char* nptr, char** endptr, locale_t loc);
+long double strtold_l(const char* nptr, char** endptr, locale_t loc);
+double strtod_l(const char* nptr, char** endptr, locale_t loc);
+long long strtoll_l(const char* nptr, char** endptr, int base, locale_t loc);
+unsigned long long strtoull_l(const char* nptr, char** endptr, int base,
+                              locale_t loc);
 
 static inline int isalnum_l(int c, locale_t l) { return isalnum(c); }
 static inline int isalpha_l(int c, locale_t l) { return isalpha(c); }

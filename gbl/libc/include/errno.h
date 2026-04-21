@@ -17,12 +17,10 @@
 #ifndef __ERRNO_H__
 #define __ERRNO_H__
 
-#include <gbl/defs.h>
-
 __BEGIN_DECLS
 
 extern int errno;
 
 __END_DECLS
 
-#endif
+#endif  // __ERRNO_H__
