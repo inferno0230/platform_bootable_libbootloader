@@ -360,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe9f57eb_8f656799",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-21T19:48:19Z",
+      "side": 1,
+      "message": "\u003e if we want to be able to read and write to arbitrarily sized and aligned buffers at arbitrary byte offsets in storage, we still need some of the abstractions involved,\n\nWhy is that abstraction needed? I thought the Disk API on top of BlockIO is designed for general unaligned access? Almost all storage drivers require buffer and block alignment. This new abstraction basically requires the vendor to internally implement the same algorithm as Disk APIs for their drivers (i.e. EFI_DISK_IO_PROTOCOL), but this is exactly what we want to prevent in the first place, as we have suffered multiple incidences of buggy drivers when they try to do so (estelle, NUC).\n\nOr are you thinking of multiple concurrent unaligned write? If that\u0027s the case, I think it\u0027s still simpler to 1. make `BlockIo` shareable, 2. turn the `scratch_buffer` in Disk into a shareable scratch buffer pool so that `Disk` becomes shareable too. Then you can add disk into arbitrary number of `Task` objects for scheduling. This unifies both cases of concurrent aligned/unaligned write and also let us avoid having to assume power-of-two and find a GCM for all alignment/block size\n\n\u003e BlockIo (arbitrary access, scratch buffer is input)\n\nBlockIO already requires that the input buffer should be aligned and window is at block boundary. It\u0027s not arbitrary access. `Disk` owns a scratch buffer and provides algorithm on top of BlockIO for arbitrary unaligned access.\n\n\u003e I\u0027d argue that for most operations byte granular offsets into storage are not necessary: the one counterexample I can think of is fetch/flash using the extended partition syntax. \n\nIIUC for sparse images, we have no control on the offset of data chunks in the image, which can be unaligned. Thus unaligned support is still critical. I know that we want to replace it with streaming flash but I don\u0027t think this is something we can realistically deprecated in the short term.",
+      "parentUuid": "6bff4aa3_8f453246",
+      "range": {
+        "startLine": 541,
+        "startChar": 8,
+        "endLine": 541,
+        "endChar": 60
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d95a0bf_6b36d9c6",
         "filename": "gbl/libstorage/src/ram_block.rs",
         "patchSetId": 3
