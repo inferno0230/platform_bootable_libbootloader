@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d385e3_7eb72d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T18:06:02Z",
+      "side": 1,
+      "message": "This seems useful to me, but LMK if you think it\u0027s more trouble than it\u0027s worth and we should just rely on unittests to check access behavior instead",
+      "revId": "a3526a3a664436bfc9c2bafe6d5822221ede543a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
