@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758bb048_4b8d5a8c",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-21T13:09:56Z",
+      "side": 1,
+      "message": "@dpursell@google.com just to confirm, is it really the case still. I thought we can handle panics now, isn\u0027t it?",
+      "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

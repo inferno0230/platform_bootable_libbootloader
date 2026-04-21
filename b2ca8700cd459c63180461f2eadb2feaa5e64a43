@@ -52,6 +52,24 @@
       "parentUuid": "66106595_ead376c0",
       "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798ca041_d968354c",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-21T13:09:56Z",
+      "side": 0,
+      "message": "Thanks, for the context and interesting offline discussion. Got back to GBL-level GEMINI.md.",
+      "parentUuid": "242570b6_b95ac93d",
+      "revId": "b2ca8700cd459c63180461f2eadb2feaa5e64a43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
