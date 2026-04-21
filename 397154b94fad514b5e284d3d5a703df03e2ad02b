@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba995fdc_27332d36",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2026-04-21T16:17:46Z",
+      "side": 1,
+      "message": "can we do this using commit hooks from git side?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "397154b94fad514b5e284d3d5a703df03e2ad02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
