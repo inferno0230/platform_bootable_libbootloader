@@ -33,6 +33,23 @@
       "message": "Looks good to me, patch 4 addresses all concerns that got raised. I\u0027ll let Yecheng give the +2 since he\u0027s more familiar with the async tradeoffs particular to the codebase.",
       "revId": "e82ae59d1ba6d18810a69383cf568fd8a0112c59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062d07a3_2b245c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-21T18:02:48Z",
+      "side": 1,
+      "message": "Sorry for the delay. Can you add a TODO comment somewhere for adding unittest for this change. If you are interested, there seems to be a test super image under liblp/testdata/super.bin that may be helpful @zhangkelvin@google.com may know more. But otherwise LGTM.",
+      "revId": "e82ae59d1ba6d18810a69383cf568fd8a0112c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
