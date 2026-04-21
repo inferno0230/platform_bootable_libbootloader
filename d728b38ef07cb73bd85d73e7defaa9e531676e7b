@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e1c3a2_a9a826d0",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T18:18:58Z",
+      "side": 1,
+      "message": "Yes, yes it is.",
+      "parentUuid": "87dc9174_324bbd20",
+      "range": {
+        "startLine": 39,
+        "startChar": 61,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e87c6cb_d85e3cab",
@@ -77,6 +101,24 @@
       "writtenOn": "2026-04-21T00:00:44Z",
       "side": 1,
       "message": "I think `fold()` might be useful here to find the maxes in a single loop while also handling the default values. Something like this maybe?\n\n```\nlet (max_alignment, max_block_size) \u003d ops\n  .disks\n  .iter()\n  .map(|d| d.block_info())\n  .fold(\n      (core::mem::size_of::\u003cu32\u003e, 1),\n      |acc, x| (acc.0.max(x.alignment), acc.1.max(x.block_size))\n  );\n```",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8045466_214b0832",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T18:18:58Z",
+      "side": 1,
+      "message": "That\u0027s very clever, I wouldn\u0027t have thought of that. My plan was to hope that the compiler was smart enough to do loop unrolling and loop fusion.\n\nI\u0027ll take some time to put together a general helper utility.",
+      "parentUuid": "2e87c6cb_d85e3cab",
       "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -134,6 +176,30 @@
       "writtenOn": "2026-04-21T00:00:44Z",
       "side": 1,
       "message": "Allowing `Clone` makes this safety requirement quite a bit dicier. It\u0027s relatively straightforward to make sure a single object always drops before closing the protocol, it\u0027s a lot harder once you have to make sure an arbitrary number of objects do.\n\nCould we just re-open a new instance of the protocol when needed rather than cloning the same instance?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 65
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72d8da0_442a17ba",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T18:18:58Z",
+      "side": 1,
+      "message": "I\u0027m still not sure I have a good mental model of the Client protocol provider, but I agree, making Clients Clone invalidates certain ownership assumptions. I will do a reread to shore up my model and see if reopening will work.",
+      "parentUuid": "9be2866c_9bb067c5",
       "range": {
         "startLine": 137,
         "startChar": 0,
@@ -241,6 +307,30 @@
       "writtenOn": "2026-04-21T17:47:11Z",
       "side": 1,
       "message": "I think we have gone a big circle for the simple goal of making write_blocks() shareable. This may also be misleading because it\u0027s not easy for the backend to see that `write_blocks(\u0026mut self..` is actually required to be shareable due to `create_aligned_writer(\u0026self)`. I think we should just take this chance to make the entire BlockIO shareable, i.e `BlockIo::read_blocks(\u0026self..)` and `BlockIo::write_block(\u0026self)` then make the doc explicit that backend needs to properly manage shared access, request queue management. UFS supports concurrent reading while writing, so this will be a relevant change sooner or later, but I don\u0027t want to add another layer of abstraction for that later. This also let us avoid the pitfall of Clone and additional hidden types that could make it difficult to integrate into the `Task` object.\n\nWe can still have IoAlignedBuffer and these as provided methods in BlockIO. I wouldn\u0027t worry too much about the necessity of AlignmentToken. Because if caller really want it, they can trigger a write once, stored the token themselves and reuse it for all other calls in the future.",
+      "range": {
+        "startLine": 541,
+        "startChar": 8,
+        "endLine": 541,
+        "endChar": 60
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bff4aa3_8f453246",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T18:18:58Z",
+      "side": 1,
+      "message": "Collapsing the AlignedWriter abstraction into BlockIo and requiring that BlockIo be sharable and copyable solves some problems, definitely.\n\nHowever, if we want to be able to read and write to arbitrarily sized and aligned buffers at arbitrary byte offsets in storage, we still need some of the abstractions involved, but I think they can be moved higher in the abstraction hierarchy.\n\nCurrently, the hierarchy is \n\nBlockIo (arbitrary access, scratch buffer is input)\nDisk (owns a BlockIo and a scratch buffer)\nGblDisk (abstracts raw disk and GPT partition)\nMultiPartitionIo (multicast write to partitions)\n\nI\u0027d argue that for most operations byte granular offsets into storage are not necessary: the one counterexample I can think of is fetch/flash using the extended partition syntax. A new hierarchy might look like this:\n\nBlockIo (block access, uses IoAlignedBuffer, implementation is responsible for interleaving concurrent reads and writes)\nBoundedIo (wraps a borrowed BlockIo and partition bounds (0..\u003dlength for raw disk))\nMulticastIo (multicast write to (slotted) partitions)\nDisk(owns a BlockIo, if disk is partitioned owns an in-memory GPT, generates MulticastIo. Gates access to partition table modification, provides abstractions for byte granular disk access and arbitrarily aligned/sized read/write buffers).\n\nThis would be an extensive and invasive change, but it solves the problems I\u0027ve been running into, and I don\u0027t think it would have too much negative impact on real world operations.\n\nWhat do others think? I can write this up into a more formal proposal if necessary.",
+      "parentUuid": "e94daf22_c5283527",
       "range": {
         "startLine": 541,
         "startChar": 8,
