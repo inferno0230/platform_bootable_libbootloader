@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c08dfc4b_254c880f",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T17:35:10Z",
+      "side": 1,
+      "message": "Would it be reasonable to mention using existing scratch buffers as temporary storage if large objects need to be allocated?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "397154b94fad514b5e284d3d5a703df03e2ad02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137b67e6_2db50686",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T17:35:10Z",
+      "side": 1,
+      "message": "or Atomics",
+      "range": {
+        "startLine": 45,
+        "startChar": 73,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "397154b94fad514b5e284d3d5a703df03e2ad02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba995fdc_27332d36",
         "filename": "gbl/GEMINI.md",
         "patchSetId": 7

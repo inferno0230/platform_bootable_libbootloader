@@ -34,6 +34,24 @@
       "parentUuid": "758bb048_4b8d5a8c",
       "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252c90a4_1c05ccc6",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T17:35:10Z",
+      "side": 1,
+      "message": "David is correct; `panic!`, `unwrap` and so forth should cause an error message and a reset unless something has gone very wrong. That having been said, `unwrap` is still often a code smell, and it\u0027s worth providing some emphasis in GEMINI.md to encourage agents to consider less common patterns if it avoids an unwrap. \n\n`panic!` and `expect` should carry their messages through, but the tag will be generic.",
+      "parentUuid": "336d4820_c2ba3844",
+      "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
