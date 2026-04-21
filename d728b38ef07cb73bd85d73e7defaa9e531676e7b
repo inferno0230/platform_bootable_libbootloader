@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd47b01_6f1c4f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T00:00:44Z",
+      "side": 1,
+      "message": "Just a few initial thoughts, wanted to submit them for now but will continue reviewing tomorrow",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bcb08e9_2a04be8e",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T00:00:44Z",
+      "side": 1,
+      "message": "nit: try to avoid `as` numeric conversions if at all possible, it\u0027s too easy to unexpectedly truncate or wrap\n\n(Non-load-bearing code such as the print conversions below are fine, but when we actually use a value for calculations I\u0027d prefer `try_into().unwrap()` or similar)",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87dc9174_324bbd20",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T00:00:44Z",
+      "side": 1,
+      "message": "Is this supposed to be `block_size`?",
+      "range": {
+        "startLine": 39,
+        "startChar": 61,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e87c6cb_d85e3cab",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T00:00:44Z",
+      "side": 1,
+      "message": "I think `fold()` might be useful here to find the maxes in a single loop while also handling the default values. Something like this maybe?\n\n```\nlet (max_alignment, max_block_size) \u003d ops\n  .disks\n  .iter()\n  .map(|d| d.block_info())\n  .fold(\n      (core::mem::size_of::\u003cu32\u003e, 1),\n      |acc, x| (acc.0.max(x.alignment), acc.1.max(x.block_size))\n  );\n```",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194f7b12_a6735248",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T00:00:44Z",
+      "side": 1,
+      "message": "Same notes as before - it may also be worth extracting this to a small helper function since it\u0027s not totally trivial and we want to make sure the implementations stay in sync.",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be2866c_9bb067c5",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T00:00:44Z",
+      "side": 1,
+      "message": "Allowing `Clone` makes this safety requirement quite a bit dicier. It\u0027s relatively straightforward to make sure a single object always drops before closing the protocol, it\u0027s a lot harder once you have to make sure an arbitrary number of objects do.\n\nCould we just re-open a new instance of the protocol when needed rather than cloning the same instance?",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 65
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
