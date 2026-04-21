@@ -384,6 +384,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba8c090a_49271c0f",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T20:08:21Z",
+      "side": 1,
+      "message": "\u003e BlockIO already requires that the input buffer should be aligned and window is at block boundary. It\u0027s not arbitrary access.\n\nRight, that\u0027s what the code in libstorage/src/algorithm.rs is for. I oversimplified. My argument is that the arbitrary access abstraction should be pushed out of Disk almost to the top of the hierarchy.\n\n\u003e This new abstraction basically requires the vendor to internally implement the same algorithm as Disk APIs for their drivers (i.e. EFI_DISK_IO_PROTOCOL)\n\nI don\u0027t think I understand; isn\u0027t one of the design goals of EFI_BLOCK_IO2 multiple, concurrent access? And if we don\u0027t change TPL, shouldn\u0027t EFI_BLOCK_IO still be safe with multiple access?\n\n\u003e Or are you thinking of multiple concurrent unaligned write?\n\nIf at all possible, I would like not to support concurrent unaligned writes.\n\n\u003e for sparse images, we have no control on the offset of data chunks in the image, which can be unaligned\n\nCorrect, unaligned write buffers are something we need to support, but the sparse chunks are denominated in full (sparse) blocks, so we don\u0027t need to support fine grained write offsets. Even though the sparse block size can nominally be any power of 2, it seems like 4096 byte blocks is a close to required can be.",
+      "parentUuid": "fe9f57eb_8f656799",
+      "range": {
+        "startLine": 541,
+        "startChar": 8,
+        "endLine": 541,
+        "endChar": 60
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d95a0bf_6b36d9c6",
         "filename": "gbl/libstorage/src/ram_block.rs",
         "patchSetId": 3
