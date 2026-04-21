@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deaa7049_b48f115a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T19:09:02Z",
+      "side": 1,
+      "message": "After some consideration on @zyecheng@google.com\u0027s comment regarding refining abstractions, I\u0027m going to reduce the scope of this CL to introducing IoAlignedBuffer and threading it through to fastboot buffers. Removing Aligned{Block,Multi,}Writer. Not sure yet about making opt-in protocols Clonable, but that is probably going to be removed as well.",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bcb08e9_2a04be8e",
