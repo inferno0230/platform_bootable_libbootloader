@@ -15,7 +15,7 @@
 load("@gbl//toolchain:gbl_toolchain.bzl", "link_static_cc_library")
 load("@gbl//toolchain:gbl_workspace_util.bzl", "ANDROID_RUST_LINTS")
 load("@rules_cc//cc:defs.bzl", "cc_library")
-load("@rules_rust//rust:defs.bzl", "rust_library")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 load("@rules_rust_bindgen//:defs.bzl", "rust_bindgen")
 
 package(
@@ -32,7 +32,17 @@ rust_library(
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
+        ":bssl-sys",
         "@gbl//libc",
+    ],
+)
+
+rust_test(
+    name = "ec_test",
+    crate = ":sysdeps",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        "@boringssl//:crypto_baremetal",
     ],
 )
 
