@@ -16,6 +16,24 @@
       "message": "@dpursell@google.com just to confirm, is it really the case still. I thought we can handle panics now, isn\u0027t it?",
       "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336d4820_c2ba3844",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-21T15:48:36Z",
+      "side": 1,
+      "message": "Yeah I think it\u0027s OK to `unwrap()` etc, our panic handler hooks should do the right thing but will provide a generic error message that may not be super helpful. `report_error_and_reset()` allows plumbing specific error reasons/messages through which may be preferred for places with higher likelihood of occurring (e.g. backend UEFI error vs simple type conversions).\n\n@dovs@google.com please correct me if this is incorrect.",
+      "parentUuid": "758bb048_4b8d5a8c",
+      "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
