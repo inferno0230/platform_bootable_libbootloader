@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48be1ee_6937eee0",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "7bcb08e9_2a04be8e",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87dc9174_324bbd20",
@@ -140,6 +164,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b93d17c_09645cf4",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8045466_214b0832",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b1e4c3_cca9b518",
@@ -165,6 +207,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e265d79b_c37f077b",
+        "filename": "gbl/efi/src/efi_blocks.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "We may need to tweak Protocol to make the shared vs. exclusive mode open more explicit. It already has some rough edges, but we\u0027ve mostly gotten around that by not closing protocols on drop.",
+      "parentUuid": "53b1e4c3_cca9b518",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 83
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "194f7b12_a6735248",
         "filename": "gbl/efi/src/fuchsia_boot.rs",
         "patchSetId": 3
@@ -176,6 +242,24 @@
       "writtenOn": "2026-04-21T00:00:44Z",
       "side": 1,
       "message": "Same notes as before - it may also be worth extracting this to a small helper function since it\u0027s not totally trivial and we want to make sure the implementations stay in sync.",
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9889c3_68bffa2a",
+        "filename": "gbl/efi/src/fuchsia_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "194f7b12_a6735248",
       "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -227,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6edcc5_1e5d345e",
+        "filename": "gbl/libefi_types/src/protocol/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "Removed the Clone in favor of Yecheng\u0027s argument that BlockIo should be more sharable, details to be determined. In any case, the scope of this CL has been narrowed.",
+      "parentUuid": "d72d8da0_442a17ba",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 65
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a9833f8_c1fbac0b",
@@ -240,6 +348,30 @@
       "writtenOn": "2026-04-21T17:47:11Z",
       "side": 1,
       "message": "Can these be made into an helper? It seems to introduce a lot of code bloat.",
+      "range": {
+        "startLine": 2004,
+        "startChar": 8,
+        "endLine": 2009,
+        "endChar": 19
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a5620d_54e6e25b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 2009,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "3a9833f8_c1fbac0b",
       "range": {
         "startLine": 2004,
         "startChar": 8,
@@ -307,6 +439,30 @@
           ]
         }
       ],
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a9a460_c3573658",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "If you think it\u0027s better to store offset and length, it\u0027d also be better to make IoAlignedBuffer generic over its storage to allow ownership. That solves some of the verbosity in the unit tests that you pointed out.",
+      "parentUuid": "925fe280_ff03e2a9",
+      "range": {
+        "startLine": 111,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 22
+      },
       "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -453,6 +609,30 @@
           ]
         }
       ],
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88198917_d11d9fc2",
+        "filename": "gbl/libstorage/src/ram_block.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "This did indeed turn out to be a problem in later patches in the chain. I had hoped to work around it using RefCell so that the underlying storage was _not_ copied but the RamBlockIo struct was still copyable, but it didn\u0027t work very well.",
+      "parentUuid": "9d95a0bf_6b36d9c6",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 44
+      },
       "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

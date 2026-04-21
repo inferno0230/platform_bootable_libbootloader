@@ -44,6 +44,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7369457_2c560c64",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-21T22:41:21Z",
+      "side": 1,
+      "message": "This was part of a fight I was having with rust-gdb to add symbols and line info to unit test binaries. I didn\u0027t want to include my modifications to bazel.bazelrc, but I also didn\u0027t want to lose them.",
+      "parentUuid": "c6822f84_14ca2e86",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "783a9141_fc197873",
         "filename": "gbl/libgbl/src/partition.rs",
         "patchSetId": 1
