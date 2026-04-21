@@ -32,7 +32,17 @@ rust_library(
     edition = "2021",
     rustc_flags = ANDROID_RUST_LINTS,
     deps = [
+        ":bssl-sys",
         "@gbl//libc",
+    ],
+)
+
+rust_test(
+    name = "ec_test",
+    crate = ":sysdeps",
+    rustc_flags = ANDROID_RUST_LINTS,
+    deps = [
+        "@boringssl//:crypto_baremetal",
     ],
 )
 
