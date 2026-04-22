@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa59924_3d6f7fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-22T07:18:40Z",
+      "side": 1,
+      "message": "Seems the submit process was blocked on ``Review-Enforcement``, it says ``Two trusted contributors must approve the change``.\n\nCould anyone help on that?\n\nThank you!",
+      "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
