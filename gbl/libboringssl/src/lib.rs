@@ -20,16 +20,12 @@
 use core::ffi::c_void;
 extern crate bssl_sys;
 
-
-
 /// A simple test that verifies BoringSSL ECDSA P-256 functionality.
 ///
 /// This is intended to be run during boot in debug builds to ensure the baremetal
 /// BoringSSL target is working correctly.
 pub fn test_boringssl_ecdsa() {
-
     extern "C" {
-        fn EC_GROUP_new_by_curve_name(nid: i32) -> *mut c_void;
         fn EC_GROUP_free(group: *mut c_void);
         fn EC_KEY_new() -> *mut c_void;
         fn EC_KEY_free(key: *mut c_void);
@@ -70,7 +66,7 @@ pub fn test_boringssl_ecdsa() {
 
     // SAFETY: BoringSSL FFI calls.
     unsafe {
-        let group = EC_GROUP_new_by_curve_name(bssl_sys::NID_X9_62_prime256v1 as i32);
+        let group = bssl_sys::EC_group_p256() as *mut c_void;
         assert!(!group.is_null());
 
         let key = EC_KEY_new();
@@ -118,7 +114,6 @@ pub fn test_boringssl_ecdsa() {
         EC_KEY_free(key);
         EC_GROUP_free(group);
     }
-
 }
 
 #[cfg(test)]
@@ -127,8 +122,6 @@ mod test {
 
     #[test]
     fn test_ecdsa_p256() {
-
-
         #[no_mangle]
         extern "Rust" fn gbl_print_string(_s: &dyn core::fmt::Display) {}
 
