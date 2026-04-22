@@ -50,6 +50,24 @@
       "message": "Sorry for the delay. Can you add a TODO comment somewhere for adding unittest for this change. If you are interested, there seems to be a test super image under liblp/testdata/super.bin that may be helpful @zhangkelvin@google.com may know more. But otherwise LGTM.",
       "revId": "e82ae59d1ba6d18810a69383cf568fd8a0112c59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc703d77_3c969c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-22T02:35:15Z",
+      "side": 1,
+      "message": "@zyecheng@google.com Thanks for the comments! I added a TODO in the ``gbl/libgbl/src/fastboot/vars.rs`` in the new patchset. Could you please help review?\n\nIf the latest patchset is ok for you, could you also help merge this commit as seems I don\u0027t have permission to do that.\n\nThank you!",
+      "parentUuid": "062d07a3_2b245c41",
+      "revId": "e82ae59d1ba6d18810a69383cf568fd8a0112c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
