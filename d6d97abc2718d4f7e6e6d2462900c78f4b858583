@@ -24,6 +24,40 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a9cea1_78115dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-22T18:18:06Z",
+      "side": 1,
+      "message": "This is really cool, I think this will be a lot better way to integrate boringssl thanks!",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6139862f_8f2206f7",
+        "filename": "gbl/libboringssl/include/openssl/dtls1.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-22T18:18:06Z",
+      "side": 1,
+      "message": "Why do we need these empty header files? If possible could we add a comment to the top of each indicating why it\u0027s here (or referring to a central doc)? Probably good to include our standard copyright header as well",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508c6865_138cd000",
@@ -43,6 +77,64 @@
         "endLine": 28,
         "endChar": 15
       },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65fc14c_bb292108",
+        "filename": "gbl/libc/include/inttypes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-22T18:18:06Z",
+      "side": 1,
+      "message": "X is for printing capital hex (e.g. 00AB), x is for lowercase (00ab)",
+      "parentUuid": "508c6865_138cd000",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35ec304_22da5bc1",
+        "filename": "gbl/libc/include/io.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-22T18:18:06Z",
+      "side": 1,
+      "message": "nit: even do-nothing files like this should have our standard copyright header",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2a2af8_9020a6bf",
+        "filename": "gbl/libc/include/nl_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-22T18:18:06Z",
+      "side": 1,
+      "message": "Same re: header",
       "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

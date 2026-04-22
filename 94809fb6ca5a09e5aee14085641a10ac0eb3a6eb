@@ -69,6 +69,30 @@
       },
       "revId": "94809fb6ca5a09e5aee14085641a10ac0eb3a6eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9c980c_b03e1368",
+        "filename": "gbl/libc/src/stdlib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-22T18:18:06Z",
+      "side": 1,
+      "message": "Yeah I\u0027d be a bit nervous about relying on those internal details, if we ever change them in `gbl_malloc` there\u0027s no way we\u0027ll remember to come change this too.\n\nIf it\u0027s difficult to expose some common helpers, you could use use LINT.IfChange/LINT.ThenChange as a reminder that these must stay in sync",
+      "parentUuid": "ec4ae51a_a98996c1",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "94809fb6ca5a09e5aee14085641a10ac0eb3a6eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
