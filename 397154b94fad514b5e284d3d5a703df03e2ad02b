@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "630ad88a_60ac84f3",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-22T01:22:15Z",
+      "side": 1,
+      "message": "The definitions of the scratch buffer may vary from case to case. In case of Android, scratch buffer is \"general_load\". When we obtain the vendor DICE handover we temporary treat \"pvmfw\" buffer as a scratch one. In case of fastboot - some fastboot-specific buffer may be treated as a scratch. Taken all that complexity that I\u0027m a bit sceptical about trying to be that specific, but quickly mention that some buffer may be used instead of allocation could be useful. Added that.",
+      "parentUuid": "c08dfc4b_254c880f",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "397154b94fad514b5e284d3d5a703df03e2ad02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "137b67e6_2db50686",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130b69e7_85a27dfc",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-22T01:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "137b67e6_2db50686",
+      "range": {
+        "startLine": 45,
+        "startChar": 73,
+        "endLine": 45,
+        "endChar": 74
+      },
+      "revId": "397154b94fad514b5e284d3d5a703df03e2ad02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba995fdc_27332d36",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-04-21T16:17:46Z",
       "side": 1,
       "message": "can we do this using commit hooks from git side?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "397154b94fad514b5e284d3d5a703df03e2ad02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01aaf2a_15e7942d",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-22T01:22:15Z",
+      "side": 1,
+      "message": "This approach sounds more formalized than trying to train an AI to do it, so I agree. Since the formatting tools are not provided within the GBL tree, we will have to rely on them being available in the global `PATH`, which sounds acceptable to me. Updated the [bug](https://b.corp.google.com/issues/497925322) description. I will handle this in a follow-up CL.",
+      "parentUuid": "ba995fdc_27332d36",
       "range": {
         "startLine": 78,
         "startChar": 0,

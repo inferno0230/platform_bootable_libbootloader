@@ -52,6 +52,24 @@
       "parentUuid": "336d4820_c2ba3844",
       "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "989b4d2e_0af4185d",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-22T01:22:15Z",
+      "side": 1,
+      "message": "Thanks for the context, useful for me. Keep it as-is then.",
+      "parentUuid": "252c90a4_1c05ccc6",
+      "revId": "be52d32a9516fe6092c4c5aa7c3d8d283e128d31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
