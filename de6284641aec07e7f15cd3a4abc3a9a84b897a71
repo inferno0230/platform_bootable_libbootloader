@@ -16,6 +16,40 @@
       "message": "Seems the submit process was blocked on ``Review-Enforcement``, it says ``Two trusted contributors must approve the change``.\n\nCould anyone help on that?\n\nThank you!",
       "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5fe2f3b_e8e90102",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-22T15:22:16Z",
+      "side": 1,
+      "message": "nit: merge with other imports above?",
+      "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d05a553_f40c536c",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-22T15:22:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also handle None output for `split_partition_suffix` to add `PartHasSlot(base_name, PartHasSlot::NO)` if not slotted partition inside `super`?",
+      "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
