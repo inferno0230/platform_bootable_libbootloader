@@ -42,6 +42,25 @@ void* bsearch(const void* key, const void* base, size_t nmemb, size_t size,
 
 int errno = 0;
 
+void qsort(void *base, size_t nmemb, size_t size,
+           int (*compar)(const void *, const void *)) {
+    char *base_ptr = (char *)base;
+    for (size_t i = 0; i < nmemb; i++) {
+        for (size_t j = 0; j < nmemb - 1 - i; j++) {
+            char *p1 = base_ptr + j * size;
+            char *p2 = base_ptr + (j + 1) * size;
+            if (compar(p1, p2) > 0) {
+                // Swap
+                for (size_t k = 0; k < size; k++) {
+                    char tmp = p1[k];
+                    p1[k] = p2[k];
+                    p2[k] = tmp;
+                }
+            }
+        }
+    }
+}
+
 #ifdef __GBL_LIBC_STUBS__
 
 extern void* gbl_malloc(size_t request_size, size_t alignment);
