@@ -467,6 +467,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf0b4c0_8a3ed694",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T22:34:53Z",
+      "side": 1,
+      "message": "Resolved by making IoAlignedBuffer generic over AsMut\u003c[u8]\u003e + AsRef\u003c[u8]\u003e and storing a range. This also cleans up unit tests.",
+      "parentUuid": "25a9a460_c3573658",
+      "range": {
+        "startLine": 111,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "d728b38ef07cb73bd85d73e7defaa9e531676e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94daf22_c5283527",

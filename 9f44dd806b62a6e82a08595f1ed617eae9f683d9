@@ -66,6 +66,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c19a4b_851c29d4",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T22:34:53Z",
+      "side": 1,
+      "message": "Removed from gitignore",
+      "parentUuid": "b7369457_2c560c64",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "9f44dd806b62a6e82a08595f1ed617eae9f683d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "783a9141_fc197873",
