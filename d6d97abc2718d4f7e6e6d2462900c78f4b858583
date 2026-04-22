@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58fc8f1_5469ed72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T16:23:10Z",
+      "side": 1,
+      "message": "Don\u0027t think `test_data.rs` is in this CL. Does it belong to another patch in the chain?",
+      "range": {
+        "startLine": 16,
+        "startChar": 53,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "508c6865_138cd000",
+        "filename": "gbl/libc/include/inttypes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T16:23:10Z",
+      "side": 1,
+      "message": "Is there a difference between `PRIX32` and `PRIx32`, or is one a typo?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 15
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c892e31_68ff7ba5",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T16:23:10Z",
+      "side": 1,
+      "message": "Nit: add a `// __GBL_LIBC_STUBS__` closing comment so it\u0027s obvious what the endif belongs to.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 6
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbf6cd7_a31e6181",
+        "filename": "gbl/libefi/src/efi_rng_c.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T16:23:10Z",
+      "side": 1,
+      "message": "This should also be added to the above safety: that it is mandatory that the global efi entry be initialized before calling `getentropy`.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9c4692_a61409da",
+        "filename": "gbl/libefi/src/efi_rng_c.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-22T16:23:10Z",
+      "side": 1,
+      "message": "I\u0027m of two minds about this, but what do you think about moving the `let mut buf` up into its own unsafe block? That lets us condense the `with_global_efi_entry` call to a single expression that merits a single unsafe block/comment.\n\nI.e., I _think_ this should work:\n\n```\nlet mut buf \u003d unsafe {from_raw_parts_mut(buffer, length)};\nlet res \u003d unsafe {\n\twith_global_efi_entry(|e| {\n\t\te\n\t\t.system_table_checked()\n\t\t.and_then(|st| st.boot_services_checked())\n\t\t.and_then(|bs| bs.find_first_and_open::\u003cRandomNumberGeneratorProtocol\u003e())\n\t\t.and_then(|rng| rng.get_rng_bytes(RngAlgorithm::Default, \u0026mut buf))\t\t\t\n})};\n\nif res.is_ok() {\n\t0\n} else {\n\t-1\n}\n\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
