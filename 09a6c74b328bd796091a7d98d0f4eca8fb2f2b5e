@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab5c60c9_ad879f39",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-23T14:19:51Z",
+      "side": 1,
+      "message": "\"EFI platform hooks\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 50,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "09a6c74b328bd796091a7d98d0f4eca8fb2f2b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b40f95d4_e45e424a",
         "filename": "gbl/gemini/root_gemini.md",
         "patchSetId": 8
