@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112395dd_a9d9e5c5",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-23T19:54:49Z",
+      "side": 1,
+      "message": "Will make that more clear.",
+      "parentUuid": "788d5e12_b033fd80",
+      "range": {
+        "startLine": 442,
+        "startChar": 13,
+        "endLine": 442,
+        "endChar": 62
+      },
+      "revId": "9510da485bbd48947837b1550703363ffa1d52e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf1033a_84cfd466",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdde9d2_c0fb6e78",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-23T19:54:49Z",
+      "side": 1,
+      "message": "Once it was commented out in the Drop implementation it was only ever used in test code. It\u0027s safe to delete now.",
+      "parentUuid": "dbf1033a_84cfd466",
+      "range": {
+        "startLine": 454,
+        "startChar": 7,
+        "endLine": 454,
+        "endChar": 21
+      },
+      "revId": "9510da485bbd48947837b1550703363ffa1d52e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e319bd_03899eaa",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-04-23T19:51:25Z",
       "side": 1,
       "message": "It is possible/worth removing this now that we don\u0027t need it for closing?",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "9510da485bbd48947837b1550703363ffa1d52e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59dc566_915a238c",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-23T19:54:49Z",
+      "side": 1,
+      "message": "It\u0027s still used by protocols opened via a ServiceBindingProtocol. Those _are_ explicitly closed due to the way they are created and wrapped. It\u0027s also possible to open more than one protocol on a handle, which is what we do when enumerating disks; it may be desirable in the future to take an existing device from a Protocol struct and try to open additional protocols on it.",
+      "parentUuid": "76e319bd_03899eaa",
       "range": {
         "startLine": 298,
         "startChar": 0,
