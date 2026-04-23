@@ -18,5 +18,8 @@
 #include <dice/dice.h>
 #include <dice/ops.h>
 #include <dice/ops/trait/cose.h>
+#include <dice/config/cose_key_config.h>
+#include <dice/android.h>
+#include <dice/cbor_reader.h>
 
 #endif  // DICE_BINDGEN_DICE_H_

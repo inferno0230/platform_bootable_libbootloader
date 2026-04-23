@@ -22,21 +22,103 @@
 use core::ffi::CStr;
 use core::ptr;
 use opendice_android_bindgen::{
+    CborIn, CborReadArray, CborReadBstr, CborReadInt, CborReadMap, CborReadResult, CborReadSkip,
     DiceAndroidConfigValues, DiceAndroidFormatConfigDescriptor, DiceAndroidHandoverMainFlow,
     DICE_ANDROID_CONFIG_COMPONENT_NAME, DICE_ANDROID_CONFIG_COMPONENT_VERSION,
     DICE_ANDROID_CONFIG_RESETTABLE, DICE_ANDROID_CONFIG_RKP_VM_MARKER,
     DICE_ANDROID_CONFIG_SECURITY_VERSION,
 };
+use opendice_cbor_bindgen::{kCoseAlgEdDsa, kCoseAlgEs256, kCoseAlgEs384, DiceContext, DiceKeyAlgorithm};
 
 mod clear_memory;
 
 pub mod dice;
-use dice::{context, InputValues};
+use dice::InputValues;
 
 pub use dice::dice_android_main_flow;
 
 pub mod error;
 use error::{check_result, Result};
+
+/// Extracts the COSE algorithm from the last DICE node in the BCC chain.
+///
+/// The BCC chain is a CBOR array: [root_pubkey, cert1, cert2, ...]
+/// Each cert is a COSE_Sign1: [protected_bstr, unprotected, payload, signature]
+/// The protected_bstr contains a CBOR map: {1: alg_id}
+fn extract_algorithm_from_chain(bcc: &[u8]) -> Result<DiceKeyAlgorithm> {
+    let mut cbor_in = CborIn {
+        buffer: bcc.as_ptr(),
+        buffer_size: bcc.len(),
+        cursor: 0,
+    };
+
+    // Read the BCC array.
+    let mut num_elements: usize = 0;
+    if unsafe { CborReadArray(&mut cbor_in, &mut num_elements) } != CborReadResult::CBOR_READ_RESULT_OK {
+        return Err(error::DiceError::InvalidInput);
+    }
+    if num_elements < 2 {
+        return Err(error::DiceError::InvalidInput);
+    }
+
+    // Skip all elements except the last one (the most recent certificate).
+    for _ in 0..num_elements - 1 {
+        if unsafe { CborReadSkip(&mut cbor_in) } != CborReadResult::CBOR_READ_RESULT_OK {
+            return Err(error::DiceError::InvalidInput);
+        }
+    }
+
+    // Read the last COSE_Sign1 array: [protected_bstr, unprotected, payload, signature].
+    let mut cose_elements: usize = 0;
+    if unsafe { CborReadArray(&mut cbor_in, &mut cose_elements) } != CborReadResult::CBOR_READ_RESULT_OK {
+        return Err(error::DiceError::InvalidInput);
+    }
+
+    // Read the protected bstr (first element).
+    let mut protected_size: usize = 0;
+    let mut protected_ptr: *const u8 = core::ptr::null();
+    if unsafe { CborReadBstr(&mut cbor_in, &mut protected_size, &mut protected_ptr) } != CborReadResult::CBOR_READ_RESULT_OK {
+        return Err(error::DiceError::InvalidInput);
+    }
+
+    // Parse the protected map: {1: alg_id}.
+    let mut protected_in = CborIn {
+        buffer: protected_ptr,
+        buffer_size: protected_size,
+        cursor: 0,
+    };
+
+    let mut map_pairs: usize = 0;
+    if unsafe { CborReadMap(&mut protected_in, &mut map_pairs) } != CborReadResult::CBOR_READ_RESULT_OK {
+        return Err(error::DiceError::InvalidInput);
+    }
+
+    let mut label: i64 = 0;
+    let mut alg: i64 = 0;
+    // Find the algorithm label (1).
+    for _ in 0..map_pairs {
+        if unsafe { CborReadInt(&mut protected_in, &mut label) } != CborReadResult::CBOR_READ_RESULT_OK {
+            return Err(error::DiceError::InvalidInput);
+        }
+        if unsafe { CborReadInt(&mut protected_in, &mut alg) } != CborReadResult::CBOR_READ_RESULT_OK {
+            return Err(error::DiceError::InvalidInput);
+        }
+        if label == 1 {
+            break;
+        }
+    }
+
+    // Map COSE algorithm to DiceKeyAlgorithm.
+    if alg == kCoseAlgEs256 {
+        Ok(DiceKeyAlgorithm::kDiceKeyAlgorithmP256)
+    } else if alg == kCoseAlgEs384 {
+        Ok(DiceKeyAlgorithm::kDiceKeyAlgorithmP384)
+    } else if alg == kCoseAlgEdDsa {
+        Ok(DiceKeyAlgorithm::kDiceKeyAlgorithmEd25519)
+    } else {
+        Err(error::DiceError::UnsupportedKeyAlgorithm)
+    }
+}
 
 /// Executes the main Android DICE handover flow.
 ///
@@ -48,6 +130,17 @@ pub fn dice_android_handover_main_flow(
     input_values: &InputValues,
     next_handover: &mut [u8],
 ) -> Result<usize> {
+    // Parse the current handover to extract the algorithm from the last DICE node.
+    let bcc_handover = dice::bcc_handover_parse(current_handover)?;
+    let algorithm = match bcc_handover.bcc {
+        Some(bcc) => extract_algorithm_from_chain(bcc)?,
+        None => DiceKeyAlgorithm::kDiceKeyAlgorithmP256,
+    };
+    let mut dice_context = DiceContext {
+        authority_algorithm: algorithm,
+        subject_algorithm: algorithm,
+    };
+
     let mut next_handover_size = 0;
     check_result(
         // SAFETY: The function only reads `current_handover` and writes to `next_handover`
@@ -55,7 +148,7 @@ pub fn dice_android_handover_main_flow(
         // It also reads `input_values` as a constant input and doesn't store any pointer.
         unsafe {
             DiceAndroidHandoverMainFlow(
-                context(),
+                &mut dice_context as *mut opendice_cbor_bindgen::DiceContext as *mut core::ffi::c_void,
                 current_handover.as_ptr(),
                 current_handover.len(),
                 input_values.as_ptr(),
