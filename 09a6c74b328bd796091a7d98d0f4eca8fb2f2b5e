@@ -187,6 +187,30 @@
       },
       "revId": "09a6c74b328bd796091a7d98d0f4eca8fb2f2b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb08145a_d4126d04",
+        "filename": "gbl/gemini/root_gemini.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-23T15:18:58Z",
+      "side": 1,
+      "message": "I rarely see this. but that\u0027s probably because I usually start my session from the bootable/libbootloader/gbl/ directory.",
+      "parentUuid": "8f2eb76b_2215c231",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "09a6c74b328bd796091a7d98d0f4eca8fb2f2b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
