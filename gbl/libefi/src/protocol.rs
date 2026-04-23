@@ -14,7 +14,7 @@
 
 //! EFI protocol wrappers to provide Rust-safe APIs for usage.
 
-use crate::{efi_println, DeviceHandle, EfiEntry};
+use crate::{efi_println, record_protocol, DeviceHandle, EfiEntry};
 use core::{
     ops::{Deref, DerefMut},
     ptr::NonNull,
@@ -320,10 +320,15 @@ impl<'a, T: ProtocolImpl> Protocol<'a, T> {
         c_interface: NonNull<T::CInterface>,
         efi_entry: &'a EfiEntry,
     ) -> Self {
+        // Record protocol version if available.
+        // Safety: By precondition, `c_interface` must point to a valid `T::CInterface`.
+        let interface_revision = unsafe { c_interface.as_ref() }.revision();
+        if let Some(revision) = interface_revision {
+            record_protocol(T::GUID, revision);
+        }
+
         if let Some(expected) = T::CInterface::REVISION {
-            // Safety:
-            // * By precondition, `c_interface` must point to a valid `T::CInterface`.
-            if let Some(actual) = unsafe { c_interface.as_ref() }.revision() {
+            if let Some(actual) = interface_revision {
                 if actual.major != expected.major {
                     efi_println!(
                         efi_entry,
@@ -488,9 +493,12 @@ macro_rules! efi_call {
 
 #[cfg(test)]
 mod test {
+    use super::*;
     use efi_types::{
-        EfiStatus, EFI_STATUS_BUFFER_TOO_SMALL, EFI_STATUS_DEVICE_ERROR, EFI_STATUS_SUCCESS,
+        EfiStatus, GblEfiAvbProtocol, EFI_STATUS_BUFFER_TOO_SMALL, EFI_STATUS_DEVICE_ERROR,
+        EFI_STATUS_SUCCESS,
     };
+    use gbl_efi_avb::GblAvbProtocol;
     use liberror::Error;
 
     #[test]
@@ -579,5 +587,17 @@ mod test {
 
         let mut size = 10;
         assert_eq!(efi_call!(@bufsize size, test_func, &mut size), Err(Error::NotFound));
+    }
+
+    #[test]
+    fn test_protocol_new_records_version() {
+        let c_interface = GblEfiAvbProtocol { revision: 0x0001_0000, ..Default::default() };
+
+        crate::test::run_test_with_mock_protocol::<GblAvbProtocol>(c_interface, |_| {
+            assert_eq!(
+                crate::opened_protocols().as_slice(),
+                [(<GblAvbProtocol as ProtocolInfo>::GUID, Revision { major: 1, minor: 0 })]
+            );
+        });
     }
 }

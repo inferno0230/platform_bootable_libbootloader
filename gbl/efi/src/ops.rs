@@ -69,7 +69,7 @@ use libgbl::{
         LoadPartition, SpecializedPartition,
     },
     gbl_println,
-    metrics::{GblMetrics, GblTime},
+    metrics::{GblMetrics, GblTime, ProtocolVersionMetrics},
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootPartitionType,
         InfoSender, LockState, LockType, OkaySender, OneShotBootMode, PartitionBuffer,
@@ -1001,6 +1001,46 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
 
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         EfiProfileBackend::new(self.efi_entry)
+    }
+
+    #[cfg(test)]
+    fn get_protocol_version_metrics(&self) -> ProtocolVersionMetrics {
+        ProtocolVersionMetrics::default()
+    }
+
+    #[cfg(not(test))]
+    fn get_protocol_version_metrics(&self) -> ProtocolVersionMetrics {
+        use efi::protocol::{
+            gbl_efi_boot_memory::GblBootMemoryProtocol, gbl_efi_debug::GblDebugProtocol,
+            gbl_efi_fastboot_transport::GblFastbootTransportProtocol, ProtocolInfo,
+        };
+        use libgbl::metrics::ProtocolVersion;
+
+        let mut metrics = ProtocolVersionMetrics::new();
+        for (guid, rev) in efi::opened_protocols() {
+            let tag = if guid == GblAvbProtocol::GUID {
+                "gbl_avb"
+            } else if guid == GblAvfProtocol::GUID {
+                "gbl_avf"
+            } else if guid == GblBootControlProtocol::GUID {
+                "gbl_boot_control"
+            } else if guid == GblBootMemoryProtocol::GUID {
+                "gbl_boot_memory"
+            } else if guid == GblDebugProtocol::GUID {
+                "gbl_debug"
+            } else if guid == GblFastbootProtocol::GUID {
+                "gbl_fastboot"
+            } else if guid == GblFastbootTransportProtocol::GUID {
+                "gbl_fastboot_transport"
+            } else if guid == GblOsConfigurationProtocol::GUID {
+                "gbl_os_config"
+            } else {
+                continue;
+            };
+            let _ = metrics.try_push((tag, ProtocolVersion { major: rev.major, minor: rev.minor }));
+        }
+        metrics.sort_by(|a, b| a.0.cmp(b.0));
+        metrics
     }
 
     fn get_fw_api_level(&self) -> Result<u64> {
