@@ -61,7 +61,7 @@ use libgbl::{
     gbl_avb::{
         state::{BootStateColor, KeyValidationStatus, VerificationStatus},
         ArrayMaxParts, ArrayMaxSpecializedParts, AvbDeviceStatus, AvbPartition, AvbProperty,
-        LoadPartition, SpecializedPartition,
+        Critical, Fdr, LoadPartition, SpecializedPartition,
     },
     gbl_println,
     ops::{
@@ -1157,20 +1157,20 @@ mod test {
             SpecializedPartition {
                 name_buffer: cstr_buffer("boot"),
                 verification: Some(Verification::Required),
-                fdr: false,
-                critical: false,
+                fdr: Fdr::No,
+                critical: Critical::No,
             },
             SpecializedPartition {
                 name_buffer: cstr_buffer("vendor_boot"),
                 verification: Some(Verification::IfExists),
-                fdr: true,
-                critical: true,
+                fdr: Fdr::Yes,
+                critical: Critical::Yes,
             },
             SpecializedPartition {
                 name_buffer: cstr_buffer(&"a".repeat(28)),
                 verification: None,
-                fdr: true,
-                critical: false,
+                fdr: Fdr::Yes,
+                critical: Critical::No,
             },
         ];
 
