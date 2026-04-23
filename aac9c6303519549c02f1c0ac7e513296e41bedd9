@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b2c6103_0d6ead72",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-23T02:41:27Z",
+      "side": 1,
+      "message": "added a note.",
+      "parentUuid": "db685081_028dc603",
+      "range": {
+        "startLine": 1395,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 9
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45c62c20_bb85988a",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
@@ -67,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a78a1155_d5ab7c4c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-23T02:41:27Z",
+      "side": 1,
+      "message": "If we use `part.is_some()`, that empty string evaluates to true, and the test incorrectly expects success and panics. To fix this properly while using `is_some()`, I would have to refactor that test helper to take an `Option\u003c\u0026str\u003e` instead of a raw `\u0026str`, and update about 15 different calls across the file. Def can make the change though.",
+      "parentUuid": "45c62c20_bb85988a",
+      "range": {
+        "startLine": 2233,
+        "startChar": 11,
+        "endLine": 2233,
+        "endChar": 35
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b90b090b_bed7b7ea",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
@@ -78,6 +126,30 @@
       "writtenOn": "2026-04-14T19:18:25Z",
       "side": 1,
       "message": "optional: it may help readability to extract this string to a constant for self-documentation, so it\u0027s clear that this test is comparing against e.g. `DEVICE_NOT_UNLOCKED_ERROR`",
+      "range": {
+        "startLine": 2238,
+        "startChar": 16,
+        "endLine": 2238,
+        "endChar": 40
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc537f0_9cd0ed82",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-23T02:41:27Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b90b090b_bed7b7ea",
       "range": {
         "startLine": 2238,
         "startChar": 16,

@@ -22,6 +22,30 @@
       },
       "revId": "7ef988158e68b834c5b1f91ef6cef45405aa10e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652ea3d8_0cac6786",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-23T02:41:27Z",
+      "side": 0,
+      "message": "I believe you addressed this with your CL correct?",
+      "parentUuid": "f311d09d_2c94f873",
+      "range": {
+        "startLine": 668,
+        "startChar": 11,
+        "endLine": 668,
+        "endChar": 59
+      },
+      "revId": "7ef988158e68b834c5b1f91ef6cef45405aa10e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
