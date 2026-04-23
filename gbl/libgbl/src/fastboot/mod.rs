@@ -720,10 +720,17 @@ where
     ///
     /// * `target`: the provided flash/fetch target.
     /// * `read_only`: true to restrict the IO to read-only.
+    ///
+    /// # Returns
+    ///
+    /// A tuple containing:
+    ///
+    /// * The [MultiPartitionIo] for disk access
+    /// * A bool indicating whether we need to FDR after modifying these partitions
     async fn parse_and_get_partition_io<'s, A: AccessMode>(
         &mut self,
         target: &'s str,
-    ) -> CommandResult<MultiPartitionIo<'a, B, MAX_IO_PARTS, A>> {
+    ) -> CommandResult<(MultiPartitionIo<'a, B, MAX_IO_PARTS, A>, bool)> {
         let (part, blk_id, off, sz) = self.parse_partition_arg(target)?;
         let mut device_status = LazyAvbDeviceStatus::default();
 
@@ -742,12 +749,12 @@ where
 
         let (basename, block_ids_and_parts) = self.resolve_slotted_partitions(part, blk_id)?;
 
-        // If we're writing a partition, get the attributes so we know:
-        //  1. Whether this partition is critically-locked
-        //  2. Whether we need to trigger FDR after modifying this partition
-        if !A::IS_READ_ONLY {
-            // TODO(b/483148938) - handle the FDR flag.
-            let (_fdr, critical) = match basename {
+        let fdr = if A::IS_READ_ONLY {
+            // Read-only access never requires FDR or critical lock.
+            false
+        } else {
+            // Write access may require FDR or critical lock, check partition attributes.
+            let (fdr, critical) = match basename {
                 Some(basename) => self
                     .gbl_ops
                     .avb_read_partition_attributes()?
@@ -775,7 +782,9 @@ where
             if critical && !device_status.get(self.gbl_ops)?.is_unlocked_critical {
                 return Err("partition is critical-locked".into());
             }
-        }
+
+            fdr
+        };
 
         let _guard = TraceGuard::new(false);
         loop {
@@ -791,11 +800,9 @@ where
                 parts_info.push((*id, start, end));
             }
 
-            // TODO(b/483148938) - if this partition requires FDR, we should trigger FDR
-            // after modifications are complete.
             match crate::partition::create_multi_partition_io::<_, _, A>(self.disks, parts_info) {
                 Err(Error::NotReady) => yield_now().await,
-                v => return Ok(v?),
+                v => return Ok((v?, fdr)),
             }
         }
     }
@@ -817,14 +824,27 @@ where
 
     /// Helper for scheduling an async task.
     ///
-    /// * If `Self::enable_async_task` is true, the method will add the task to the background task
-    ///   list. Otherwise it simply runs the task.
+    /// If `Self::enable_async_task` is true, the method will add the task to the background task
+    /// list. Otherwise it simply runs the task.
+    ///
+    /// FDR is a special case where we need to execute a factory data reset after the task
+    /// completes. If this is requested, we will block until all tasks are complete and then
+    /// synchronously perform FDR so that disk is stable. This is important because the device
+    /// may choose to re-initialize user data partitions during FDR, so we don't want to be
+    /// trying to modify disk at the same time.
+    ///
+    /// # Arguments
+    ///
+    /// * `task`:  the [Task] to run
+    /// * `responder`: an object to send `INFO` messages back to the host with
+    /// * `fdr`: true to synchronize all tasks and then perform FDR before returning
     async fn schedule_task(
         &mut self,
         task: &mut Task<'a, 'b, B, P>,
         responder: &mut impl InfoSender,
+        fdr: bool,
     ) -> CommandResult<()> {
-        Ok(match self.enable_async_task {
+        match self.enable_async_task {
             true => {
                 // `add_with` requires that the closure is lazily evaluated. If task cannot be
                 // added, it must not be evaluated.
@@ -839,7 +859,33 @@ where
                 responder.send_info(info).await?
             }
             _ => task.run_checked().await?,
-        })
+        }
+
+        // If FDR is requested, block until all tasks complete and then execute it.
+        if fdr {
+            let mut num_tasks = 0;
+            loop {
+                let new_num_tasks = self.tasks.borrow_mut().poll_all();
+                if new_num_tasks == 0 {
+                    break;
+                }
+                if new_num_tasks != num_tasks {
+                    responder
+                        .send_formatted_info(|f| {
+                            write!(f, "FDR waiting on {} I/O task(s)", new_num_tasks).unwrap()
+                        })
+                        .await?;
+                    num_tasks = new_num_tasks;
+                }
+                yield_now().await;
+            }
+            // Is this necessary since we just flushed all tasks?
+            self.sync_all_blocks().await?;
+            gbl_println!(self.gbl_ops, "Performing FDR");
+            self.gbl_ops.factory_data_reset()?;
+        }
+
+        Ok(())
     }
 
     /// Waits for all block devices to be ready.
@@ -1194,14 +1240,14 @@ where
             };
         }
 
-        let part_io = self.parse_and_get_partition_io::<ReadWrite>(part).await?;
+        let (part_io, fdr) = self.parse_and_get_partition_io::<ReadWrite>(part).await?;
         let (data, sz) = self.take_download().ok_or("No download")?;
         let mut task = Task::new(match is_sparse_image(&data) {
             Ok(v) => TaskWorkload::FlashSparse(part_io.sub(0, v.data_size())?, data),
             _ => TaskWorkload::Flash(part_io.sub(0, sz.try_into().unwrap())?, data, sz),
         });
         task.set_context(|f| write!(f, "flash:{part}"));
-        Ok(self.schedule_task(&mut task, &mut responder).await?)
+        Ok(self.schedule_task(&mut task, &mut responder, fdr).await?)
     }
 
     async fn erase(&mut self, part: &str, mut responder: impl InfoSender) -> CommandResult<()> {
@@ -1217,11 +1263,11 @@ where
             };
         }
 
-        let part_io = self.parse_and_get_partition_io::<ReadWrite>(part).await?;
+        let (part_io, fdr) = self.parse_and_get_partition_io::<ReadWrite>(part).await?;
         let mut task =
             Task::new(TaskWorkload::Erase(part_io, self.take_or_allocate_download_buffer().await));
         task.set_context(|f| write!(f, "erase:{part}"));
-        Ok(self.schedule_task(&mut task, &mut responder).await?)
+        Ok(self.schedule_task(&mut task, &mut responder, fdr).await?)
     }
 
     async fn download(
@@ -1317,7 +1363,11 @@ where
         size: u32,
         mut responder: impl UploadBuilder + InfoSender,
     ) -> CommandResult<()> {
-        let mut part_io = self.parse_and_get_partition_io::<ReadOnly>(part).await?;
+        let (mut part_io, fdr) = self.parse_and_get_partition_io::<ReadOnly>(part).await?;
+        // FDR should never be required for read-only - this would indicate a bug in GBL.
+        if fdr {
+            return Err("Internal error: FDR requested during fetch".into());
+        }
         let buffer = self.get_download_buffer().await;
         // 4MB batches (chosen empirically) or as large as the download buffer permits.
         let batch_sz = min(4 * 1024 * 1024, buffer.len() / 2);
@@ -1452,7 +1502,7 @@ where
         command: StreamCommand<&'d str>,
         mut responder: impl InfoSender,
     ) -> CommandResult<()> {
-        let part_io =
+        let (part_io, fdr) =
             self.parse_and_get_partition_io::<ReadWrite>(command.partition.as_ref()).await?;
         let mut task = match command.operation {
             StreamOperation::Fill { size, payload } => {
@@ -1489,7 +1539,7 @@ where
         };
 
         task.set_context(|f| write!(f, "flash:{0}:{1}", command.partition, command.offset));
-        Ok(self.schedule_task(&mut task, &mut responder).await?)
+        Ok(self.schedule_task(&mut task, &mut responder, fdr).await?)
     }
 
     async fn boot(&mut self, resp: impl InfoSender + OkaySender) -> CommandResult<()> {
@@ -3018,6 +3068,125 @@ pub(crate) mod test {
             fetch(&mut gbl_fb, "boot_b".into(), 0, expect_boot_b.len()).unwrap(),
             expect_boot_b
         );
+    }
+
+    // Ideally we would break these into separate test cases, but the setup boilerplate is too large
+    // so for now we do it in the same test.
+    #[test]
+    fn test_fdr_logic() {
+        const INITIAL_CONTENTS: [u8; KiB!(4)] = [0x11u8; KiB!(4)];
+        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"userdata", INITIAL_CONTENTS);
+        storage.add_raw_device(c"boot", INITIAL_CONTENTS);
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        // Mark "userdata" as requiring FDR.
+        gbl_ops.avb_partition_attributes = Some(Ok(vec![SpecializedPartition {
+            name_buffer: cstr_buffer("userdata"),
+            fdr: true,
+            ..Default::default()
+        }]));
+        gbl_ops.avb_device_status.is_unlocked = true;
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let boot_buffer = Default::default();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let resp: TestResponder = Default::default();
+
+        // 1. FDR does not trigger on fdr partition fetch
+        let _ = fetch(&mut gbl_fb, "userdata".into(), 0, INITIAL_CONTENTS.len()).unwrap();
+        assert_eq!(*gbl_fb.gbl_ops.factory_data_reset_count, 0);
+
+        // 2. FDR does not trigger on non-fdr partition modification
+        set_download(&mut gbl_fb, &[0x22u8; KiB!(4)]);
+        block_on(gbl_fb.flash("boot", &resp)).unwrap();
+        assert_eq!(*gbl_fb.gbl_ops.factory_data_reset_count, 0);
+
+        // 3. FDR does trigger on fdr partition write (flash)
+        set_download(&mut gbl_fb, &[0x33u8; KiB!(4)]);
+        block_on(gbl_fb.flash("userdata", &resp)).unwrap();
+        assert_eq!(*gbl_fb.gbl_ops.factory_data_reset_count, 1);
+
+        // 4. FDR does trigger on fdr partition erase
+        block_on(gbl_fb.erase("userdata", &resp)).unwrap();
+        assert_eq!(*gbl_fb.gbl_ops.factory_data_reset_count, 2);
+
+        // 5. FDR does trigger on fdr partition stream flash
+        let stream_data = [0x44u8; KiB!(4)];
+        let checksum = crc32fast::hash(&stream_data);
+        set_download(&mut gbl_fb, &stream_data);
+        let cmd_str = format!("stream-flash:userdata:0:{:#x}", checksum);
+        let cmd = cmd_str.as_str().try_into().unwrap();
+        block_on(gbl_fb.stream(cmd, &resp)).unwrap();
+        assert_eq!(*gbl_fb.gbl_ops.factory_data_reset_count, 3);
+    }
+
+    #[test]
+    fn test_fdr_blocks_on_async_tasks() {
+        let mut storage = FakeGblOpsStorage::default();
+        // We must use `gpt_test_1.bin` and a large write to `boot_a` to make the task
+        // remain pending. In-memory storage with smaller writes completes immediately
+        // in a single poll, which would prevent us from testing the blocking behavior.
+        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        // Add a second disk for the FDR partition.
+        storage.add_gpt_device(vec![0u8; KiB!(128) + 67 * 512]);
+        let mut gpt_builder = storage[1].gpt_builder().unwrap();
+        gpt_builder.add("userdata", [1u8; GPT_GUID_LEN], [1u8; GPT_GUID_LEN], 0, None).unwrap();
+        block_on(gpt_builder.persist()).unwrap();
+
+        let mut gbl_ops = FakeGblOps::new(&storage);
+        // Mark "userdata" as requiring FDR.
+        gbl_ops.avb_partition_attributes = Some(Ok(vec![SpecializedPartition {
+            name_buffer: cstr_buffer("userdata"),
+            fdr: true,
+            ..Default::default()
+        }]));
+        gbl_ops.avb_device_status.is_unlocked = true;
+
+        let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
+        let tasks = vec![].into();
+        let parts = gbl_ops.disks();
+        let boot_buffer = Default::default();
+        let mut gbl_fb =
+            GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let resp: TestResponder = Default::default();
+        let tasks = gbl_fb.tasks();
+
+        // Enable async IO.
+        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-enable-async-task", &resp))).unwrap().is_ok());
+
+        // Schedule an async task (flash boot_a).
+        let expect_boot_a = flipped_bits(include_bytes!("../../../libstorage/test/boot_a.bin"));
+        set_download(&mut gbl_fb, expect_boot_a.as_slice());
+        block_on(gbl_fb.flash("boot_a", &resp)).unwrap();
+        // Check that task is pending.
+        check_var(&mut gbl_fb, "block-device", "0:status", "IO pending");
+
+        // Start an FDR operation (flash userdata).
+        // This should block because there is a pending task.
+        set_download(&mut gbl_fb, &[0x33u8; KiB!(4)]);
+        {
+            let flash_userdata_fut = &mut pin!(gbl_fb.flash("userdata", &resp));
+
+            // It should return Pending (None) because it yields in the loop waiting for tasks to complete.
+            assert!(poll(flash_userdata_fut).is_none());
+
+            // It should be waiting for the pending boot_a flash and the userdata flash.
+            {
+                let info_msgs = resp.info_messages.try_lock().unwrap();
+                assert_eq!(info_msgs.last().unwrap(), "FDR waiting on 2 I/O task(s)");
+            }
+
+            // Run the pending tasks.
+            tasks.borrow_mut().run();
+
+            // The blocked "flash userdata" should now be able to finish.
+            assert!(poll(flash_userdata_fut).unwrap().is_ok());
+        }
+
+        // FDR should have been called.
+        assert_eq!(*gbl_fb.gbl_ops.factory_data_reset_count, 1);
     }
 
     #[test]
