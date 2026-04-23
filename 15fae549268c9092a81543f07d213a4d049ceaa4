@@ -16,6 +16,24 @@
       "message": "Making this changes seems to add ~800KiB to binaries. Checking if anything can be done to improve this.",
       "revId": "15fae549268c9092a81543f07d213a4d049ceaa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ffbdcc5_d14ab3b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "As per discussion will investigate symbols that are brought. And if we actually need them.\nThis changes seems to reduce size back: https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/4045533",
+      "parentUuid": "50cfc021_61c5951b",
+      "revId": "15fae549268c9092a81543f07d213a4d049ceaa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

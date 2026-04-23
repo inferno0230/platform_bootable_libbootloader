@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c589d370_d281e745",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "That\u0027s left over. Removed.",
+      "parentUuid": "c58fc8f1_5469ed72",
+      "range": {
+        "startLine": 16,
+        "startChar": 53,
+        "endLine": 16,
+        "endChar": 67
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "26a9cea1_78115dac",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -54,6 +78,24 @@
       "writtenOn": "2026-04-22T18:18:06Z",
       "side": 1,
       "message": "Why do we need these empty header files? If possible could we add a comment to the top of each indicating why it\u0027s here (or referring to a central doc)? Probably good to include our standard copyright header as well",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cf8dab_3b274c55",
+        "filename": "gbl/libboringssl/include/openssl/dtls1.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "It is need for `bindgen` that runs on `wrapper.h` file from boringssl. And it seems to include some internal headers not available to external packages.",
+      "parentUuid": "6139862f_8f2206f7",
       "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +164,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73328c57_f5c08840",
+        "filename": "gbl/libc/include/io.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35ec304_22da5bc1",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab2a2af8_9020a6bf",
@@ -139,6 +199,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a699bc9_1c7c414b",
+        "filename": "gbl/libc/include/nl_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2a2af8_9020a6bf",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c892e31_68ff7ba5",
@@ -152,6 +230,30 @@
       "writtenOn": "2026-04-22T16:23:10Z",
       "side": 1,
       "message": "Nit: add a `// __GBL_LIBC_STUBS__` closing comment so it\u0027s obvious what the endif belongs to.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 6
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77428c65_409762e9",
+        "filename": "gbl/libc/src/format.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c892e31_68ff7ba5",
       "range": {
         "startLine": 391,
         "startChar": 0,
@@ -185,6 +287,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff24344_1a453483",
+        "filename": "gbl/libefi/src/efi_rng_c.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbf6cd7_a31e6181",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c9c4692_a61409da",
@@ -198,6 +324,30 @@
       "writtenOn": "2026-04-22T16:23:10Z",
       "side": 1,
       "message": "I\u0027m of two minds about this, but what do you think about moving the `let mut buf` up into its own unsafe block? That lets us condense the `with_global_efi_entry` call to a single expression that merits a single unsafe block/comment.\n\nI.e., I _think_ this should work:\n\n```\nlet mut buf \u003d unsafe {from_raw_parts_mut(buffer, length)};\nlet res \u003d unsafe {\n\twith_global_efi_entry(|e| {\n\t\te\n\t\t.system_table_checked()\n\t\t.and_then(|st| st.boot_services_checked())\n\t\t.and_then(|bs| bs.find_first_and_open::\u003cRandomNumberGeneratorProtocol\u003e())\n\t\t.and_then(|rng| rng.get_rng_bytes(RngAlgorithm::Default, \u0026mut buf))\t\t\t\n})};\n\nif res.is_ok() {\n\t0\n} else {\n\t-1\n}\n\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5819c866_6a7a78ed",
+        "filename": "gbl/libefi/src/efi_rng_c.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9c4692_a61409da",
       "range": {
         "startLine": 44,
         "startChar": 1,

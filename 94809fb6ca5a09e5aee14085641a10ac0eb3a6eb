@@ -93,6 +93,30 @@
       },
       "revId": "94809fb6ca5a09e5aee14085641a10ac0eb3a6eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1fe1b7_abe2ad74",
+        "filename": "gbl/libc/src/stdlib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-23T07:48:41Z",
+      "side": 1,
+      "message": "My plan here is to move logic to `gbl_realloc` and implement it there. So that it is in one place.",
+      "parentUuid": "ba9c980c_b03e1368",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "94809fb6ca5a09e5aee14085641a10ac0eb3a6eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
