@@ -53,7 +53,9 @@
 
 extern crate alloc;
 use alloc::vec::Vec;
+use arrayvec::ArrayVec;
 use core::ptr::NonNull;
+use spin::Mutex;
 
 #[cfg(not(test))]
 mod allocation;
@@ -128,10 +130,27 @@ use efi_types::{
 use liberror::{Error, Result};
 use libutils::{aligned_subslice, base_type_name};
 use protocol::{
-    simple_text_output::SimpleTextOutputProtocol,
-    {Protocol, ProtocolImpl, ProtocolInfo},
+    simple_text_output::SimpleTextOutputProtocol, Protocol, ProtocolImpl, ProtocolInfo, Revision,
 };
 use zerocopy::{FromBytes, Ref};
+
+/// Container for EFI metrics.
+pub struct EfiMetrics {
+    /// List of opened protocols.
+    pub opened_protocols: ArrayVec<(EfiGuid, Revision), 16>,
+}
+
+impl EfiMetrics {
+    /// Records an opened protocol version.
+    fn record_protocol(&mut self, guid: EfiGuid, rev: Revision) {
+        if !self.opened_protocols.iter().any(|(g, _)| *g == guid) {
+            let _ = self.opened_protocols.try_push((guid, rev));
+        }
+    }
+}
+
+static EFI_METRICS: Mutex<EfiMetrics> =
+    Mutex::new(EfiMetrics { opened_protocols: ArrayVec::new_const() });
 
 /// `EfiEntry` stores the EFI system table pointer and image handle passed from the entry point.
 /// It's the root data structure that derives all other wrapper APIs and structures.
@@ -142,6 +161,16 @@ pub struct EfiEntry {
 }
 
 impl EfiEntry {
+    /// Records an opened protocol version.
+    pub(crate) fn record_protocol(&self, guid: EfiGuid, rev: Revision) {
+        EFI_METRICS.lock().record_protocol(guid, rev);
+    }
+
+    /// Returns the list of opened protocols.
+    pub fn opened_protocols(&self) -> ArrayVec<(EfiGuid, Revision), 16> {
+        EFI_METRICS.lock().opened_protocols.clone()
+    }
+
     /// Gets an instance of `SystemTable`.
     ///
     /// Panics if the pointer is NULL.
