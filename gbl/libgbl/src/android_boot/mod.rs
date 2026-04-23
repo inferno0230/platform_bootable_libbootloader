@@ -396,6 +396,17 @@ fn add_metrics<'a>(ops: &impl GblOps<'a>, builder: &mut BootConfigBuilder) -> Re
         writeln!(builder, "feature {{ fit=1 }}").map_err(Error::from)?;
     }
 
+    // Firmware Version Section
+    let protocol_metrics = ops.get_protocol_version_metrics();
+    if !protocol_metrics.is_empty() {
+        writeln!(builder, "fw_version {{").map_err(Error::from)?;
+        for (name, version) in protocol_metrics.iter() {
+            writeln!(builder, "{}={}.{}", name, version.major, version.minor)
+                .map_err(Error::from)?;
+        }
+        writeln!(builder, "}}").map_err(Error::from)?;
+    }
+
     writeln!(builder, "}}").map_err(Error::from)?;
     Ok(())
 }

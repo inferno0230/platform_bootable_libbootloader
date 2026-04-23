@@ -26,6 +26,7 @@ pub mod profiling;
 pub mod protocol;
 pub mod utils;
 
+use arrayvec::ArrayVec;
 use efi_types::{EfiConfigurationTable, EfiGuid, EfiTimerDelay};
 use liberror::Result;
 use mockall::mock;
@@ -40,6 +41,12 @@ use protocol::{
     timestamp::TimestampProtocol,
 };
 use std::cell::RefCell;
+use std::sync::Mutex;
+
+thread_local! {
+    pub(crate) static OPENED_PROTOCOLS: Mutex<ArrayVec<(EfiGuid, efi::protocol::Revision), 32>> =
+        Mutex::new(ArrayVec::new_const());
+}
 
 /// libefi types that can be used in tests as-is.
 pub use efi::{
@@ -156,6 +163,12 @@ mock! {
 
         /// Returns a real [efi::DeviceHandle], which is data-only so isn't mocked.
         pub fn image_handle(&self) -> DeviceHandle;
+
+        /// Records an opened protocol version.
+        pub fn record_protocol(&self, guid: EfiGuid, rev: efi::protocol::Revision);
+
+        /// Returns opened protocols.
+        pub fn opened_protocols(&self) -> ArrayVec<(EfiGuid, efi::protocol::Revision), 32>;
     }
 }
 /// Map to the libefi name so code under test can just use one name.
@@ -174,6 +187,17 @@ fn passthrough_efi_entry() -> MockEfiEntry {
     entry
         .expect_image_handle()
         .returning(|| MOCK_EFI.with_borrow_mut(|efi| efi.as_mut().unwrap().entry.image_handle()));
+    entry.expect_record_protocol().returning(|guid, rev| {
+        OPENED_PROTOCOLS.with(|m| {
+            let mut opened = m.lock().unwrap();
+            if !opened.iter().any(|(g, _)| *g == guid) {
+                let _ = opened.try_push((guid, rev));
+            }
+        })
+    });
+    entry
+        .expect_opened_protocols()
+        .returning(|| OPENED_PROTOCOLS.with(|m| m.lock().unwrap().clone()));
     entry
 }
 
