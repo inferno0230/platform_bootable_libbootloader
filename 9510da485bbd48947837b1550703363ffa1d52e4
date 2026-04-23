@@ -140,6 +140,30 @@
       },
       "revId": "9510da485bbd48947837b1550703363ffa1d52e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5a1a5f_5b8560ca",
+        "filename": "gbl/libefi/src/protocol.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-23T19:58:20Z",
+      "side": 1,
+      "message": "Ah right that makes sense thanks.",
+      "parentUuid": "b59dc566_915a238c",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 25
+      },
+      "revId": "9510da485bbd48947837b1550703363ffa1d52e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
