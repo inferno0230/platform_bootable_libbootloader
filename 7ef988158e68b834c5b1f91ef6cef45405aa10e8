@@ -46,6 +46,30 @@
       },
       "revId": "7ef988158e68b834c5b1f91ef6cef45405aa10e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b90602d_6e92b34a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-23T17:58:15Z",
+      "side": 0,
+      "message": "Yep good call raw disk should now be critically-locked if there are any critically-locked partitions, thanks.",
+      "parentUuid": "652ea3d8_0cac6786",
+      "range": {
+        "startLine": 668,
+        "startChar": 11,
+        "endLine": 668,
+        "endChar": 59
+      },
+      "revId": "7ef988158e68b834c5b1f91ef6cef45405aa10e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

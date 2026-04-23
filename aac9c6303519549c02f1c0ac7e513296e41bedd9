@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e81e42_4e198b13",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1397,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-23T17:58:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b2c6103_0d6ead72",
+      "range": {
+        "startLine": 1395,
+        "startChar": 0,
+        "endLine": 1397,
+        "endChar": 9
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c62c20_bb85988a",
@@ -137,6 +161,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e18f1e_8ebea923",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-23T17:58:15Z",
+      "side": 1,
+      "message": "Ack, I had thought that raw disk was `None` here but if it\u0027s using empty string to indicate raw this is fine thanks.",
+      "parentUuid": "c97773c2_78f105ed",
+      "range": {
+        "startLine": 2233,
+        "startChar": 11,
+        "endLine": 2233,
+        "endChar": 35
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b90b090b_bed7b7ea",
@@ -174,6 +222,30 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "b90b090b_bed7b7ea",
+      "range": {
+        "startLine": 2238,
+        "startChar": 16,
+        "endLine": 2238,
+        "endChar": 40
+      },
+      "revId": "aac9c6303519549c02f1c0ac7e513296e41bedd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b28c10_3ba9297e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-23T17:58:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3dc537f0_9cd0ed82",
       "range": {
         "startLine": 2238,
         "startChar": 16,
