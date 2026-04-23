@@ -296,7 +296,7 @@ impl<'a> SystemTable<'a> {
     /// Gets the `EFI_SYSTEM_TABLE.ConOut` field.
     pub fn con_out(&self) -> Result<Protocol<'a, SimpleTextOutputProtocol>> {
         // SAFETY: `EFI_SYSTEM_TABLE.ConOut` is a pointer to EfiSimpleTextOutputProtocol structure
-        // by definition. It lives until ExitBootService and thus as long as `self.efi_entry` or,
+        // by definition. It lives until ExitBootServices and thus as long as `self.efi_entry` or,
         // 'a
         Ok(unsafe {
             Protocol::<SimpleTextOutputProtocol>::new(
@@ -432,12 +432,14 @@ impl<'a> BootServices<'a> {
                 &mut out_handle,
                 self.efi_entry.image_handle().0,
                 null_mut(),
+                // Cannot open exclusively because firmware may require the protocol as well.
                 EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL
             )?;
         }
-        // SAFETY: `EFI_SYSTEM_TABLE.OpenProtocol` returns a valid pointer to `T::InterfaceType`
-        // on success. The pointer remains valid until closed by
-        // `EFI_BOOT_SERVICES.CloseProtocol()` when Protocol goes out of scope.
+        // SAFETY:
+        // * `EFI_SYSTEM_TABLE.OpenProtocol` returns a valid pointer to
+        //   `T::InterfaceType` on success.
+        // * The pointer remains valid until ExitBootServices.
         Ok(unsafe {
             Protocol::<T>::new(
                 handle,
@@ -523,8 +525,8 @@ impl<'a> BootServices<'a> {
 
     /// Search and open the first found target EFI protocol.
     pub fn find_first_and_open<T: ProtocolImpl>(&self) -> Result<Protocol<'a, T>> {
-        // We don't use EFI_BOOT_SERVICES.LocateProtocol() because it doesn't give device handle
-        // which is required to close the protocol.
+        // The `open_protocol` and Protocol structure need a device handle,
+        // so we can't use EFI_BOOT_SERVICES.LocateProtocol().
         //
         // Try locating handles first using an automatically allocated array.
         // If the array isn't big enough, fall back to dynamically allocating the array.
