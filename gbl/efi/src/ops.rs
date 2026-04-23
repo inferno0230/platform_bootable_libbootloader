@@ -14,7 +14,11 @@
 
 //! Implements [Gbl::Ops] for the EFI environment.
 
-use crate::{efi, efi_blocks::EfiGblDisk, utils::get_efi_fdt};
+use crate::{
+    efi,
+    efi_blocks::EfiGblDisk,
+    utils::{get_efi_fdt, EfiTime},
+};
 #[cfg(feature = "fuchsia")]
 use alloc::vec::Vec;
 use arrayvec::ArrayVec;
@@ -66,8 +70,8 @@ use libgbl::{
     gbl_println,
     ops::{
         AvbIoError, AvbIoResult, CertPermanentAttributes, FailSender, FastbootPartitionType,
-        InfoSender, LockState, LockType, OkaySender, OneShotBootMode, PartitionBuffer,
-        RngAlgorithm as GblRngAlgorithm, Slot, SHA256_DIGEST_SIZE,
+        GblMetrics, GblTime, InfoSender, LockState, LockType, OkaySender, OneShotBootMode,
+        PartitionBuffer, RngAlgorithm as GblRngAlgorithm, Slot, SHA256_DIGEST_SIZE,
     },
     partition::{GblDisk, RawName},
     slots::{BootToken, Cursor},
@@ -124,6 +128,8 @@ pub struct Ops<'a, 'b> {
     pub os: Option<Os>,
     pub base_sp: usize,
     pause_fastboot: bool,
+    time: Option<EfiTime<'a>>,
+    metrics: Mutex<GblMetrics>,
 }
 
 impl<'a, 'b> Ops<'a, 'b> {
@@ -134,6 +140,8 @@ impl<'a, 'b> Ops<'a, 'b> {
         os: Option<Os>,
         base_sp: usize,
     ) -> Self {
+        let time = if cfg!(not(test)) { EfiTime::new(efi_entry).ok() } else { None };
+        let start_tick = time.as_ref().and_then(|t| t.current_tick());
         Self {
             efi_entry,
             disks,
@@ -142,6 +150,8 @@ impl<'a, 'b> Ops<'a, 'b> {
             os,
             base_sp,
             pause_fastboot: false,
+            time,
+            metrics: Mutex::new(GblMetrics::new(start_tick)),
         }
     }
 
@@ -747,7 +757,10 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
             Ok(protocol) => {
                 let metadata_slice = metadata.unwrap_or(&[]);
                 match protocol.select_fit_configuration(fit, metadata_slice) {
-                    Ok(selected_config) => Ok(Some(selected_config)),
+                    Ok(selected_config) => {
+                        self.metrics.lock().fit_used = true;
+                        Ok(Some(selected_config))
+                    }
                     Err(Error::Unsupported) => Ok(None),
                     Err(e) => Err(e),
                 }
@@ -978,6 +991,14 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
 
     fn get_profiling_backend(&self) -> impl ProfileBackend {
         EfiProfileBackend::new(self.efi_entry)
+    }
+
+    fn get_time(&self) -> Option<impl GblTime> {
+        self.time.as_ref()
+    }
+
+    fn get_metrics(&self) -> &Mutex<GblMetrics> {
+        &self.metrics
     }
 
     fn get_fw_api_level(&self) -> Result<u64> {

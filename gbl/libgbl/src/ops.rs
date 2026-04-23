@@ -26,10 +26,11 @@ use crate::{
     gbl_println,
     partition::{
         check_part_unique, read_unique_partition, read_unique_partition_sync,
-        write_unique_partition, GblDisk,
+        write_unique_partition, GblDisk, RAW_PARTITION_NAME_LEN,
     },
 };
 pub use abr::{set_one_shot_bootloader, set_one_shot_recovery, Ops as AbrOps, SlotIndex};
+use arrayvec::{ArrayString, ArrayVec};
 use bytes::buf::UninitSlice;
 use core::{
     ffi::CStr,
@@ -41,6 +42,7 @@ use gbl_async::block_on;
 use libprofile::ProfileBackend;
 #[cfg(feature = "fuchsia")]
 use libutils::aligned_subslice;
+use spin::Mutex;
 
 // Re-exports of types from other dependencies that appear in the APIs of this library.
 pub use avb::{
@@ -74,6 +76,59 @@ pub enum OneShotBootMode {
     Bootloader,
     /// Recovery.
     Recovery,
+}
+
+/// Statically allocated container for GBL metrics data.
+#[derive(Debug, Default, Clone)]
+pub struct GblMetrics {
+    /// Start tick captured at entry.
+    pub start_tick: Option<u64>,
+
+    /// AVB verification time in hardware ticks.
+    pub avb_ticks: Option<u64>,
+    /// Per-partition I/O timings in hardware ticks: (Partition Name, Timing).
+    pub io_timings_ticks: ArrayVec<(ArrayString<RAW_PARTITION_NAME_LEN>, u64), 16>,
+
+    /// Feature flag: FIT used.
+    pub fit_used: bool,
+}
+
+impl GblMetrics {
+    /// Creates a new instance of `GblMetrics`.
+    pub fn new(start_tick: Option<u64>) -> Self {
+        Self { start_tick, ..Default::default() }
+    }
+
+    /// Records AVB verification time.
+    pub fn add_avb_ticks(&mut self, ticks: u64) {
+        self.avb_ticks = Some(self.avb_ticks.unwrap_or(0).saturating_add(ticks));
+    }
+
+    /// Records an incremental duration for a specific partition I/O.
+    pub fn add_io_timing_ticks(&mut self, name: &str, ticks: u64) {
+        let base_name =
+            crate::partition::split_partition_suffix(name).map(|(base, _)| base).unwrap_or(name);
+        for (part_name, timing) in self.io_timings_ticks.iter_mut() {
+            if part_name.as_str() == base_name {
+                *timing = timing.saturating_add(ticks);
+                return;
+            }
+        }
+        if let Ok(s) = ArrayString::<RAW_PARTITION_NAME_LEN>::try_from(base_name) {
+            let _ = self.io_timings_ticks.try_push((s, ticks));
+        }
+    }
+}
+
+/// Interface for hardware timestamp and tick operations.
+pub trait GblTime {
+    /// Returns the current hardware tick.
+    fn current_tick(&self) -> Option<u64>;
+    /// Calculates the delta between two hardware ticks, handling wrap-around.
+    /// Returns elapsed ticks since `start`.
+    fn elapsed_ticks(&self, start: Option<u64>) -> Option<u64>;
+    /// Converts a hardware tick delta to microseconds.
+    fn ticks_to_us(&self, ticks: u64) -> u64;
 }
 
 /// Represents a partition buffer for return by `GblOps::get_partition_buffer()`.
@@ -628,6 +683,12 @@ pub trait GblOps<'a> {
 
     /// Gets the firmware api level.
     fn get_fw_api_level(&self) -> Result<u64, Error>;
+
+    /// Returns the hardware time interface.
+    fn get_time(&self) -> Option<impl GblTime>;
+
+    /// Returns a reference to the metrics.
+    fn get_metrics(&self) -> &Mutex<GblMetrics>;
 }
 
 /// Prints the stack usage at the callsite.
@@ -997,6 +1058,14 @@ impl<'a, T: GblOps<'a>> GblOps<'a> for RambootOps<'_, T> {
     fn get_fw_api_level(&self) -> Result<u64, Error> {
         self.ops.get_fw_api_level()
     }
+
+    fn get_time(&self) -> Option<impl GblTime> {
+        self.ops.get_time()
+    }
+
+    fn get_metrics(&self) -> &Mutex<GblMetrics> {
+        self.ops.get_metrics()
+    }
 }
 
 #[cfg(test)]
@@ -1100,6 +1169,24 @@ pub(crate) mod test {
         Okay(String),
         Fail(String),
         Info(String),
+    }
+
+    /// A fake implementation of [GblTime].
+    #[derive(Debug, Default, Clone, Copy)]
+    pub struct FakeGblTime;
+
+    impl GblTime for FakeGblTime {
+        fn current_tick(&self) -> Option<u64> {
+            None
+        }
+
+        fn elapsed_ticks(&self, _start: Option<u64>) -> Option<u64> {
+            None
+        }
+
+        fn ticks_to_us(&self, ticks: u64) -> u64 {
+            ticks
+        }
     }
 
     /// Fake [GblOps] implementation for testing.
@@ -1223,6 +1310,9 @@ pub(crate) mod test {
 
         /// For return by `get_fw_api_level`.
         pub fw_api_level: Option<Result<u64, Error>>,
+
+        /// Collected metrics.
+        pub metrics: Mutex<GblMetrics>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1266,6 +1356,7 @@ pub(crate) mod test {
                 #[cfg(feature = "fuchsia")]
                 zbi_bootloader_files_buffer: vec![0u8; 32 * 1024],
                 fw_api_level: Some(Ok(202604)),
+                metrics: Mutex::new(GblMetrics::new(None)),
                 ..Default::default()
             };
             #[cfg(feature = "fuchsia")]
@@ -1755,6 +1846,14 @@ pub(crate) mod test {
         fn get_fw_api_level(&self) -> Result<u64, Error> {
             self.fw_api_level.unwrap_or(Err(Error::Unsupported))
         }
+
+        fn get_time(&self) -> Option<impl GblTime> {
+            None::<FakeGblTime>
+        }
+
+        fn get_metrics(&self) -> &Mutex<GblMetrics> {
+            &self.metrics
+        }
     }
 
     /// Helper for creating a slot object.
@@ -2046,6 +2145,14 @@ pub(crate) mod test {
 
         fn get_fw_api_level(&self) -> Result<u64, Error> {
             Err(Error::Unsupported)
+        }
+
+        fn get_time(&self) -> Option<impl GblTime> {
+            self.0.get_time()
+        }
+
+        fn get_metrics(&self) -> &Mutex<GblMetrics> {
+            self.0.get_metrics()
         }
     }
 

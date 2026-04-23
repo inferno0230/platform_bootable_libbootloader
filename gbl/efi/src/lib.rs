@@ -120,6 +120,7 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
             let mut load = load.to_boot_buffer();
             let mut ops = Ops::new(&entry, &disks[..], Some(Os::Fuchsia), get_sp());
             let images = fuchsia_boot::efi_fuchsia_load(&mut ops, load.scratch())?;
+            drop(ops);
             drop(disks);
             fuchsia_boot::efi_fuchsia_boot(entry, images)?;
         }
@@ -128,6 +129,7 @@ pub fn app_main(entry: EfiEntry) -> Result<()> {
             let mut ops = Ops::new(&entry, &disks[..], Some(Os::Android), get_sp());
             let (ramdisk, fdt, kernel, remains) =
                 android_boot::efi_android_load(&mut ops, load.to_boot_buffer())?;
+            drop(ops);
             drop(disks);
             android_boot::efi_android_boot(entry, kernel, ramdisk, fdt, remains)?;
         }
