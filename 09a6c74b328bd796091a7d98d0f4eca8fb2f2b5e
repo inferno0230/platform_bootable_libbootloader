@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a21b69_dd7e503c",
+        "filename": "gbl/GEMINI.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-23T14:14:07Z",
+      "side": 1,
+      "message": "same. redundant sentence",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 74
+      },
+      "revId": "09a6c74b328bd796091a7d98d0f4eca8fb2f2b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40f95d4_e45e424a",
+        "filename": "gbl/gemini/root_gemini.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-23T14:14:07Z",
+      "side": 1,
+      "message": "can be compressed?\n\nI feel like we don\u0027t really need the \"you are working...\" part. It\u0027s perfectly obvious for reader or model to deduce this from the workspace tree structure\n\n```suggestion\n# Generic Boot Loader (GBL)\n\nThis monorepo is organized using the `repo` tool, following a structure\nsimilar to the Android Open Source Project (AOSP).\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "09a6c74b328bd796091a7d98d0f4eca8fb2f2b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9719e25_78a36465",
+        "filename": "gbl/gemini/root_gemini.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-23T14:14:07Z",
+      "side": 1,
+      "message": "not sure if this is helpful or might negatively impact performance. I\u0027m worried this might limit the model\u0027s ability to explore different possibilities because it is instructed to not \"search too much files\". Worth observing for the long term effect.\n(I\u0027m fine with keeping this here, just sharing second opinions)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "09a6c74b328bd796091a7d98d0f4eca8fb2f2b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
