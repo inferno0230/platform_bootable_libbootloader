@@ -72,6 +72,23 @@ impl GblMetrics {
     }
 }
 
+/// Represents a GBL-defined UEFI protocol version.
+pub struct ProtocolVersion {
+    /// Major version.
+    pub major: u16,
+    /// Minor version.
+    pub minor: u16,
+}
+
+impl core::fmt::Display for ProtocolVersion {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        write!(f, "{}.{}", self.major, self.minor)
+    }
+}
+
+/// Type alias for tracking protocol versions.
+pub type ProtocolVersionMetrics = ArrayVec<(&'static str, ProtocolVersion), 32>;
+
 #[cfg(test)]
 mod tests {
     use super::*;

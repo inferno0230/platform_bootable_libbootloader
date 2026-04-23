@@ -24,7 +24,7 @@ use crate::{
         SpecializedPartition,
     },
     gbl_println,
-    metrics::{GblMetrics, GblTime},
+    metrics::{GblMetrics, GblTime, ProtocolVersionMetrics},
     partition::{
         check_part_unique, read_unique_partition, read_unique_partition_sync,
         write_unique_partition, GblDisk,
@@ -680,6 +680,11 @@ pub trait GblOps<'a> {
     /// synchronization. The caller should treat the return type as a `MutexGuard` and ensure
     /// minimal lifetime (drop as soon as possible) to avoid deadlocks.
     fn get_metrics(&self) -> Option<impl DerefMut<Target = GblMetrics> + '_>;
+
+    /// Returns protocol version metrics.
+    fn get_protocol_version_metrics(&self) -> ProtocolVersionMetrics {
+        Default::default()
+    }
 }
 
 /// Prints the stack usage at the callsite.
