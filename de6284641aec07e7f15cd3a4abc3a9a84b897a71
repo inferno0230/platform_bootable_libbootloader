@@ -104,6 +104,24 @@
       "parentUuid": "b3b8ff51_2bd6e3f6",
       "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528bc698_1d7b1604",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-23T11:47:38Z",
+      "side": 1,
+      "message": "Officially GBL doesn\u0027t support non-AB flow, but we still try to have this possibility to ensure GBL can be used for dev boards, so it\u0027s useful to have non-AB handled here, especially taken we already have some code to re-use. Thanks.",
+      "parentUuid": "54404b73_3d9ad619",
+      "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
