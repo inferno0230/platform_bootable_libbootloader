@@ -12,8 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use super::shared::Shared;
+use crate::shared::Shared;
 use core::{
+    cell::RefMut,
     mem::{swap, take},
     ops::{Deref, DerefMut},
 };
@@ -32,34 +33,83 @@ pub trait BufferPool {
 
     /// Deallocates a buffer.
     fn deallocate(&mut self, buf: Self::Buffer);
+
+    /// Stuff
+    fn check_buffer_sizes(&self, size: usize) -> bool;
 }
 
-// Implements for all types of fixed size preallocated buffers, including `&mut [&mut [u8]]`,
-// `Vec<Vec<u8>`, `&mut [Vec<u8>]` and `Vec<&mut [u8]>`.
+/// Implements for all types of fixed size preallocated buffers.
+/// The buffer type `B` can be any of the following (not exhaustive):
+/// * &mut [u8]
+/// * Vec<u8>
+/// * Box<[u8]>
+/// * ArrayVec<u8>
+///
+/// And the buffer container type `T` can be any of the following (not exhaustive):
+/// * &mut [B]
+/// * Vec<B>
+/// * Box<[B]>
+/// * ArrayVec<B>
 impl<B, T> BufferPool for T
 where
-    B: DerefMut<Target = [u8]> + Default, // Can be `&mut [u8]`, `Vec<u8>`
-    T: DerefMut<Target = [B]>,            // Can be `&mut [B]`, `Vec<B>`
+    B: DerefMut<Target = [u8]>,        // Buffer type
+    T: DerefMut<Target = [Option<B>]>, // Buffer container type
 {
     type Buffer = B;
 
     fn allocate(&mut self) -> Option<B> {
-        self.iter_mut().find_map(|v| (v.len() > 0).then_some(take(v)))
+        self.iter_mut().find_map(|v| take(v))
     }
 
-    fn deallocate(&mut self, mut buf: B) {
-        swap(&mut buf, self.iter_mut().find(|v| v.len() == 0).unwrap());
+    fn deallocate(&mut self, buf: B) {
+        swap(&mut Some(buf), self.iter_mut().find(|v| v.is_none()).unwrap());
+    }
+
+    fn check_buffer_sizes(&self, size: usize) -> bool {
+        // No buffers means there aren't any buffers of our requested size.
+        !self.is_empty()
+            && self
+                .iter()
+                .filter_map(|v| if let Some(v) = v { Some(v.len()) } else { None })
+                .all(|l| l >= size)
+    }
+}
+
+/// Newtype wrapper around RefMut<P: BufferPool>
+/// in order to forward implementation of BufferPool.
+pub struct PoolRef<'a, P>(RefMut<'a, P>);
+
+impl<'a, P: BufferPool> PoolRef<'a, P> {
+    /// Construct a new PoolRef around a given RefMut<P>
+    pub fn new(pool: RefMut<'a, P>) -> Self {
+        Self(pool)
+    }
+}
+
+impl<'a, P: BufferPool> BufferPool for PoolRef<'a, P> {
+    type Buffer = P::Buffer;
+
+    fn allocate(&mut self) -> Option<Self::Buffer> {
+        self.0.allocate()
+    }
+
+    fn deallocate(&mut self, buf: Self::Buffer) {
+        self.0.deallocate(buf)
+    }
+
+    fn check_buffer_sizes(&self, size: usize) -> bool {
+        self.0.check_buffer_sizes(size)
     }
 }
 
 impl<T: BufferPool> Shared<T> {
-    // Try to allocate a [ScopedBuffer]
-    pub(crate) fn allocate(&self) -> Option<ScopedBuffer<'_, T>> {
+    /// Try to allocate a [ScopedBuffer]
+    pub fn allocate(&self) -> Option<ScopedBuffer<'_, T>> {
         self.borrow_mut().allocate().map(|v| ScopedBuffer::new(v, self))
     }
 
-    // Allocates a [ScopedBuffer] and waits until succeeded.
-    pub(crate) async fn allocate_async(&self) -> ScopedBuffer<'_, T> {
+    /// Allocates a [ScopedBuffer] and waits until succeeded.
+    pub async fn allocate_async(&self) -> ScopedBuffer<'_, T> {
         loop {
             match self.allocate() {
                 Some(v) => return v,
@@ -70,14 +120,15 @@ impl<T: BufferPool> Shared<T> {
 }
 
 /// Represents a scoped buffer allocated by `BufferPool`.
-pub(crate) struct ScopedBuffer<'a, T: BufferPool> {
+pub struct ScopedBuffer<'a, T: BufferPool> {
     // Never None except during drop.
     buf: Option<T::Buffer>,
     pool: &'a Shared<T>,
 }
 
 impl<'a, T: BufferPool> ScopedBuffer<'a, T> {
-    fn new(buf: T::Buffer, pool: &'a Shared<T>) -> Self {
+    /// Create a new scoped buffer
+    pub fn new(buf: T::Buffer, pool: &'a Shared<T>) -> Self {
         Self { buf: Some(buf), pool }
     }
 }
