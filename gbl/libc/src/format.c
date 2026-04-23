@@ -346,3 +346,12 @@ void gbl_printf(const char *fmt, va_list args) {
   gbl_printf_buffer(fmt, args, output_buffer, sizeof(output_buffer));
   gbl_print_string(output_buffer);
 }
+
+int snprintf(char *str, size_t size, const char *format, ...) {
+  if (str == NULL || size == 0) return 0;
+  va_list args;
+  va_start(args, format);
+  gbl_printf_buffer(format, args, str, size);
+  va_end(args);
+  return (int)strlen(str);
+}

@@ -42,6 +42,9 @@ lldiv_t lldiv(long long numer, long long denom);
 
 __attribute__((noreturn)) void abort();
 
+void qsort(void *base, size_t nmemb, size_t size,
+           int (*compar)(const void *, const void *));
+
 __END_DECLS
 
 #endif

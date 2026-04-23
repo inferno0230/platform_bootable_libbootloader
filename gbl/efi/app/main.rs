@@ -36,6 +36,81 @@ use gbl_efi::app_main;
 
 use libstack::initialize_canary;
 
+extern "C" {
+    fn GBL_set_sysrand_impl(impl_: Option<extern "C" fn(*mut u8, usize)>);
+}
+
+/// Set up the boringssl entropy source using the EFI RNG protocol.
+/// Must be called after `initialize()` succeeds (boot services available).
+fn initialize_entropy(entry: &EfiEntry) {
+    // We need to store the RNG protocol interface pointer for use by the C callback
+    // `efi_sysrand`, but Protocol has a lifetime tied to BootServices. Since UEFI is
+    // single-threaded and the protocol handle stays valid for the lifetime of the
+    // application, we leak the Protocol (prevent Drop from closing it) and store the
+    // raw interface pointer in a static.
+    //
+    // SAFETY: UEFI is single-threaded. We only write once before any crypto calls.
+    // The protocol handle is never closed — this is acceptable for a bootloader.
+    static mut RNG_IFACE: *const efi_types::EfiRngProtocol = core::ptr::null();
+
+    let rng = entry
+        .system_table()
+        .boot_services()
+        .find_first_and_open::<RandomNumberGeneratorProtocol>();
+
+    match rng {
+        Ok(proto) => {
+            // Get the raw interface pointer before leaking the Protocol.
+            // interface() returns &EfiRngProtocol which is a valid pointer.
+            let iface_ptr: *const efi_types::EfiRngProtocol = proto.interface();
+
+            // Leak the Protocol so it's not dropped (which would close the handle).
+            core::mem::forget(proto);
+
+            // SAFETY: UEFI is single-threaded; we only write once before any
+            // boringssl crypto calls.
+            unsafe {
+                RNG_IFACE = iface_ptr;
+            }
+
+            extern "C" fn efi_sysrand(buf: *mut u8, len: usize) {
+                // SAFETY: `buf` is non-null and writable for `len` bytes (caller guarantee).
+                // RNG_IFACE points to a valid EfiRngProtocol that was opened via
+                // find_first_and_open and never closed. UEFI is single-threaded.
+                unsafe {
+                    if !RNG_IFACE.is_null() {
+                        let iface = &*RNG_IFACE;
+                        let get_rng = iface.get_rng.unwrap();
+                        let status = get_rng(
+                            RNG_IFACE as *mut _,
+                            core::ptr::null(),
+                            len,
+                            buf,
+                        );
+                        if status.0 != 0 {
+                            // Clear the buffer on failure so uninitialized memory is never
+                            // used as key material.
+                            core::ptr::write_bytes(buf, 0, len);
+                        }
+                    }
+                }
+            }
+
+            // SAFETY: `GBL_set_sysrand_impl` is defined in crypto.cpp as extern "C".
+            unsafe {
+                GBL_set_sysrand_impl(Some(efi_sysrand));
+            }
+        }
+        Err(e) => {
+            efi_println!(
+                entry,
+                "WARNING: Failed to open RNG protocol for boringssl: {:?}",
+                e
+            );
+        }
+    }
+}
+
 #[panic_handler]
 fn handle_panic(p_info: &PanicInfo) -> ! {
     // Safety:
@@ -185,6 +260,9 @@ pub unsafe extern "C" fn efi_main(image_handle: EfiHandle, systab_ptr: *mut EfiS
     unsafe {
         initialize_canary(systab_ptr, usize::to_le(canary & !0xFFFF));
     }
+
+    // Set up boringssl entropy source from EFI RNG protocol.
+    initialize_entropy(&entry);
 
     #[cfg(any(feature = "gdb_debug", feature = "always-wait-gdb"))]
     let _ = wait_gdb(&entry).inspect_err(|_| efi_println!(entry, "Failed to wait gdb connection."));

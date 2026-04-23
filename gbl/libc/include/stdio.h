@@ -18,6 +18,8 @@
 #ifndef __STDLIB_STDIO_H__
 #define __STDLIB_STDIO_H__
 
+#include <stddef.h>
+
 // Required by LLVM libc++ `char_traits.h` pulled in by
 // `boringssl/include/openssl/span.h`.
 //
@@ -33,5 +35,7 @@ int remove(const char *filename);
 // Need to compile boringssl/include/openssl/err.h, but never getting used.
 typedef int FILE;
 int fputs(const char *str, FILE *stream);
+
+int snprintf(char *str, size_t size, const char *format, ...);
 
 #endif  // __STDLIB_STDIO_H__
