@@ -320,10 +320,15 @@ impl<'a, T: ProtocolImpl> Protocol<'a, T> {
         c_interface: NonNull<T::CInterface>,
         efi_entry: &'a EfiEntry,
     ) -> Self {
+        // Record protocol version if available.
+        // Safety: By precondition, `c_interface` must point to a valid `T::CInterface`.
+        let interface_revision = unsafe { c_interface.as_ref() }.revision();
+        if let Some(revision) = interface_revision {
+            efi_entry.record_protocol(T::GUID, revision);
+        }
+
         if let Some(expected) = T::CInterface::REVISION {
-            // Safety:
-            // * By precondition, `c_interface` must point to a valid `T::CInterface`.
-            if let Some(actual) = unsafe { c_interface.as_ref() }.revision() {
+            if let Some(actual) = interface_revision {
                 if actual.major != expected.major {
                     efi_println!(
                         efi_entry,
