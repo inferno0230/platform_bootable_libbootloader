@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ab8795_17de9188",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "Just to confirm, does this mean you never start any secondary cores, and never handle exceptions?",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af4f236_a08d6bc2",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "Why not use `AtomicPtr` instead? Then you could avoid the `static mut` and have slightly less unsafe code.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a22608f_da895c82",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "If the caller needs to guarantee this then the function should be unsafe and document that as a safety requirement.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa76c104_ab1e6ea0",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "Okay, but how do you satisfy its safety requirements?",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed11461_0d146c40",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "Can you make this unsafe block smaller, so that it only contains the actual unsafe operations? Right now it\u0027s unclear which of the various things inside it are actually unsafe.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bebd84e_4d870abd",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me how that means that you\u0027re satisfying the safety requirements of whatever unsafe operations you have in the block.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d188b34_e82dbde4",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "Again, this unsafe block is pretty big, please split it into smaller blocks with just the operations which are actually unsafe.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c6a0b3_eb5bcc33",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "This unsafe block needs a safety comment.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5db98c_7f611448",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-23T12:08:44Z",
+      "side": 1,
+      "message": "This and the other unsafe blocks in this file need safety comments.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
