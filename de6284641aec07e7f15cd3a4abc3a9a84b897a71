@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e4cb9b_241f8e55",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-23T10:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5fe2f3b_e8e90102",
+      "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d05a553_f40c536c",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "If my previous statement is correct, we should re-use GPT and dynamic partitions handling via chaining iterators. Something like this should work?\n\n```\nlet mut part_has_slot \u003d SliceVec::new(buf);\nlet gpt_parts \u003d self.disks.iter().flat_map(|blk| {\n    (0..blk.num_partitions().unwrap_or_default()).filter_map(move |idx| {\n        let part \u003d blk.get_partition_by_idx(idx).ok()?;\n        let name \u003d part.name().ok()?;\n        RawName::try_from(name).ok()\n    })\n});\nlet all_parts \u003d gpt_parts.chain(dynamic_parts.into_iter());\nfor raw_part in all_parts {\n    let part_name \u003d raw_part.to_str();\n    match split_partition_suffix(part_name) {\n        None \u003d\u003e match part_has_slot.iter().position(|p| p.0.to_str() \u003d\u003d part_name) {\n            None \u003d\u003e {\n                part_has_slot.push(PartHasSlot(raw_name, PartHasSlot::NO));\n            }\n            Some(pos) \u003d\u003e part_has_slot[pos].1 \u003d PartHasSlot::NO,\n        },\n        Some((name, suffix)) if suffix \u003d\u003d default_slot \u003d\u003e {\n            if part_has_slot.iter().all(|p| p.0.to_str() !\u003d name) {\n                if let Ok(base_name) \u003d name.try_into() {\n                    part_has_slot.push(PartHasSlot(base_name, PartHasSlot::YES));\n                }\n            }\n        }\n        _ \u003d\u003e {}\n    }\n}\n```",
       "parentUuid": "5d05a553_f40c536c",
+      "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54404b73_3d9ad619",
+        "filename": "gbl/libgbl/src/fastboot/vars.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1206463
+      },
+      "writtenOn": "2026-04-23T10:05:38Z",
+      "side": 1,
+      "message": "This is a valid point. I thought the ``super`` should only carry A/B slot dynamic partitions, so my previous commit will ignore the partitions without slot. But checking the [OTA for non-A/B devices](https://source.android.com/docs/core/ota/dynamic_partitions/nonab), android does support non-A/B dynamic partitions.\n\nPlease help review the new patchset (which basically adopt your suggestion but with a minor build error fix).",
+      "parentUuid": "b3b8ff51_2bd6e3f6",
       "revId": "de6284641aec07e7f15cd3a4abc3a9a84b897a71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
