@@ -80,6 +80,17 @@ pub enum OneShotBootMode {
     Recovery,
 }
 
+/// Represents a GBL-defined UEFI protocol version.
+#[derive(Copy, Clone, Debug, Default, PartialEq, Eq)]
+pub struct ProtocolVersion {
+    /// Major version.
+    pub major: u16,
+    /// Minor version.
+    pub minor: u16,
+}
+
+/// Type alias for tracking protocol versions.
+pub type ProtocolVersionMetrics = ArrayVec<(&'static str, ProtocolVersion), 16>;
 /// Represents a partition buffer for return by `GblOps::get_partition_buffer()`.
 pub enum PartitionBuffer<T> {
     /// Buffer with preloaded partition image.
@@ -677,6 +688,11 @@ pub trait GblOps<'a> {
 
     /// Returns a reference to the metrics.
     fn get_metrics(&self) -> &Mutex<GblMetrics>;
+
+    /// Returns protocol version metrics.
+    fn get_protocol_version_metrics(&self) -> ProtocolVersionMetrics {
+        Default::default()
+    }
 }
 
 /// Prints the stack usage at the callsite.
