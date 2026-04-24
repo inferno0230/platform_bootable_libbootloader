@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f42d5b4_948fea24",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-24T23:53:27Z",
+      "side": 1,
+      "message": "My (predictable :P) gut reaction is that a bool is ambiguous. A dedicated type for FDR would make it clear which action is correct when.\n\nWhat do you think about `DataResetAction::{Wipe, Noop}`? Not great names, but it\u0027s more clear what action to take (or not).",
+      "range": {
+        "startLine": 733,
+        "startChar": 66,
+        "endLine": 733,
+        "endChar": 70
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b828bb2_16131f45",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
@@ -43,6 +66,53 @@
         "startChar": 0,
         "endLine": 883,
         "endChar": 42
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f63082_2e1a4ec3",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-24T23:53:27Z",
+      "side": 1,
+      "message": "+1, it\u0027s better to make a `wait_all_tasks` method that other operations can call as well.",
+      "parentUuid": "386efac6_16134e3b",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 42
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e24530_0b02a51f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 3115,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-24T23:53:27Z",
+      "side": 1,
+      "message": "There should also be a test case for stream-fill",
+      "range": {
+        "startLine": 3115,
+        "startChar": 8,
+        "endLine": 3115,
+        "endChar": 60
       },
       "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
