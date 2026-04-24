@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bc51b4_24ab946d",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Yes, UEFI is single-threaded and GBL never starts secondary cores or handles asynchronous exceptions. Added a comment clarifying this in the code.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f00166_4b57e3dc",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Replaced static mut with AtomicPtr\u003cefi_types::EfiRngProtocol\u003e using Ordering::Relaxed. This eliminates the static mut entirely.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2108045_4ab3a23f",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Changed efi_sysrand to a safe extern \"C\" fn and wrapped the unsafe operations inside it with individual unsafe blocks.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69e06d7_db944671",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. The safety requirements are satisfied because: (1) iface was set from find_first_and_open which returns a valid handle, (2) the handle was leaked via core::mem::forget so it stays valid, (3) get_rng is a valid function pointer from the protocol struct, (4) buf/len are guaranteed valid by the boringssl caller contract. Added SAFETY comments documenting each point.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b437f8a9_48bd7128",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Split the unsafe block into smaller blocks: each gbl_malloc, memset, and memcpy call is now in its own unsafe block with a specific safety comment.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3159e98e_a2d5aeba",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Split into separate unsafe blocks for gbl_malloc, memcpy, and gbl_free, each with safety comments explaining why the pointer is valid.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c41de8_64a2270d",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Split into separate unsafe blocks for gbl_malloc and memcpy, each with its own safety comment.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846dd343_07300dc7",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Added safety comment: cbor_in points to a valid CBOR-encoded BCC chain, and CborReadArray reads from the buffer and writes the element count.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf29ec8_af7e1688",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:11:55Z",
+      "side": 1,
+      "message": "Done. Added safety comments to all unsafe CborRead blocks in this function, explaining the validity of the CBOR input at each point.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
