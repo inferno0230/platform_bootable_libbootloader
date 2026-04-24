@@ -2420,41 +2420,29 @@ pub(crate) mod test {
         assert!(fetch(&mut gbl_fb, "boot_a///0x2001".into(), 0, 0).is_err());
         assert!(fetch(&mut gbl_fb, "boot_a".into(), 0, 0x2001).is_err());
     }
-    // TODO(b/505926933): Refactor this helper to remove conditional logic.
-    // This requires refactoring check_part_upload to take Option<&str>
-    // and updating ~15 calls.
-    /// A helper for checking the fetch result when no partition name is provided
-    fn check_fetch_no_part_name_result(
-        result: &CommandResult<Vec<u8>>,
-        expected: &[u8],
-        part: Option<&str>,
-    ) {
-        if part.unwrap_or("") != "" {
-            assert_eq!(result.as_ref().unwrap(), expected);
-        } else {
-            assert_eq!(result.as_ref().unwrap_err().as_str(), ERR_DEVICE_LOCKED);
-        }
-    }
 
     /// A helper for testing raw block upload. It verifies that data read from block device
-    /// `blk_id` in range [`off`, `off`+`size`) is the same as `disk[off..][..size]`
-    fn check_blk_upload(
+    /// `blk_id` in range [`off`, `off`+`size`) is the same as `disk[off..][..size]`.
+    fn check_upload(
         fb: &mut impl FastbootImplementation,
-        blk_id: u64,
+        part_and_block_id: &str,
         off: u64,
         size: u64,
-        disk: &[u8],
+        expected: CommandResult<&[u8]>,
     ) {
-        let expected = disk[off.try_into().unwrap()..][..size.try_into().unwrap()].to_vec();
+        let result = fetch(fb, format!("{}/{:#x}/{:#x}", part_and_block_id, off, size), 0, size);
 
-        // offset/size as part of the partition string.
-        let part = format!("/{:#x}/{:#x}/{:#x}", blk_id, off, size);
-        let result = fetch(fb, part, 0, size);
-        check_fetch_no_part_name_result(&result, &expected, None);
-        // offset/size as separate fetch arguments.
-        let part = format!("/{:#x}", blk_id);
-        let result = fetch(fb, part, off, size);
-        check_fetch_no_part_name_result(&result, &expected, None);
+        // The result should be the exact same when we pass offset/size as separate args rather than
+        // embedding them in the target string.
+        assert_eq!(result, fetch(fb, part_and_block_id.to_string(), off, size));
+
+        // For convenience the caller passes in the whole disk; verify that the fetched bytes match
+        // the indicated section.
+        assert_eq!(
+            result,
+            expected
+                .map(|disk| disk[off.try_into().unwrap()..][..size.try_into().unwrap()].to_vec())
+        );
     }
 
     #[test]
@@ -2466,6 +2454,7 @@ pub(crate) mod test {
         storage.add_gpt_device(disk_0);
         storage.add_gpt_device(disk_1);
         let mut gbl_ops = FakeGblOps::new(&storage);
+        gbl_ops.avb_device_status.is_unlocked = true;
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
@@ -2474,8 +2463,8 @@ pub(crate) mod test {
 
         let off = 512;
         let size = 512;
-        check_blk_upload(&mut gbl_fb, 0, off, size, disk_0);
-        check_blk_upload(&mut gbl_fb, 1, off, size, disk_1);
+        check_upload(&mut gbl_fb, "/0", off, size, Ok(disk_0));
+        check_upload(&mut gbl_fb, "/1", off, size, Ok(disk_1));
     }
 
     #[test]
@@ -2510,30 +2499,6 @@ pub(crate) mod test {
         assert_eq!(res_unlocked_1.unwrap(), expected_1);
     }
 
-    /// A helper for testing uploading GPT partition. It verifies that data read from GPT partition
-    /// `part` at disk `blk_id` in range [`off`, `off`+`size`) is the same as
-    /// `partition_data[off..][..size]`.
-    fn check_part_upload(
-        fb: &mut impl FastbootImplementation,
-        part: &str,
-        off: u64,
-        size: u64,
-        blk_id: Option<u64>,
-        partition_data: &[u8],
-    ) {
-        let expected =
-            partition_data[off.try_into().unwrap()..][..size.try_into().unwrap()].to_vec();
-        let blk_id = blk_id.map_or("".to_string(), |v| format!("{:#x}", v));
-        // offset/size as part of the partition string.
-        let gpt_part = format!("{}/{}/{:#x}/{:#x}", part, blk_id, off, size);
-        let result = fetch(fb, gpt_part, 0, size);
-        check_fetch_no_part_name_result(&result, &expected, Some(part));
-        // offset/size as separate fetch arguments.
-        let gpt_part = format!("{}/{}", part, blk_id);
-        let result = fetch(fb, gpt_part, off, size);
-        check_fetch_no_part_name_result(&result, &expected, Some(part));
-    }
-
     #[test]
     fn test_fetch_partition() {
         let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 1]);
@@ -2558,20 +2523,20 @@ pub(crate) mod test {
         let size = 512;
         let off = 512;
 
-        check_part_upload(&mut gbl_fb, "boot_a", off, size, Some(0), expect_boot_a);
-        check_part_upload(&mut gbl_fb, "boot_b", off, size, Some(0), expect_boot_b);
-        check_part_upload(&mut gbl_fb, "vendor_boot_a", off, size, Some(1), expect_vendor_boot_a);
-        check_part_upload(&mut gbl_fb, "vendor_boot_b", off, size, Some(1), expect_vendor_boot_b);
-        check_part_upload(&mut gbl_fb, "raw_0", off, size, Some(2), &[0xaau8; KiB!(4)]);
-        check_part_upload(&mut gbl_fb, "raw_1", off, size, Some(3), &[0x55u8; KiB!(8)]);
+        check_upload(&mut gbl_fb, "boot_a/0", off, size, Ok(expect_boot_a));
+        check_upload(&mut gbl_fb, "boot_b/0", off, size, Ok(expect_boot_b));
+        check_upload(&mut gbl_fb, "vendor_boot_a/1", off, size, Ok(expect_vendor_boot_a));
+        check_upload(&mut gbl_fb, "vendor_boot_b/1", off, size, Ok(expect_vendor_boot_b));
+        check_upload(&mut gbl_fb, "raw_0/2", off, size, Ok(&[0xaau8; KiB!(4)]));
+        check_upload(&mut gbl_fb, "raw_1/3", off, size, Ok(&[0x55u8; KiB!(8)]));
 
         // No block device id
-        check_part_upload(&mut gbl_fb, "boot_a", off, size, None, expect_boot_a);
-        check_part_upload(&mut gbl_fb, "boot_b", off, size, None, expect_boot_b);
-        check_part_upload(&mut gbl_fb, "vendor_boot_a", off, size, None, expect_vendor_boot_a);
-        check_part_upload(&mut gbl_fb, "vendor_boot_b", off, size, None, expect_vendor_boot_b);
-        check_part_upload(&mut gbl_fb, "raw_0", off, size, None, &[0xaau8; KiB!(4)]);
-        check_part_upload(&mut gbl_fb, "raw_1", off, size, None, &[0x55u8; KiB!(8)]);
+        check_upload(&mut gbl_fb, "boot_a/", off, size, Ok(expect_boot_a));
+        check_upload(&mut gbl_fb, "boot_b/", off, size, Ok(expect_boot_b));
+        check_upload(&mut gbl_fb, "vendor_boot_a/", off, size, Ok(expect_vendor_boot_a));
+        check_upload(&mut gbl_fb, "vendor_boot_b/", off, size, Ok(expect_vendor_boot_b));
+        check_upload(&mut gbl_fb, "raw_0/", off, size, Ok(&[0xaau8; KiB!(4)]));
+        check_upload(&mut gbl_fb, "raw_1/", off, size, Ok(&[0x55u8; KiB!(8)]));
     }
 
     /// A helper function to get a bit-flipped copy of the input data.
@@ -3245,38 +3210,41 @@ pub(crate) mod test {
         block_on(oem(&mut gbl_fb, "gbl-set-default-block 2", &resp)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "0x2");
         // The following fetch should succeed and fetch from "vendor_boot_a" on block 2.
-        check_part_upload(&mut gbl_fb, "vendor_boot_a", off, size, None, &vendor_boot_a);
+        check_upload(&mut gbl_fb, "vendor_boot_a/", off, size, Ok(&vendor_boot_a[..]));
 
         // Sets default block to #4 (raw_b)
         block_on(oem(&mut gbl_fb, "gbl-set-default-block 4", &resp)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "0x4");
         // The following fetch should succeed and fetch from "raw" on block 4.
-        check_part_upload(&mut gbl_fb, "raw", off, size, None, &raw_b);
+        check_upload(&mut gbl_fb, "raw/", off, size, Ok(&raw_b[..]));
 
         // Fetches with explicit storage ID shouldn't be affected.
-        check_part_upload(&mut gbl_fb, "boot_a", off, size, Some(0), boot_a);
-        check_part_upload(&mut gbl_fb, "raw", off, size, Some(3), &raw_a);
-
-        // Relock the device to verify that raw fetch fails when locked.
-        gbl_fb.gbl_ops.avb_device_status.is_unlocked = false;
-        check_blk_upload(&mut gbl_fb, 1, off, size, disk_dup);
+        check_upload(&mut gbl_fb, "boot_a/0", off, size, Ok(&boot_a[..]));
+        check_upload(&mut gbl_fb, "raw/3", off, size, Ok(&raw_a[..]));
+        check_upload(&mut gbl_fb, "/1", off, size, Ok(&disk_dup[..]));
 
         // Fetching without storage ID should use default ID and thus the following should fail.
-        assert!(fetch(&mut gbl_fb, "boot_a".into(), 0, boot_a.len()).is_err());
+        check_upload(&mut gbl_fb, "boot_a/", off, size, Err("NotFound".into()));
 
         // Sets default block to #1 (unmodified `disk_dup`)
         block_on(oem(&mut gbl_fb, "gbl-set-default-block 1", &resp)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "0x1");
         // Fetches whole raw block but without block ID should use the default block.
-        check_part_upload(&mut gbl_fb, "", off, size, None, disk_dup);
+        check_upload(&mut gbl_fb, "/", off, size, Ok(&disk_dup[..]));
 
         // Unset default block
         block_on(oem(&mut gbl_fb, "gbl-unset-default-block", &resp)).unwrap();
         check_var(&mut gbl_fb, "gbl-default-block", "", "None");
         // Fetching non-unique partitions should now fail.
-        assert!(fetch(&mut gbl_fb, "raw".into(), 0, raw_a.len()).is_err());
-        assert!(fetch(&mut gbl_fb, "vendor_boot_a".into(), 0, vendor_boot_a.len()).is_err());
-        assert!(fetch(&mut gbl_fb, "/".into(), 0, 512).is_err());
+        check_upload(&mut gbl_fb, "raw/", off, size, Err("NotUnique".into()));
+        check_upload(&mut gbl_fb, "vendor_boot_a/", off, size, Err("NotUnique".into()));
+        check_upload(
+            &mut gbl_fb,
+            "/",
+            off,
+            size,
+            Err(Error::Other(Some("Must provide a partition")).into()),
+        );
     }
 
     #[test]
