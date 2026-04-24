@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "386efac6_16134e3b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-24T23:17:43Z",
+      "side": 1,
+      "message": "sync_all_blocks() checks whether any disk is borrowed. Currently all `TaskWorkload` types hold a `MultiPartitionIo`, which borrows some disk when it\u0027s created. Thus they are equivalent. But I think we can replace sync_all_blocks() with the loop logic above and change it to `sync_all_tasks()/wait_all_tasks()` to be more general and exact.",
+      "parentUuid": "1b828bb2_16131f45",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 42
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6ef894a_894577e0",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
