@@ -207,6 +207,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0777310d_f038fc18",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:29:47Z",
+      "side": 1,
+      "message": "Sorry for the unclear reply earlier. To directly answer: each unsafe block now has SAFETY comments that explain the specific invariants being relied on. For example in OPENSSL_realloc: (1) gbl_malloc is called with a valid size and the result is checked for null before use, (2) memcpy\u0027s destination (new_ptr) is non-null and writable for new_size bytes, and the source (ptr) is valid for at least new_size bytes per the OPENSSL_realloc contract (the caller guarantees ptr is a valid allocation of at least the original size, and we copy min(old_size, new_size) worth of data), (3) gbl_free receives a non-null ptr that was returned by a prior allocation call. The key safety requirement for memcpy here is that src and dst don\u0027t overlap and both are valid for the copy length -- this is guaranteed by the allocation contract: new_ptr is freshly allocated, so it cannot alias ptr.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c6c41de8_64a2270d",
         "filename": "gbl/libboringssl/src/lib.rs",
         "patchSetId": 3
