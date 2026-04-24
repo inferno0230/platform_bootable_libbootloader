@@ -16,6 +16,7 @@
 
 use crate::efi;
 use ::efi::{efi_println, EfiMemoryAttributesTable};
+use core::marker::PhantomData;
 use core::time::Duration;
 use efi::{
     protocol::{
@@ -25,6 +26,8 @@ use efi::{
         },
         loaded_image::LoadedImageProtocol,
         simple_text_input::SimpleTextInputProtocol,
+        timestamp::TimestampProtocol,
+        Protocol,
     },
     utils::Timeout,
     DeviceHandle, EfiEntry,
@@ -38,7 +41,7 @@ use efi_types::{
 };
 use fdt::FdtHeader;
 use liberror::Error;
-use libgbl::android_boot::BootBuffer;
+use libgbl::{android_boot::BootBuffer, metrics::GblTime};
 
 type Result<T> = core::result::Result<T, Error>;
 
@@ -272,5 +275,55 @@ impl Drop for FastbootBuffer<'_> {
     fn drop(&mut self) {
         self.buffer.take();
         gbl_clear_boot_buffer(self.entry, GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD).unwrap();
+    }
+}
+
+/// EFI implementation of GblTime.
+pub(crate) struct EfiTime<'a> {
+    /// EFI timestamp protocol handle.
+    ts: Protocol<'a, TimestampProtocol>,
+    /// Timestamp frequency in Hz.
+    frequency: u64,
+    /// Timestamp maximum value before wrap-around.
+    end_value: u64,
+    // We need `PhantomData` here because in test builds, `Protocol` might be mocked
+    // in a way that drops the lifetime parameter `'a`, leading to an "unused lifetime" error.
+    _marker: PhantomData<&'a ()>,
+}
+
+impl<'a> EfiTime<'a> {
+    /// Creates a new instance of `EfiTime`.
+    pub(crate) fn new(efi_entry: &'a EfiEntry) -> Result<Self> {
+        let ts =
+            efi_entry.system_table().boot_services().find_first_and_open::<TimestampProtocol>()?;
+        let props = ts.get_properties()?;
+        Ok(Self {
+            ts,
+            frequency: props.frequency,
+            end_value: props.end_value,
+            _marker: PhantomData,
+        })
+    }
+}
+
+impl GblTime for &EfiTime<'_> {
+    fn current_tick(&self) -> Result<u64> {
+        self.ts.get_timestamp()
+    }
+
+    fn elapsed_ticks(&self, start: u64) -> Result<u64> {
+        let end = self.current_tick()?;
+        if end >= start {
+            Ok(end - start)
+        } else {
+            Ok(self.end_value - start + end + 1)
+        }
+    }
+
+    fn ticks_to_us(&self, ticks: u64) -> u64 {
+        if self.frequency == 0 {
+            return 0;
+        }
+        ((ticks as u128 * 1_000_000) / self.frequency as u128) as u64
     }
 }

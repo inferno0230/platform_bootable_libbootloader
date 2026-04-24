@@ -24,6 +24,7 @@ use crate::{
         SpecializedPartition,
     },
     gbl_println,
+    metrics::{GblMetrics, GblTime},
     partition::{
         check_part_unique, read_unique_partition, read_unique_partition_sync,
         write_unique_partition, GblDisk,
@@ -669,6 +670,16 @@ pub trait GblOps<'a> {
 
     /// Gets the firmware api level.
     fn get_fw_api_level(&self) -> Result<u64, Error>;
+
+    /// Returns the hardware time interface.
+    fn get_time(&self) -> Option<impl GblTime>;
+
+    /// Returns a guard for mutable metrics access.
+    ///
+    /// This method implements internal mutability, so the implementation should be aware of
+    /// synchronization. The caller should treat the return type as a `MutexGuard` and ensure
+    /// minimal lifetime (drop as soon as possible) to avoid deadlocks.
+    fn get_metrics(&self) -> Option<impl DerefMut<Target = GblMetrics> + '_>;
 }
 
 /// Prints the stack usage at the callsite.
@@ -1038,6 +1049,14 @@ impl<'a, T: GblOps<'a>> GblOps<'a> for RambootOps<'_, T> {
     fn get_fw_api_level(&self) -> Result<u64, Error> {
         self.ops.get_fw_api_level()
     }
+
+    fn get_time(&self) -> Option<impl GblTime> {
+        self.ops.get_time()
+    }
+
+    fn get_metrics(&self) -> Option<impl DerefMut<Target = GblMetrics> + '_> {
+        self.ops.get_metrics()
+    }
 }
 
 #[cfg(test)]
@@ -1065,6 +1084,7 @@ pub(crate) mod test {
         fmt::Debug,
         fmt::Write,
         ops::{Deref, DerefMut},
+        sync::Mutex,
         time::Duration,
     };
     #[cfg(feature = "fuchsia")]
@@ -1224,6 +1244,23 @@ pub(crate) mod test {
         }
     }
 
+    /// A fake implementation of [GblTime].
+    pub struct FakeGblTime;
+
+    impl GblTime for FakeGblTime {
+        fn current_tick(&self) -> Result<u64, Error> {
+            Err(Error::NotFound)
+        }
+
+        fn elapsed_ticks(&self, _start: u64) -> Result<u64, Error> {
+            Err(Error::NotFound)
+        }
+
+        fn ticks_to_us(&self, ticks: u64) -> u64 {
+            ticks
+        }
+    }
+
     /// Fake [GblOps] implementation for testing.
     #[derive(Default)]
     pub(crate) struct FakeGblOps<'a> {
@@ -1355,6 +1392,9 @@ pub(crate) mod test {
 
         /// For return by `get_fw_api_level`.
         pub fw_api_level: Option<Result<u64, Error>>,
+
+        /// Collected metrics.
+        pub metrics: Option<Mutex<GblMetrics>>,
     }
 
     /// Print `console_out` output, which can be useful for debugging.
@@ -1398,6 +1438,7 @@ pub(crate) mod test {
                 #[cfg(feature = "fuchsia")]
                 zbi_bootloader_files_buffer: vec![0u8; 32 * 1024],
                 fw_api_level: Some(Ok(202604)),
+                metrics: Some(Mutex::new(GblMetrics::new(None))),
                 ..Default::default()
             };
             #[cfg(feature = "fuchsia")]
@@ -1903,6 +1944,14 @@ pub(crate) mod test {
         fn get_fw_api_level(&self) -> Result<u64, Error> {
             self.fw_api_level.unwrap_or(Err(Error::Unsupported))
         }
+
+        fn get_time(&self) -> Option<impl GblTime> {
+            None::<FakeGblTime>
+        }
+
+        fn get_metrics(&self) -> Option<impl DerefMut<Target = GblMetrics> + '_> {
+            self.metrics.as_ref().map(|m| m.lock().unwrap())
+        }
     }
 
     /// Helper for creating a slot object.
@@ -2194,6 +2243,14 @@ pub(crate) mod test {
 
         fn get_fw_api_level(&self) -> Result<u64, Error> {
             Err(Error::Unsupported)
+        }
+
+        fn get_time(&self) -> Option<impl GblTime> {
+            self.0.get_time()
+        }
+
+        fn get_metrics(&self) -> Option<impl DerefMut<Target = GblMetrics> + '_> {
+            self.0.get_metrics()
         }
     }
 
