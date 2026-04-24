@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9114e2ae_8b440943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-24T14:43:41Z",
+      "side": 1,
+      "message": "Actually, we should be able to accept the OpenDice portion of this. @xulei26@xiaomi.corp-partner.google.com, could you please move the BoringSSL changes into a separate parent CL? This will allow @sergiip@google.com to utilize OpenDice part against the BoringSSL work he currently has in progress.",
+      "parentUuid": "26d46047_3f80eece",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4bc51b4_24ab946d",
