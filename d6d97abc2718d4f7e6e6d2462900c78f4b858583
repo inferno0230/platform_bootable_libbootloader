@@ -100,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f99eaf_08c4dfaf",
+        "filename": "gbl/libboringssl/include/openssl/dtls1.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T19:21:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51cf8dab_3b274c55",
+      "revId": "d6d97abc2718d4f7e6e6d2462900c78f4b858583",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "508c6865_138cd000",

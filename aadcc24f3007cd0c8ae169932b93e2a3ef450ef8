@@ -62,6 +62,30 @@
       },
       "revId": "aadcc24f3007cd0c8ae169932b93e2a3ef450ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc45b55a_51673b14",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T19:21:44Z",
+      "side": 1,
+      "message": "This should be enforced by the linter, make sure all these build targets set `ANDROID_RUST_LINTS`",
+      "parentUuid": "98c67a60_dafa023c",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "aadcc24f3007cd0c8ae169932b93e2a3ef450ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
