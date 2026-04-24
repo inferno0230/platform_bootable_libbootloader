@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6e8a70_d711a1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-24T17:35:24Z",
+      "side": 1,
+      "message": "Missing safety comments for many unsafe blocks.",
+      "revId": "aadcc24f3007cd0c8ae169932b93e2a3ef450ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8501de81_b50dbf96",
+        "filename": "gbl/libboringssl/BUILD",
+        "patchSetId": 20
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-24T17:35:24Z",
+      "side": 1,
+      "message": "These should come after the copyright.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 74
+      },
+      "revId": "aadcc24f3007cd0c8ae169932b93e2a3ef450ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c67a60_dafa023c",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-24T17:35:24Z",
+      "side": 1,
+      "message": "Safety for all the unsafe blocks, or better yet, move it into a reusable helper.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 145,
+        "endChar": 1
+      },
+      "revId": "aadcc24f3007cd0c8ae169932b93e2a3ef450ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
