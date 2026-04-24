@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b828bb2_16131f45",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T22:41:52Z",
+      "side": 1,
+      "message": "My thought here is that `sync_all_blocks()` is insufficient because a task could have multiple I/O accesses (e.g. I think `erase` tries to execute a native erase, and then if that fails it falls back to writing zeroes) - if `sync_all_blocks()` just happens to execute in-between these operations it might falsely return but then the pending task will later continue operating on the disk.\n\nNot sure if this is possible, but if it is we should probably adjust all the other sync places (reboot, etc) since they might also run into this?",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 42
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
