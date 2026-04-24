@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b88f061_7bd2e196",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Yes, UEFI is single-threaded and GBL never starts secondary cores or handles asynchronous exceptions. Added a comment clarifying this in the code.",
+      "parentUuid": "c4ab8795_17de9188",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af4f236_a08d6bc2",
@@ -31,6 +49,24 @@
       "writtenOn": "2026-04-23T12:08:44Z",
       "side": 1,
       "message": "Why not use `AtomicPtr` instead? Then you could avoid the `static mut` and have slightly less unsafe code.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d77f06_deb3b6dc",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Replaced static mut with AtomicPtr\u003cefi_types::EfiRngProtocol\u003e using Ordering::Relaxed. This eliminates the static mut entirely.",
+      "parentUuid": "2af4f236_a08d6bc2",
       "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d054b8_9b08841d",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Changed efi_sysrand to a safe extern \"C\" fn and wrapped the unsafe operations inside it with individual unsafe blocks.",
+      "parentUuid": "4a22608f_da895c82",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa76c104_ab1e6ea0",
@@ -65,6 +119,24 @@
       "writtenOn": "2026-04-23T12:08:44Z",
       "side": 1,
       "message": "Okay, but how do you satisfy its safety requirements?",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad9c23b_72c8d8ee",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "The safety requirements are satisfied because: (1) iface was set from find_first_and_open which returns a valid handle, (2) the handle was leaked via core::mem::forget so it stays valid, (3) get_rng is a valid function pointer from the protocol struct, (4) buf/len are guaranteed valid by the boringssl caller contract. Added SAFETY comments documenting each point.",
+      "parentUuid": "fa76c104_ab1e6ea0",
       "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36a13e3_4c3787de",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Split the unsafe block into smaller blocks: each gbl_malloc, memset, and memcpy call is now in its own unsafe block with a specific safety comment.",
+      "parentUuid": "0ed11461_0d146c40",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bebd84e_4d870abd",
@@ -99,6 +189,24 @@
       "writtenOn": "2026-04-23T12:08:44Z",
       "side": 1,
       "message": "It\u0027s not clear to me how that means that you\u0027re satisfying the safety requirements of whatever unsafe operations you have in the block.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f7eee0_910057de",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "each unsafe block now has SAFETY comments explaining the specific invariants. For example in OPENSSL_realloc: (1) gbl_malloc is called with a valid size and the result is null-checked before use, (2) memcpy\u0027s destination (new_ptr) is non-null and writable for new_size bytes, and the source (ptr) is valid for at least new_size bytes per the OPENSSL_realloc contract, (3) gbl_free receives a non-null ptr returned by a prior allocation. The key safety requirement for memcpy here is that src and dst don\u0027t overlap and both are valid for the copy length — this is guaranteed because new_ptr is freshly allocated and cannot alias ptr.",
+      "parentUuid": "2bebd84e_4d870abd",
       "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "179b51d0_ceaed728",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d188b34_e82dbde4",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c6a0b3_eb5bcc33",
@@ -137,6 +263,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4346b2_64505746",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Added safety comment: cbor_in points to a valid CBOR-encoded BCC chain, and CborReadArray reads from the buffer and writes the element count.",
+      "parentUuid": "a0c6a0b3_eb5bcc33",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb5db98c_7f611448",
@@ -150,6 +294,24 @@
       "writtenOn": "2026-04-23T12:08:44Z",
       "side": 1,
       "message": "This and the other unsafe blocks in this file need safety comments.",
+      "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed146920_8bde9716",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 4782066
+      },
+      "writtenOn": "2026-04-24T06:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5db98c_7f611448",
       "revId": "70f0a98b76375afbfd43939798988f8cc74921ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
