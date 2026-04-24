@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d46047_3f80eece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-24T13:58:58Z",
+      "side": 1,
+      "message": "Hey Lei Xu, I greatly appreciate you stepping up to help us with this. \n\nAs mentioned in the related bug, we are looking into improving the GBL/BoringSSL integration to support not only ECDSA but also other algorithms required in the near future (e.g., some PQC stuff). Rather than continuing to cherry-pick specific BoringSSL files, we are now aiming to rely on official bare-metal targets, which we believe is a better long-term approach.\n\nHere is the [patch stack](https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/4036523) (note: it is still quite messy). Our team is working on cleaning it up, and once that is complete, we would like to proceed with this strategy.\n\nWe are still coordinating with the Xiaomi product team on the timeline. If it turns out that the full bare-metal BoringSSL integration cannot be completed in time by our engineering team, we will accept this patch as an interim solution.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4bc51b4_24ab946d",
