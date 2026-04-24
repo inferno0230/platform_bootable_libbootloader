@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa997d3a_728365a2",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab6f856_1dbe7f12",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 94
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7b6fcd_ba345d6d",
@@ -65,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbc59ec_35c8433e",
+        "filename": "gbl/docs/gbl_fastboot.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7b6fcd_ba345d6d",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2cdbbc3_c70d6fae",
@@ -78,6 +126,30 @@
       "writtenOn": "2026-04-23T17:58:15Z",
       "side": 1,
       "message": "super nit: I\u0027ve been trying to avoid double-negatives, it makes things slightly harder to reason about and more error-prone. WDYT about something like \"Device is locked\" or \"Operation requires device unlock\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 49,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94070e46_0e39491a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "I see that this double-negative pattern was used in a few legacy tests in this file, which is where I originally picked it up for this test. I have updated test_gbl_oem_add_cmdline_bootconfig_fail_whiled_locked to use the new string and made the change here as well.",
+      "parentUuid": "d2cdbbc3_c70d6fae",
       "range": {
         "startLine": 62,
         "startChar": 49,
@@ -113,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd36dc24_e8086828",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "This is a fair question. The goal of this CL was to enforce the restricted commands requiring an unlocked device on production builds. I think there is no harm on continuing to have an additional check on raw block writes and erases to be super sure. Unless there is a reason to allow raw disk access for unlocked non gbl build devices.",
+      "parentUuid": "4333787e_710ae4c9",
+      "range": {
+        "startLine": 735,
+        "startChar": 29,
+        "endLine": 735,
+        "endChar": 59
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54a4ad2f_01602630",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 12
@@ -124,6 +220,30 @@
       "writtenOn": "2026-04-23T17:58:15Z",
       "side": 1,
       "message": "I think this condition is now being checked by `fetch()` so can be removed here",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 17
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995f772b_c3df3431",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a4ad2f_01602630",
       "range": {
         "startLine": 737,
         "startChar": 0,
@@ -159,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de639ff1_d27d07c9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "So I played around with this. By removing this and going back to having the asserts directly in the other two functions it breaks `test_default_block`. I will have to refactor `check_part_upload` to take an `Option\u003c\u0026str\u003e` then update a number of calls to pass Some or None. \n\nIf possible I propose we add a todo here and in the other location you suggested and I will file a bug to clean this up. I will take that work up as soon as this CL lands.\n\nOne other note I think your primary premise for suggesting this helper function was to reduce [duplication](https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/3962225/comment/ac81afbb_c3c5fc83/). By removing this I will have to go back to having duplication in two functions (`check_blk_upload` and `check_part_upload`).",
+      "parentUuid": "fc5e69eb_96327508",
+      "range": {
+        "startLine": 2431,
+        "startChar": 4,
+        "endLine": 2431,
+        "endChar": 38
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "791de7a6_f189e58b",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 12
@@ -170,6 +314,30 @@
       "writtenOn": "2026-04-23T17:58:15Z",
       "side": 1,
       "message": "I think we\u0027ll probably also want to add new tests for each of these commands to ensure that they fail when the device is locked.\n\nAt first glance, I think the best way to structure this will be a separate test case for each command that asserts failure on locked devices - trying to dual-purpose tests or switch lock state in the middle kind of muddles the logic, we want each test case to be as clear as possible and ideally test only one thing.\n\nAll the setup boilerplate for these tests makes that a little more annoying, but hopefully the failure cases will need a lot less setup. If necessary, we could group all the locked commands in a single test case:\n\n```\nfn test_locked_commands() {\n  ... setup locked device state ...\n  \n  assert_eq!(fetch, ERR_DEVICE_NOT_UNLOCKED);\n  assert_eq!(flash, ERR_DEVICE_NOT_UNLOCKED);\n  ... etc ...\n}\n```\n\nbut it\u0027s generally best to have many small test cases that each do just one thing.",
+      "range": {
+        "startLine": 2549,
+        "startChar": 8,
+        "endLine": 2549,
+        "endChar": 53
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec20d39_5e4cc72c",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 2549,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791de7a6_f189e58b",
       "range": {
         "startLine": 2549,
         "startChar": 8,
@@ -203,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b515dc0_d4a64ad4",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "We are expecting errors in this case because the device is locked. We have to relock, or else when we call `check_blk_upload`, it would succeed and fail the assertion that expects an error.\n\nthe helper function that we are talking about getting rid of handles this. When we pass an empty partition name `\"\"` while locked, it expects a failure instead of success.\n\nIf you remove this line you will actually fail this test in `./tools/bazel test @gbl//tests`",
+      "parentUuid": "26687772_9126c17a",
+      "range": {
+        "startLine": 3263,
+        "startChar": 0,
+        "endLine": 3264,
+        "endChar": 61
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd1b4c3_fc5748da",
@@ -226,6 +418,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cac0dd_fbc5dbab",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 4775,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd1b4c3_fc5748da",
+      "range": {
+        "startLine": 4775,
+        "startChar": 11,
+        "endLine": 4775,
+        "endChar": 53
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb11f644_7af4c583",
@@ -239,6 +455,30 @@
       "writtenOn": "2026-04-23T17:58:15Z",
       "side": 1,
       "message": "It might be useful to add a test that the command exec override can go the other way i.e. if a device wants to *allow* a command that would normally be blocked by the lock state.\n\nIt might be a little tricky, if you don\u0027t want to deal with it I\u0027ll file a bug for me to take a look at it later.",
+      "range": {
+        "startLine": 5206,
+        "startChar": 7,
+        "endLine": 5206,
+        "endChar": 33
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c86903e_1fe952aa",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 5206,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "I can add a todo to this as well. I will take up all these todos after this CL lands. I don\u0027t mind taking an initial shot at it but it will take me some time to look into command exec override.",
+      "parentUuid": "cb11f644_7af4c583",
       "range": {
         "startLine": 5206,
         "startChar": 7,
@@ -274,6 +514,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "642492ad_3440cf98",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "I tried to get this to work with unlock and grabage data and it just causes a hang. I tried using print statements but I don\u0027t think bazel shares the prints until the tests passes or fails. I would need to learn more about bazel to figure our how to trouble shoot more. I will wait for a bug number then add as a todo.\n\nShould I also put a note on the code changes in ops.rs that are supporting this work so its clear that they are related?",
+      "parentUuid": "b0c2a42f_cda50dd1",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 64
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96fb6d7a_367fa2de",
         "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
         "patchSetId": 12
@@ -285,6 +549,24 @@
       "writtenOn": "2026-04-23T17:58:15Z",
       "side": 1,
       "message": "Same here re: documentation to help readers",
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3651ed_091c5c3e",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-24T04:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96fb6d7a_367fa2de",
       "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
