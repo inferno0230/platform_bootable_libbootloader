@@ -45,8 +45,11 @@ aarch64_asm_sources = [
     "src/gen/bcm/sha1-armv8-win.S",
     "src/gen/bcm/sha256-armv8-win.S",
     "src/gen/bcm/sha512-armv8-win.S",
+    "src/gen/bcm/bn-armv8-win.S",
+    "src/gen/bcm/armv8-mont-win.S",
+    "src/gen/bcm/aesv8-armv8-win.S",
+    "src/gen/bcm/vpaes-armv8-win.S",
     "src/crypto/cpu_aarch64_sysreg.cc",
-    "@gbl//libboringssl:crypto.cpp",
 ]
 
 x86_64_asm_sources = [
@@ -60,11 +63,21 @@ riscv64_asm_sources = []
 
 crypto_sources = [
     "@gbl//libboringssl:bcm.cpp",
+    "@gbl//libboringssl:crypto.cpp",
     "src/crypto/sha/sha1.cc",
     "src/crypto/sha/sha256.cc",
     "src/crypto/sha/sha512.cc",
     "src/crypto/curve25519/curve25519.cc",
     "src/crypto/thread_none.cc",
+    "src/crypto/rand/rand.cc",
+    "src/crypto/refcount.cc",
+    "src/crypto/engine/engine.cc",
+    "src/crypto/ecdsa/ecdsa_p1363.cc",
+    "src/crypto/bytestring/cbb.cc",
+    "src/crypto/bytestring/cbs.cc",
+    "src/crypto/stack/stack.cc",
+    "src/crypto/ex_data.cc",
+    "src/crypto/lhash/lhash.cc",
 ]
 
 aarch64_flags = [
@@ -77,6 +90,7 @@ x86_64_flags = [
     # TODO(b/425395210): define minimum extension support.
     "-DOPENSSL_X86_64",
     "-DOPENSSL_NO_ASM",
+    "-DOPENSSL_NO_SSE2_FOR_TESTING",
 ]
 
 riscv64_flags = [
@@ -106,6 +120,7 @@ cc_library(
         "-DBORINGSSL_IMPLEMENTATION",
         "-DBORINGSSL_SHARED_LIBRARY",
         "-DBORINGSSL_NO_STATIC_INITIALIZER",
+        "-DOPENSSL_DOES_NOT_FORK",
     ] + select(
         {
             "@platforms//cpu:aarch64": aarch64_flags,

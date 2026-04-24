@@ -18,7 +18,8 @@
 #![cfg_attr(not(test), no_std)]
 
 use core::ffi::{c_char, c_int, c_uint, c_void};
-use libc::{abort, gbl_free, gbl_malloc, memcmp, memset};
+use core::ptr;
+use libc::{gbl_free, gbl_malloc, memcmp, memcpy, memset};
 
 /// int CRYPTO_memcmp(const void *a, const void *b, size_t len);
 ///
@@ -57,10 +58,107 @@ pub unsafe extern "C" fn OPENSSL_free(ptr: *mut c_void) {
     unsafe { gbl_free(ptr, 8) }
 }
 
-/// void OPENSSL_cleanse(void *ptr, size_t len);
+/// void *OPENSSL_zalloc(size_t size);
 ///
-/// BoringSSL provides this in crypto/mem.cc, which is complex to compile for a no_std
-/// MSVC clang target. We implement it at the GBL sysdeps level instead.
+/// Allocates and zeroes `size` bytes.
+///
+/// Safety
+///
+/// The caller must check for a null return to handle allocation failure.
+#[no_mangle]
+pub unsafe extern "C" fn OPENSSL_zalloc(size: usize) -> *mut c_void {
+    // SAFETY: GBL libc implementation calls are compatible with libc counterparts
+    unsafe {
+        let ptr = gbl_malloc(size, 8);
+        if !ptr.is_null() {
+            memset(ptr, 0, size);
+        }
+        ptr
+    }
+}
+
+/// void *OPENSSL_calloc(size_t num, size_t size);
+///
+/// Allocates and zeroes `num * size` bytes.
+///
+/// Safety
+///
+/// The caller must check for a null return to handle allocation failure.
+#[no_mangle]
+pub unsafe extern "C" fn OPENSSL_calloc(num: usize, size: usize) -> *mut c_void {
+    // SAFETY: GBL libc implementation calls are compatible with libc counterparts
+    unsafe {
+        let Some(total) = num.checked_mul(size) else {
+            return ptr::null_mut();
+        };
+        let ptr = gbl_malloc(total, 8);
+        if !ptr.is_null() {
+            memset(ptr, 0, total);
+        }
+        ptr
+    }
+}
+
+/// void *OPENSSL_realloc(void *ptr, size_t new_size);
+///
+/// If `ptr` is null, behaves like `OPENSSL_malloc(new_size)`.
+/// Otherwise, allocates a new block, copies the old data, and frees the old block.
+///
+/// Safety
+///
+/// `ptr` must be null or a pointer returned by `OPENSSL_malloc`/`OPENSSL_zalloc`/`OPENSSL_calloc`.
+/// The caller must check for a null return to handle allocation failure.
+#[no_mangle]
+pub unsafe extern "C" fn OPENSSL_realloc(ptr: *mut c_void, new_size: usize) -> *mut c_void {
+    if ptr.is_null() {
+        // SAFETY: gbl_malloc is compatible with libc malloc; caller checks for null.
+        return unsafe { gbl_malloc(new_size, 8) };
+    }
+    if new_size == 0 {
+        // SAFETY: gbl_free is compatible with libc free; ptr is non-null and valid.
+        unsafe { gbl_free(ptr, 8) };
+        return ptr::null_mut();
+    }
+    // SAFETY: gbl_malloc is compatible with libc malloc; caller checks for null.
+    let new_ptr = unsafe { gbl_malloc(new_size, 8) };
+    if new_ptr.is_null() {
+        return ptr::null_mut();
+    }
+    // SAFETY: new_ptr is non-null and points to `new_size` writable bytes from gbl_malloc.
+    // ptr is valid for at least `new_size` bytes (guaranteed by OPENSSL_realloc contract).
+    // The old allocation stays valid until we free it below.
+    unsafe {
+        memcpy(new_ptr, ptr, new_size);
+        gbl_free(ptr, 8);
+    }
+    new_ptr
+}
+
+/// void *OPENSSL_memdup(const void *data, size_t size);
+///
+/// Allocates a new block of `size` bytes and copies `data` into it.
+///
+/// Safety
+///
+/// `data` must be non-null and point to at least `size` readable bytes.
+/// The caller must check for a null return to handle allocation failure.
+#[no_mangle]
+pub unsafe extern "C" fn OPENSSL_memdup(data: *const c_void, size: usize) -> *mut c_void {
+    if size == 0 {
+        return ptr::null_mut();
+    }
+    // SAFETY: gbl_malloc is compatible with libc malloc; caller checks for null.
+    let ret = unsafe { gbl_malloc(size, 8) };
+    if ret.is_null() {
+        return ptr::null_mut();
+    }
+    // SAFETY: ret is non-null and points to `size` writable bytes from gbl_malloc.
+    // data is non-null and points to at least `size` readable bytes (OPENSSL_memdup contract).
+    unsafe { memcpy(ret, data, size) };
+    ret
+}
+
+/// void OPENSSL_cleanse(void *ptr, size_t len);
 ///
 /// Safety
 ///
@@ -69,19 +167,6 @@ pub unsafe extern "C" fn OPENSSL_free(ptr: *mut c_void) {
 pub unsafe extern "C" fn OPENSSL_cleanse(dest: *mut c_void, n: usize) {
     // SAFETY: GBL libc implementation calls are compatible with libc counterparts
     unsafe { memset(dest, 0, n) };
-}
-
-/// int RAND_bytes(uint8_t *buf, size_t len);
-///
-/// Required by X25519_keypair and ED25519_keypair from crypto/curve25519.cc at linking time
-/// but never actually getting used by opendice, so fail if called.
-///
-/// Safety
-///
-/// `buf` must be non‑null and point to a writable memory region of at least `len` bytes.
-#[no_mangle]
-pub unsafe extern "C" fn RAND_bytes(_buf: *mut u8, _len: usize) -> c_int {
-    abort()
 }
 
 /// void ERR_put_error(int library, int unused, int reason, const char *file, unsigned line)
