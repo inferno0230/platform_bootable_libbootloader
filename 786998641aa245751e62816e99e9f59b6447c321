@@ -103,6 +103,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01b165e_79fa4a5d",
+        "filename": "gbl/efi/app/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-24T09:57:25Z",
+      "side": 1,
+      "message": "This should be an unsafe function, as it has safety requirements (the ones you documented above).",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d69e06d7_db944671",
@@ -256,6 +273,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84e8abd_7e9b640f",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-24T09:57:25Z",
+      "side": 1,
+      "message": "Nit: I\u0027m surprised the linter didn\u0027t pick it up, but please move this safety comment one line down (i.e. after the `let mut num_elements...`) so that it is directly before the unsafe block.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "846dd343_07300dc7",
@@ -320,6 +354,23 @@
       "writtenOn": "2026-04-24T06:12:25Z",
       "side": 1,
       "message": "Resolved.",
+      "revId": "786998641aa245751e62816e99e9f59b6447c321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7679be_b437dedb",
+        "filename": "gbl/libopendice/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-04-24T09:57:25Z",
+      "side": 1,
+      "message": "Please move this safety comment two lines down, so that it is on the line immediately before the unsafe block. There should be a linter enforcing this, I\u0027m not sure why it didn\u0027t get caught.",
       "revId": "786998641aa245751e62816e99e9f59b6447c321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
