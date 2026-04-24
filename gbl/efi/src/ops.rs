@@ -766,7 +766,10 @@ impl<'a, 'b> GblOps<'b> for Ops<'a, 'b> {
             Ok(protocol) => {
                 let metadata_slice = metadata.unwrap_or(&[]);
                 match protocol.select_fit_configuration(fit, metadata_slice) {
-                    Ok(selected_config) => Ok(Some(selected_config)),
+                    Ok(selected_config) => {
+                        self.metrics.lock().fit_used = true;
+                        Ok(Some(selected_config))
+                    }
                     Err(Error::Unsupported) => Ok(None),
                     Err(e) => Err(e),
                 }

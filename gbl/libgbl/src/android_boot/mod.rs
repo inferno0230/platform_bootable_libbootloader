@@ -25,6 +25,7 @@ use crate::{
     },
     gbl_avb::{ArrayMaxParts, ArrayMaxSpecializedParts, LoadPartition, Verification},
     gbl_println,
+    metrics::GblTime,
     misc::{read_bootloader_message_to, write_bootloader_message},
     ops::{OneShotBootMode, PartitionBuffer},
     slots::Slot,
@@ -145,6 +146,8 @@ pub fn android_load_verify_fixup<'a, 'b>(
         }
     }
 
+    let start = ops.get_time().and_then(|t| t.current_tick().ok());
+
     #[allow(unused_mut)]
     let mut res = avb_verify_slot(ops, slot, &mut partitions_to_verify);
     #[cfg(feature = "gbl_dev")]
@@ -165,6 +168,13 @@ pub fn android_load_verify_fixup<'a, 'b>(
             res = avb_fake_verify_slot(ops, slot, &mut partitions_to_verify);
         }
     }
+
+    if let Some(start) = start
+        && let Some(delta) = ops.get_time().and_then(|t| t.elapsed_ticks(start).ok())
+    {
+        ops.get_metrics().lock().add_avb_ticks(delta);
+    }
+
     let (verify_data, status, unlocked) = res?;
     // Boot items are added from fastboot. It shall only be used when device is unlocked because it
     // effectively modifies boot images. The lock/unlock state should be the same one used by
@@ -342,6 +352,54 @@ fn finalize_dt<'b>(
     Ok(fdt.header_ref()?.actual_size())
 }
 
+#[cfg(test)]
+fn add_metrics<'a>(_ops: &impl GblOps<'a>, _builder: &mut BootConfigBuilder) -> Result<()> {
+    Ok(())
+}
+
+/// Helper to serialize GBL metrics to bootconfig using hierarchical syntax.
+#[cfg(not(test))]
+fn add_metrics<'a>(ops: &impl GblOps<'a>, builder: &mut BootConfigBuilder) -> Result<()> {
+    let metrics = ops.get_metrics().lock();
+    writeln!(builder, "androidboot.gbl {{").map_err(Error::from)?;
+
+    if let Some(time) = ops.get_time() {
+        let total_ticks = metrics.start_tick.and_then(|start| time.elapsed_ticks(start).ok());
+
+        if total_ticks.is_some()
+            || metrics.avb_ticks.is_some()
+            || !metrics.io_timings_ticks.is_empty()
+        {
+            writeln!(builder, "perf {{").map_err(Error::from)?;
+            if let Some(ticks) = total_ticks {
+                writeln!(builder, "boot_time={}", time.ticks_to_us(ticks)).map_err(Error::from)?;
+            }
+            if let Some(ticks) = metrics.avb_ticks {
+                writeln!(builder, "avb={}", time.ticks_to_us(ticks)).map_err(Error::from)?;
+            }
+            if !metrics.io_timings_ticks.is_empty() {
+                writeln!(builder, "io {{").map_err(Error::from)?;
+                for (name, t_ticks) in metrics.io_timings_ticks.iter() {
+                    if STANDARD_PARTITIONS.iter().any(|p| p.name() == name) {
+                        writeln!(builder, "{}={}", name, time.ticks_to_us(*t_ticks))
+                            .map_err(Error::from)?;
+                    }
+                }
+                writeln!(builder, "}}").map_err(Error::from)?;
+            }
+            writeln!(builder, "}}").map_err(Error::from)?;
+        }
+    }
+
+    // Features Section
+    if metrics.fit_used {
+        writeln!(builder, "feature {{ fit=1 }}").map_err(Error::from)?;
+    }
+
+    writeln!(builder, "}}").map_err(Error::from)?;
+    Ok(())
+}
+
 /// Helper for performing platform custom bootconfig fixup.
 ///
 /// # Args
@@ -385,6 +443,9 @@ fn finalize_bootconfig<'a, 'b, 'c>(
     builder.add_raw_with(|bytes, out| {
         Ok(ops.fixup_bootconfig(&bytes, out)?.map(|slice| slice.len()).unwrap_or(0))
     })?;
+
+    add_metrics(ops, &mut builder)?;
+
     Ok(builder.config_bytes().len())
 }
 
