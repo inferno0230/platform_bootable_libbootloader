@@ -469,6 +469,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "342672e4_f9bb7be7",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T17:58:54Z",
+      "side": 1,
+      "message": "OK yeah I think there were a few cases here where tests were \"passing\" but not actually doing what we thought, which is what I was worried about with the conditional logic deep in the `check_fetch_no_part_name_result()` helper.\n\nI\u0027ve posted a test patch on top of this one which I think corrects these issues, if you want to integrate it directly in here feel free, or I can do it afterwards.",
+      "parentUuid": "cc2c0586_1fd9c90b",
+      "range": {
+        "startLine": 3263,
+        "startChar": 0,
+        "endLine": 3264,
+        "endChar": 61
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdd1b4c3_fc5748da",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 12
