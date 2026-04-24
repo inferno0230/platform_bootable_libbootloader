@@ -83,6 +83,7 @@ rust_library(
         "@gbl//libtrace",
         "@gbl//libutils",
         "@lz4_flex",
+        "@spin",
         "@static_assertions",
         "@uuid",
         "@zerocopy",
