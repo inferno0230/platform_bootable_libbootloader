@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da4efac_ab020a21",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T16:05:18Z",
+      "side": 1,
+      "message": "Ack thanks, this seems good for now I might remove the special-case for dev later but that can be a follow-up.",
+      "parentUuid": "dd36dc24_e8086828",
+      "range": {
+        "startLine": 735,
+        "startChar": 29,
+        "endLine": 735,
+        "endChar": 59
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a4ad2f_01602630",
@@ -301,6 +325,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0785e00e_08974d68",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T16:05:18Z",
+      "side": 1,
+      "message": "Ack yeah let\u0027s follow up later with this.\n\nRe: duplication, it\u0027s always a bit of a judgment call in tests, but in my mind it made sense to extract it with the dev/prod split because the same top-level test logic doesn\u0027t know what the actual result of the call should be, i.e. in `test_default_block()`:\n\n```\n// Originally:\n// Should this succeed or fail? We don\u0027t know at the call site,\n// depends on build variant, so a helper making that decision seems OK.\ncheck_part_upload(\"\", ...);\n\n// Now: depending on lock state we know 100% whether a call should\n// succeed or not, so we shouldn\u0027t need the helper to make any conditional\n// decisions.\ngbl_ops.unlock \u003d true;\ncheck_part_upload(\"\", ...);\ngbl_ops.unlock \u003d false;\ncheck_part_upload_fails(\"\", ...);\n```\n\nBut as you mention this is probably a more invasive change, and I may be mis-reading some of the code, let\u0027s not worry about it for now.",
+      "parentUuid": "de639ff1_d27d07c9",
+      "range": {
+        "startLine": 2431,
+        "startChar": 4,
+        "endLine": 2431,
+        "endChar": 38
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "791de7a6_f189e58b",
@@ -385,6 +433,30 @@
       "side": 1,
       "message": "We are expecting errors in this case because the device is locked. We have to relock, or else when we call `check_blk_upload`, it would succeed and fail the assertion that expects an error.\n\nthe helper function that we are talking about getting rid of handles this. When we pass an empty partition name `\"\"` while locked, it expects a failure instead of success.\n\nIf you remove this line you will actually fail this test in `./tools/bazel test @gbl//tests`",
       "parentUuid": "26687772_9126c17a",
+      "range": {
+        "startLine": 3263,
+        "startChar": 0,
+        "endLine": 3264,
+        "endChar": 61
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2c0586_1fd9c90b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T16:05:18Z",
+      "side": 1,
+      "message": "I think this might be a false-positive - the code seems that we want the command to fail, but due to the `boot_a` partition not existing on the default storage ID, not due to lock violations. `is_err()` is probably too loose of a check here, because it allows either.\n\nI\u0027m not sure why this CL would have changed the default storage ID behavior though, let me download the patch and poke at it a bit today, I might be misunderstanding what\u0027s going on.",
+      "parentUuid": "9b515dc0_d4a64ad4",
       "range": {
         "startLine": 3263,
         "startChar": 0,
@@ -526,6 +598,30 @@
       "side": 1,
       "message": "I tried to get this to work with unlock and grabage data and it just causes a hang. I tried using print statements but I don\u0027t think bazel shares the prints until the tests passes or fails. I would need to learn more about bazel to figure our how to trouble shoot more. I will wait for a bug number then add as a todo.\n\nShould I also put a note on the code changes in ops.rs that are supporting this work so its clear that they are related?",
       "parentUuid": "b0c2a42f_cda50dd1",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 64
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc71c571_7820f90b",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T16:05:18Z",
+      "side": 1,
+      "message": "Ack sg. The hang sounds like it might be a real bug you\u0027ve uncovered, it will be worth someone looking into that in the future as well.\n\n\u003e Should I also put a note on the code changes in ops.rs that are supporting this work so its clear that they are related?\n\nUp to you, I think the comment you added here is sufficient but extra information could be useful too.",
+      "parentUuid": "642492ad_3440cf98",
       "range": {
         "startLine": 575,
         "startChar": 0,

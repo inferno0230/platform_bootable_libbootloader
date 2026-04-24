@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72dd787_a96cb766",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T16:05:18Z",
+      "side": 1,
+      "message": "nit: factoring the negation out will help readability:\n\n```\nif part_is_none() \u0026\u0026 !(cfg!(feature \u003d \"gbl_dev\") || A::IS_READ_ONLY)\n```",
+      "range": {
+        "startLine": 735,
+        "startChar": 29,
+        "endLine": 735,
+        "endChar": 79
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "99d8fd35_6833c8fd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 735,
+                "startChar": 0,
+                "endLine": 736,
+                "endChar": 0
+              },
+              "replacement": "        if part.is_none() \u0026\u0026 !(cfg!(feature \u003d \"gbl_dev\") || A::IS_READ_ONLY) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "73bc9755e48814e6d39235ed26b7401dd21b171c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567c4657_36fb959a",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 5869,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-24T16:05:18Z",
+      "side": 1,
+      "message": "These are excellent thanks! Exactly what I was envisioning.\n\nOne optional suggestion: there\u0027s so much common boilerplate here, a helper function might be useful, so that each test case would just look like this:\n\n```\nfn check_fastboot_locked(commands: \u0026[\u0026[u8]], expected: \u0026[\u0026[u8]]) { ... }\n\n#[test]\nfn test_fastboot_flash_fail_when_locked() {\n  check_fastboot_locked(\n    [b\"download:0x4\",\n     b\"test\",\n     b\"flash:boot_a\",\n     b\"continue\"],\n    [b\"DATA00000004\",\n     b\"OKAY\",\n     b\"FAILDevice is locked\",\n     b\"INFOSyncing storage...\",\n     b\"OKAY\"]\n  )\n}\n   \n  \n```",
+      "range": {
+        "startLine": 5868,
+        "startChar": 0,
+        "endLine": 5869,
+        "endChar": 82
+      },
+      "revId": "73bc9755e48814e6d39235ed26b7401dd21b171c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
