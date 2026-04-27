@@ -14,7 +14,7 @@
 
 use alloc::vec::Vec;
 use bytes::buf::UninitSlice;
-use core::cmp::max;
+use core::{cmp::max, mem::swap, time::Duration};
 use efi::{
     efi_println,
     profiling::EfiProfileBackend,
@@ -24,6 +24,7 @@ use efi::{
     },
     EfiEntry,
 };
+use crate::utils::wait_key_stroke;
 use efi_types::{defs::EFI_TPL_APPLICATION, protocol::block_io::BlockIo as _, tpl::TplLocked};
 use gbl_async::block_on;
 use gbl_storage::{gpt_buffer_size, BlockInfo, BlockIo, Disk, Gpt, GPT_MAX_NUM_ENTRIES};
@@ -176,5 +177,34 @@ pub fn find_block_devices(efi_entry: &EfiEntry) -> Result<Vec<EfiGblDisk<'_>>, E
             Err(e) => efi_println!(efi_entry, "Block #{idx} failed to open device: {e}"),
         }
     }
+
+    if gbl_disks.len() > 1 {
+        efi_println!(efi_entry, "Multiple disks found. Please select one within 5 seconds (defaults to 0):");
+        for (i, disk) in gbl_disks.iter().enumerate() {
+            efi_println!(efi_entry, "{}: {:?}", i, disk.block_info());
+        }
+
+        let pred = |key: efi_types::EfiInputKey| {
+            if let Some(digit) = (key.unicode_char as u8 as char).to_digit(10) {
+                (digit as usize) < gbl_disks.len()
+            } else {
+                false
+            }
+        };
+
+        let choice = match wait_key_stroke(efi_entry, pred, Duration::from_secs(5)) {
+            Ok(Some(key)) => (key.unicode_char as u8 as char).to_digit(10).unwrap() as usize,
+            _ => {
+                efi_println!(efi_entry, "Timeout or error, defaulting to disk 0");
+                0
+            }
+        };
+
+        efi_println!(efi_entry, "Selected disk {}", choice);
+        let mut chosen_disk = gbl_disks.swap_remove(choice);
+        swap(&mut gbl_disks[0], &mut chosen_disk);
+        gbl_disks.truncate(1);
+    }
+
     Ok(gbl_disks)
 }
