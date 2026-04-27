@@ -31,7 +31,17 @@ test_suite(
 build_and_run_tests(
     name = "build_and_run_tests",
     # We need to re-specify the runtime data needed by tests.
-    data = ["@gbl//libgbl/testdata"],
+    data = [
+        "@gbl//libgbl/testdata",
+    ] + select(
+        {
+            # The cuttlefish_vmm may not be added in every branches. Only enable the test when it exists.
+            # Put as data dependencies so that this becomes a build-time test. The output produced
+            # is the log file.
+            "@cuttlefish_vmm//repo_exists:exists": ["@gbl//tests/qemu:qemu_test"],
+            "//conditions:default": [],
+        },
+    ),
     tests = [
         "@gbl//:readme_test",
         "@gbl//efi:test",
