@@ -16,7 +16,8 @@
 
 use crate::{
     android_boot::load::LoadedImages,
-    device_tree::{DtComponentSource, DtComponentType, DtComponentsRegistry, SelectedDtComponents},
+    device_tree::{DtComponentSource, DtComponentType, DtComponentsRegistry, SelectedDtComponents,
+                  DtComponentSourceMetadata, SelectedDtComponent},
     fastboot::boot_items::{BootItem, BootItemContainer},
     gbl_println,
     random::get_random_seed,
@@ -36,8 +37,22 @@ pub(crate) fn fdt_select<'b, 'a: 'b, 'c: 'b>(
     images: &LoadedImages<'b>,
     buffer: &'c mut [u8],
 ) -> Result<(SelectedDtComponents<'b>, &'c mut [u8])> {
-    // TODO(b/385690995): Handle DTs selection from FIT structure.
-    fdt_select_from_boot_partitions(ops, images, buffer)
+    if cfg!(target_arch = "x86_64") {
+        Ok((SelectedDtComponents {
+               base_dt: SelectedDtComponent {
+                   source_metadata: DtComponentSourceMetadata {
+                       source: DtComponentSource::Boot,
+                       source_index: 0,
+                   },
+                   dt: &[],
+               },
+               vmdtbo: None,
+               overlays: ArrayVec::new(),
+           }, buffer))
+    } else {
+        // TODO(b/385690995): Handle DTs selection from FIT structure.
+        fdt_select_from_boot_partitions(ops, images, buffer)
+    }
 }
 
 /// Helper function to select device trees from traditional Android boot partitions such as `boot`,
