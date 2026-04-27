@@ -398,7 +398,14 @@ impl core::fmt::Display for GptEntry {
 // core::mem::offset_of!(GptHeader, crc32) is unstable feature and rejected by the compiler in our
 // settings. We pre-compute the value here.
 const GPT_CRC32_OFFSET: usize = 16;
-const GPT_ENTRY_SIZE: usize = size_of::<GptEntry>();
+// Currently code implicitly assumes GPT entry size equals 128 bytes. Statically assert that
+// assumption for now. In the future, when GPT entry size is greater than 128 bytes then
+// GPT_ENTRY_SIZE must be updated to the next power of 2 and the entire code must be updated
+// to use GPT_ENTRY_SIZE instead of sizeof::<GptEntry>()
+const GPT_ENTRY_SIZE: usize = {
+    assert!(size_of::<GptEntry>() == 128);
+    size_of::<GptEntry>()
+};
 /// Minimum partitions' entries in GPT header
 pub const GPT_MIN_NUM_ENTRIES: usize = 128;
 /// Maximum partitions' entries in GPT header
