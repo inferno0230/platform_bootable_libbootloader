@@ -3047,7 +3047,7 @@ pub(crate) mod test {
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         // Injects an error.
-        storage[0].partition_io(None).unwrap().dev().io().error =
+        storage[0].partition_io(None).unwrap().dev().io().ramdisk.error =
             liberror::Error::Other(Some("test")).into();
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
@@ -3071,8 +3071,9 @@ pub(crate) mod test {
     fn test_async_erase() {
         let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"raw_0", [0xaau8; 4096]);
-        storage.add_raw_device(c"raw_1", [0x55u8; 4096]);
+        // Add blocking devices so they don't finish in a single poll.
+        storage.add_raw_device_blocking(c"raw_0", [0xaau8; 4096]);
+        storage.add_raw_device_blocking(c"raw_1", [0x55u8; 4096]);
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         let tasks = vec![].into();
@@ -3080,6 +3081,7 @@ pub(crate) mod test {
         let boot_buffer = Default::default();
         let mut gbl_fb =
             GblFastboot::new(&mut gbl_ops, parts, Task::run, &tasks, &dl_buffers, boot_buffer);
+        let tasks = gbl_fb.tasks();
         let resp: TestResponder = Default::default();
 
         // Enable async IO.
@@ -3093,23 +3095,34 @@ pub(crate) mod test {
         block_on(gbl_fb.erase("raw_1//800", &resp)).unwrap();
         check_var(&mut gbl_fb, "block-device", "1:status", "IO pending");
 
-        // "oem gbl-sync-tasks" should bring the disks back to idle.
-        //
-        // It's difficult to test blocking here because the test disk only blocks once per
-        // "erase" operation, which happens when they are first scheduled. So when `gbl-sync-tasks`
-        // polls everything in the queue, it completes on the very first poll and never blocks.
-        // We would have to add additional yields into the erase backend if we wanted to test
-        // blocking here, but ensuring that the disks go back to idle should be sufficient.
-        assert!(poll(&mut pin!(oem(&mut gbl_fb, "gbl-sync-tasks", &resp))).unwrap().is_ok());
+        {
+            // "oem gbl-sync-tasks" should block until the I/O tasks complete.
+            let oem_sync_blk_fut = &mut pin!(oem(&mut gbl_fb, "gbl-sync-tasks", &resp));
+            assert!(poll(oem_sync_blk_fut).is_none());
+
+            // Info message should indicate 2 blocked tasks.
+            assert_eq!(
+                resp.info_messages.try_lock().unwrap().last().unwrap(),
+                "Sync waiting on 2 I/O task(s)"
+            );
+
+            // Run the pending tasks to completion.
+            tasks.borrow_mut().run();
+            // The blocked future can now finish.
+            assert!(poll(oem_sync_blk_fut).unwrap().is_ok());
+        }
 
         // The two blocks should be in the idle state.
         check_var(&mut gbl_fb, "block-device", "0:status", "idle");
         check_var(&mut gbl_fb, "block-device", "1:status", "idle");
 
         // The mock storage device erases data by flipping bits. Thus 0x55 <--> 0xaa.
-        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0x55u8; 4096]);
         assert_eq!(
-            storage[1].partition_io(None).unwrap().dev().io().storage,
+            storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0x55u8; 4096]
+        );
+        assert_eq!(
+            storage[1].partition_io(None).unwrap().dev().io().ramdisk.storage,
             [[0x55u8; 2048], [0xaau8; 2048]].concat()
         );
     }
@@ -3119,7 +3132,7 @@ pub(crate) mod test {
         let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
         storage.add_raw_device(c"raw_0", [0xaau8; 4096]);
-        storage[0].get_blk_io().unwrap().error = Some(Error::Unsupported);
+        storage[0].get_blk_io().unwrap().ramdisk.error = Some(Error::Unsupported);
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         let tasks = vec![].into();
@@ -3130,7 +3143,7 @@ pub(crate) mod test {
         let resp: TestResponder = Default::default();
         // Erases "raw_0".
         block_on(gbl_fb.erase("raw_0", &resp)).unwrap();
-        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0u8; 4096]);
+        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage, [0u8; 4096]);
     }
 
     #[test]
@@ -3144,7 +3157,7 @@ pub(crate) mod test {
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         // Injects an error.
-        storage[0].get_blk_io().unwrap().error = Some(Error::Other(Some("test")));
+        storage[0].get_blk_io().unwrap().ramdisk.error = Some(Error::Other(Some("test")));
         let tasks = vec![].into();
         let parts = gbl_ops.disks();
         let boot_buffer = Default::default();
@@ -3183,23 +3196,32 @@ pub(crate) mod test {
         block_on(gbl_fb.erase("raw_1", &resp)).unwrap();
 
         // The mock storage device erases data by flipping bits. Thus 0x55 <--> 0xaa.
-        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0x55u8; KiB!(4)]);
-        assert_eq!(storage[1].partition_io(None).unwrap().dev().io().storage, [0x55u8; KiB!(8)]);
-        assert_eq!(storage[2].partition_io(None).unwrap().dev().io().storage, [0xaau8; KiB!(12)]);
+        assert_eq!(
+            storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0x55u8; KiB!(4)]
+        );
+        assert_eq!(
+            storage[1].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0x55u8; KiB!(8)]
+        );
+        assert_eq!(
+            storage[2].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0xaau8; KiB!(12)]
+        );
 
         // Tests with additional offset/size
         block_on(gbl_fb.erase("raw_0_ab//400/400", &resp)).unwrap();
         block_on(gbl_fb.erase("raw_1//400/400", &resp)).unwrap();
         assert_eq!(
-            storage[0].partition_io(None).unwrap().dev().io().storage,
+            storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage,
             [vec![0x55u8; KiB!(1)], vec![0xaau8; KiB!(1)], vec![0x55u8; KiB!(2)]].concat()
         );
         assert_eq!(
-            storage[1].partition_io(None).unwrap().dev().io().storage,
+            storage[1].partition_io(None).unwrap().dev().io().ramdisk.storage,
             [vec![0x55u8; KiB!(1)], vec![0xaau8; KiB!(1)], vec![0x55u8; KiB!(6)]].concat()
         );
         assert_eq!(
-            storage[2].partition_io(None).unwrap().dev().io().storage,
+            storage[2].partition_io(None).unwrap().dev().io().ramdisk.storage,
             [vec![0xaau8; KiB!(1)], vec![0x55u8; KiB!(1)], vec![0xaau8; KiB!(10)]].concat()
         );
     }
@@ -3300,7 +3322,8 @@ pub(crate) mod test {
     fn test_reboot_sync_tasks() {
         let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        // Add a blocking GPT device so we can rely on it blocking on each access.
+        storage.add_gpt_device_blocking(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         let tasks = vec![].into();
@@ -3337,7 +3360,8 @@ pub(crate) mod test {
     fn test_continue_sync_tasks() {
         let dl_buffers = Shared::from(vec![vec![0u8; KiB!(128)]; 2]);
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_gpt_device(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
+        // Add a blocking GPT device so we can rely on it blocking on each access.
+        storage.add_gpt_device_blocking(include_bytes!("../../../libstorage/test/gpt_test_1.bin"));
         let mut gbl_ops = FakeGblOps::new(&storage);
         gbl_ops.avb_device_status.is_unlocked = true;
         let tasks = vec![].into();
@@ -3608,10 +3632,16 @@ pub(crate) mod test {
         );
 
         // Verifies flashed image on raw_0.
-        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0x55u8; KiB!(4)]);
+        assert_eq!(
+            storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0x55u8; KiB!(4)]
+        );
 
         // Verifies flashed image on raw_1.
-        assert_eq!(storage[1].partition_io(None).unwrap().dev().io().storage, [0xaau8; KiB!(8)]);
+        assert_eq!(
+            storage[1].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0xaau8; KiB!(8)]
+        );
     }
 
     #[test]
@@ -4295,7 +4325,7 @@ pub(crate) mod test {
         assert_eq!(get_boot_slot(&mut GblAbrOps(&mut gbl_ops), true), (slot, false));
         // Verifies storage sync
         assert_eq!(
-            storage[0].partition_io(None).unwrap().dev().io().storage[ABR_DATA_SIZE..],
+            storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage[ABR_DATA_SIZE..],
             data
         );
     }
@@ -5478,7 +5508,10 @@ pub(crate) mod test {
             listener.dump_transport_out_queue()
         );
         // Verifies flashed image on raw.
-        assert_eq!(storage[0].partition_io(None).unwrap().dev().io().storage, [0x55u8; KiB!(2)]);
+        assert_eq!(
+            storage[0].partition_io(None).unwrap().dev().io().ramdisk.storage,
+            [0x55u8; KiB!(2)]
+        );
     }
 
     #[test]
