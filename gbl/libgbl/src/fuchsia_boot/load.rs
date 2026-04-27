@@ -578,15 +578,11 @@ mod test {
         let listener = SharedTestListener::default();
         let storage = create_storage();
         let mut ops = create_gbl_ops(&storage);
-        let mut calls = 0;
-        let mut handler = || {
-            calls += 1;
-            Ok(crate::gbl_avb::AvbDeviceStatus { is_unlocked: calls == 1, ..Default::default() })
-        };
-        ops.avb_read_device_status_handler = Some(&mut handler);
+        ops.avb_device_status.is_unlocked = true;
         let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let mut bootimg = read_test_data("zircon_fastboot_bootimg");
-        bootimg[4096 + 64] = !bootimg[4096 + 64];
+        // Fill with garbage to trigger verification failure as suggested by David
+        bootimg[4096..].fill(0xAA);
         let LoadedVerifiedZircon { zbi_items, kernel, .. } =
             zircon_main_fastboot_boot(&mut ops, &mut load_buffer[..], &bootimg, &listener).unwrap();
         // fastboot boot fails. Device should boot normally.
