@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79ce5de5_7538bce5",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-27T18:18:05Z",
+      "side": 1,
+      "message": "Adding tasks is synchronous and requires a mutable borrow on the task container. I am fairly sure that there isn\u0027t a way for other async code to run until adding additional tasks. We may be able to prevent task list modification by returning a RefMut of the task list, so any other code that tries to borrow will panic.",
+      "parentUuid": "e01acb69_648abd11",
+      "range": {
+        "startLine": 843,
+        "startChar": 8,
+        "endLine": 846,
+        "endChar": 75
+      },
+      "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43cff49_a39d587b",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-27T18:18:05Z",
+      "side": 1,
+      "message": "Style preference bikeshed: what do you think about flattening the control flow with while-let?\n\n```\nwhile let new_num_tasks \u003d self.tasks.borrow_mut().poll_all() \u0026\u0026 new_num_tasks !\u003d 0 {\n...\n```",
+      "range": {
+        "startLine": 854,
+        "startChar": 7,
+        "endLine": 859,
+        "endChar": 0
+      },
+      "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f98f30ba_cc10494e",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
