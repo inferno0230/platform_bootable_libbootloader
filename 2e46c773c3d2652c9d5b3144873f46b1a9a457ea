@@ -158,6 +158,24 @@
       "message": "TODO(me): delete newline",
       "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8b1431_9170fff9",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-27T19:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f98f30ba_cc10494e",
+      "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
