@@ -491,6 +491,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef87a8cb_ec84b3fc",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-27T02:24:37Z",
+      "side": 1,
+      "message": "brought your change in.",
+      "parentUuid": "342672e4_f9bb7be7",
+      "range": {
+        "startLine": 3263,
+        "startChar": 0,
+        "endLine": 3264,
+        "endChar": 61
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdd1b4c3_fc5748da",
@@ -646,6 +670,30 @@
       "side": 1,
       "message": "Ack sg. The hang sounds like it might be a real bug you\u0027ve uncovered, it will be worth someone looking into that in the future as well.\n\n\u003e Should I also put a note on the code changes in ops.rs that are supporting this work so its clear that they are related?\n\nUp to you, I think the comment you added here is sufficient but extra information could be useful too.",
       "parentUuid": "642492ad_3440cf98",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 64
+      },
+      "revId": "72aab67333f6ef13f3e81aeea59cbcfeb9cc7288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "826dee66_32f04807",
+        "filename": "gbl/libgbl/src/fuchsia_boot/load.rs",
+        "patchSetId": 12
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3258358
+      },
+      "writtenOn": "2026-04-27T02:24:37Z",
+      "side": 1,
+      "message": "added some comments to make it clear they need to be deleted as well when we have the full fix plus added a todo with a bug",
+      "parentUuid": "cc71c571_7820f90b",
       "range": {
         "startLine": 575,
         "startChar": 0,
