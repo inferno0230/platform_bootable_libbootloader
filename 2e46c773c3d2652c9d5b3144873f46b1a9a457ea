@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5768bd67_5fd6f78f",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-27T20:00:02Z",
+      "side": 1,
+      "message": "Interesting, I supposed the borrow checker needs to be conservative with loop variable ownership and scoping. Totally fine as is, I just have a harder time reading nested control flow blocks.",
+      "parentUuid": "ca1bf561_fb9f17b4",
+      "range": {
+        "startLine": 854,
+        "startChar": 7,
+        "endLine": 859,
+        "endChar": 0
+      },
+      "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f98f30ba_cc10494e",
