@@ -171,6 +171,7 @@ impl EfiAllocator {
         let ptr = bs.allocate_pages(
             EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES,
             EFI_MEMORY_TYPE_LOADER_DATA,
+            0,
             Self::pages(size)?,
         )?;
         Ok(ptr as _)

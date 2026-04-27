@@ -402,9 +402,12 @@ impl<'a> BootServices<'a> {
         &self,
         mem: EfiAllocatorType,
         pool: EfiMemoryType,
+        addr: u64,
         pages: usize,
     ) -> Result<*mut core::ffi::c_void> {
-        let mut out: u64 = 0;
+        use efi_types::EFI_ALLOCATOR_TYPE_ALLOCATE_ADDRESS;
+
+        let mut out: u64 = if mem == EFI_ALLOCATOR_TYPE_ALLOCATE_ADDRESS { addr } else { 0 };
         // SAFETY: `&mut out` points to a valid data and is for output only. It outlives the call
         // and will not be retained.
         unsafe { efi_call!(self.boot_services.allocate_pages, mem, pool, pages, &mut out)? };
