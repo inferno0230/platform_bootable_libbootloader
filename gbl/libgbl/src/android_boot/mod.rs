@@ -227,13 +227,19 @@ pub fn android_load_verify_fixup<'a, 'b>(
     let bootconfig_supported = images.bootconfig_supported();
 
     // Fixes up FDT.
-
     let (designated_fdt, remains) = loader.get_fdt_and_general_unused_buffer()?;
     let (selected, remains) = fdt_select(ops, &images, remains)?;
 
     // Assembles DT in designated buffer if provided, otherwise allocates from `general` buffer.
     let fdt_load = designated_fdt.unwrap_or(aligned_subslice(remains, FDT_ALIGNMENT)?);
-    let mut fdt = Fdt::new_from_init(&mut fdt_load[..], selected.base_dt.dt)?;
+    let mut fdt = if selected.base_dt.dt.is_empty() {
+        gbl_println!(ops, "Loading an empty devicetree");
+        let mut fdt = Fdt::new_empty(fdt_load)?;
+        fdt.set_property("chosen", PROP_BOOTARGS, "".as_bytes())?;
+        fdt
+    } else {
+        Fdt::new_from_init(&mut fdt_load[..], selected.base_dt.dt)?
+    };
 
     gbl_println!(ops, "Applying {} overlays", selected.overlays.len());
     fdt.multioverlay_apply(selected.overlays.iter().map(|c| c.dt))?;
