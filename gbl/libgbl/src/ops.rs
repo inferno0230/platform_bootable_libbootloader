@@ -1053,6 +1053,7 @@ pub(crate) mod test {
     use avb::{CertOps, Ops};
     use avb_test::TestOps as AvbTestOps;
     use bootparams::commandline::CommandlineBuilder;
+    use bytes::buf::UninitSlice;
     use core::{
         cell::RefMut,
         fmt::Write,
@@ -1061,7 +1062,7 @@ pub(crate) mod test {
     };
     use fdt::Fdt;
     use gbl_async::block_on;
-    use gbl_storage::{new_gpt_max, Disk, GptMax, RamBlockIo};
+    use gbl_storage::{new_gpt_max, BlockInfo, BlockIo, Disk, GptMax, RamBlockIo};
     use libprofile::{ProfileTimer, Reporter};
     use libutils::snprintf;
     use std::{
@@ -1072,8 +1073,75 @@ pub(crate) mod test {
     #[cfg(feature = "fuchsia")]
     use zbi::{ZbiFlags, ZbiType};
 
-    /// Type of [GblDisk] in tests.
-    pub(crate) type TestGblDisk = GblDisk<Disk<RamBlockIo<Vec<u8>>, Vec<u8>>, GptMax>;
+    /// [GblDisk] implementation for use in tests.
+    ///
+    /// This is backed by [RamBlockIo], but additionally supports a counter that will yield
+    /// that many times before performing any I/O. The purpose is to be able to configure
+    /// tests in such a way that you know a disk operation will not complete immediately to more
+    /// easily test blocking behavior.
+    ///
+    /// [RamBlockIo] sometimes works for this directly, but the number of yields can be
+    /// non-deterministic, in particular when passing in buffers that aren't explicitly aligned
+    /// (e.g. `Vec<u8>` or `&[u8]`) a test might sometimes need to do additional partial-block
+    /// access if the buffers happen to allocate unaligned which changes the number of yields.
+    ///
+    /// Due to this, the exact number of yields still generally isn't deterministic, but typically
+    /// users just want to initialize the counter to a large number to get into an initial blocked
+    /// state and don't care exactly how many times it blocks - see [FakeGblOpsStorage].
+    pub(crate) struct TestBlockIo<T> {
+        pub ram: RamBlockIo<T>,
+        pub yields: Option<usize>,
+    }
+
+    impl<T> TestBlockIo<T> {
+        /// Creates a new [TestBlockIo] without any additional yields.
+        pub fn new(ram: RamBlockIo<T>) -> Self {
+            Self { ram, yields: None }
+        }
+    }
+
+    // SAFETY: `read_blocks()` delegates to `RamBlockIo` which adheres to safety requirements.
+    unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for TestBlockIo<T> {
+        fn info(&self) -> BlockInfo {
+            self.ram.info()
+        }
+
+        async fn read_blocks<'a>(
+            &mut self,
+            blk_offset: u64,
+            out: impl Into<&'a mut UninitSlice>,
+        ) -> Result<(), Error> {
+            if let Some(y) = self.yields {
+                for _ in 0..y {
+                    gbl_async::yield_now().await;
+                }
+            }
+            self.ram.read_blocks(blk_offset, out).await
+        }
+
+        async fn write_blocks(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), Error> {
+            if let Some(y) = self.yields {
+                for _ in 0..y {
+                    gbl_async::yield_now().await;
+                }
+            }
+            self.ram.write_blocks(blk_offset, data).await
+        }
+
+        async fn erase_blocks(&mut self, blk_offset: u64, num_blks: u64) -> Result<(), Error> {
+            if let Some(y) = self.yields {
+                for _ in 0..y {
+                    gbl_async::yield_now().await;
+                }
+            }
+            self.ram.erase_blocks(blk_offset, num_blks).await
+        }
+    }
+
+    pub(crate) type TestGblDisk = GblDisk<Disk<TestBlockIo<Vec<u8>>, Vec<u8>>, GptMax>;
+
+    /// Initial yield counter for [TestBlockIo] that should block.
+    const DEFAULT_BLOCKING_YIELDS: usize = 100;
 
     /// Backing storage for [FakeGblOps].
     ///
@@ -1096,19 +1164,32 @@ pub(crate) mod test {
         /// Adds a GPT disk.
         pub(crate) fn add_gpt_device(&mut self, data: impl AsRef<[u8]>) {
             // For test GPT images, all block sizes are 512.
-            self.0.push(TestGblDisk::new_gpt(
-                Disk::new_ram_alloc(512, 512, data.as_ref().to_vec()).unwrap(),
-                new_gpt_max(),
-            ));
+            let blk = TestBlockIo::new(RamBlockIo::new(512, 512, data.as_ref().to_vec()));
+            self.0.push(TestGblDisk::new_gpt(Disk::new_alloc_scratch(blk).unwrap(), new_gpt_max()));
             let _ = block_on(self.0.last().unwrap().sync_gpt());
+        }
+
+        /// Adds a GPT disk that will start with a high enough yield counter that tests can assume
+        /// each operation will remain blocked until it spins on draining the task queue.
+        pub(crate) fn add_gpt_device_blocking(&mut self, data: impl AsRef<[u8]>) {
+            self.add_gpt_device(data);
+            self.0.last().unwrap().get_blk_io().unwrap().yields = Some(DEFAULT_BLOCKING_YIELDS);
         }
 
         /// Adds a raw partition disk.
         pub(crate) fn add_raw_device(&mut self, name: &CStr, data: impl AsRef<[u8]>) {
             // For raw partition, use block_size=alignment=1 for simplicity.
-            TestGblDisk::new_raw(Disk::new_ram_alloc(1, 1, data.as_ref().to_vec()).unwrap(), name)
+            let blk = TestBlockIo::new(RamBlockIo::new(1, 1, data.as_ref().to_vec()));
+            TestGblDisk::new_raw(Disk::new_alloc_scratch(blk).unwrap(), name)
                 .and_then(|v| Ok(self.0.push(v)))
                 .unwrap()
+        }
+
+        /// Adds a raw disk that will start with a high enough yield counter that tests can assume
+        /// each operation will remain blocked until it spins on draining the task queue.
+        pub(crate) fn add_raw_device_blocking(&mut self, name: &CStr, data: impl AsRef<[u8]>) {
+            self.add_raw_device(name, data);
+            self.0.last().unwrap().get_blk_io().unwrap().yields = Some(DEFAULT_BLOCKING_YIELDS);
         }
     }
 
