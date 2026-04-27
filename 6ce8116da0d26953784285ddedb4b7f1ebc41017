@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d8d0c3_fe131e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-27T14:37:51Z",
+      "side": 1,
+      "message": "ny",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d44196_3c3f513d",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-27T14:37:51Z",
+      "side": 1,
+      "message": "nit: do you think it\u0027s make sense to mock the timestamp protocol? If we do so we can write unittests to confirm efi-specific GblTime implementation properly handle the edge cases. What do you think?",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350375f4_dfb37016",
+        "filename": "gbl/libgbl/src/metrics.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-27T14:37:51Z",
+      "side": 1,
+      "message": "`libgbl/src/gbl_avb/mod.rs` defines `MAX_PARTITIONS_TO_VERIFY` and `ArrayMaxParts` which should be useful here? If you don\u0027t like metrics module depends on AVB internals (which I understand), we can define top level constant/type alias that both will reuse. What do you think?",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e3c74f_6daa1e6f",
+        "filename": "gbl/libgbl/src/metrics.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-27T14:37:51Z",
+      "side": 1,
+      "message": "This is very unlikely we hit this issue, but could we also print some warning when we have to wrap the metric value due to overflow, to avoid wrong numbers being silently reported? May be also zeroing the value?\n\nThe same thing is applicable to the `add_avb_ticks`.",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9659f7a8_bbf84dd6",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-27T14:37:51Z",
+      "side": 1,
+      "message": "This is a bit unfortunate we have to leak the locking implementation detail by directly rely on `spin::Mutex` here. I believe it\u0027s technically possible that some non-UEFI back-end may have its own locking mechanism rather then spin lock.\n\nDo you think we can introduce some abstraction over the spin lock or redesign the API the way we will need to expose it like this?\n\nThe best I can think of is:\n\n```\nfn add_avb_ticks(\u0026self, ticks: u64);\nfn add_io_timing_ticks(\u0026self, name: \u0026str, ticks: u64);\n```\n\nBut up to you to decide how reasonable this concern is.",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
