@@ -19,7 +19,6 @@ use crate::{
     protocol::{Protocol, ProtocolInfo},
     versioned_protocol, EfiEntry,
 };
-use alloc::{vec, vec::Vec};
 use arrayvec::ArrayString;
 use core::{
     mem::take,
@@ -27,13 +26,17 @@ use core::{
     ptr::null_mut,
     slice::from_raw_parts_mut,
 };
-use efi_types::defs::{
-    EfiGuid, GblEfiBootBufferType, GblEfiBootMemoryProtocol, GblEfiPartitionBufferFlag,
-    GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD, GBL_EFI_BOOT_BUFFER_TYPE_FDT,
-    GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD, GBL_EFI_BOOT_BUFFER_TYPE_KERNEL,
-    GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA, GBL_EFI_BOOT_BUFFER_TYPE_RAMDISK,
-    GBL_EFI_BOOT_MEMORY_PROTOCOL_REVISION, GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED,
-    PARTITION_NAME_LEN_U16,
+use efi_types::{
+    defs::{
+        EfiGuid, GblEfiBootBufferType, GblEfiBootMemoryProtocol, GblEfiPartitionBufferFlag,
+        GBL_EFI_BOOT_BUFFER_TYPE_FASTBOOT_DOWNLOAD, GBL_EFI_BOOT_BUFFER_TYPE_FDT,
+        GBL_EFI_BOOT_BUFFER_TYPE_GENERAL_LOAD, GBL_EFI_BOOT_BUFFER_TYPE_KERNEL,
+        GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA, GBL_EFI_BOOT_BUFFER_TYPE_RAMDISK,
+        GBL_EFI_BOOT_MEMORY_PROTOCOL_REVISION, GBL_EFI_PARTITION_BUFFER_FLAG_PRELOADED,
+        PARTITION_NAME_LEN_U16,
+    },
+    EFI_MEMORY_TYPE_ACPIRECLAIM_MEMORY, EFI_MEMORY_TYPE_LOADER_CODE, EFI_MEMORY_TYPE_LOADER_DATA,
+    EFI_MEMORY_TYPE_RESERVED_MEMORY_TYPE, EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES,
 };
 use liberror::{Error, Result};
 use spin::{Mutex, MutexGuard};
@@ -43,8 +46,6 @@ use spin::{Mutex, MutexGuard};
 enum Buffer<'b> {
     /// Boot buffer or designated/preloaded partition buffer.
     Borrowed { buffer: &'b mut [u8], is_preloaded_partition: bool },
-    /// Heap allocated buffer.
-    Allocated { buffer: Vec<u8>, offset: usize, size: usize },
 }
 
 impl Default for Buffer<'_> {
@@ -62,7 +63,6 @@ impl Deref for BufferGuard<'_, '_> {
     fn deref(&self) -> &Self::Target {
         match self.0.deref() {
             Buffer::Borrowed { buffer, .. } => &buffer[..],
-            Buffer::Allocated { buffer, offset, size } => &buffer[*offset..][..*size],
         }
     }
 }
@@ -71,7 +71,6 @@ impl DerefMut for BufferGuard<'_, '_> {
     fn deref_mut(&mut self) -> &mut Self::Target {
         match self.0.deref_mut() {
             Buffer::Borrowed { buffer, .. } => &mut buffer[..],
-            Buffer::Allocated { buffer, offset, size } => &mut buffer[*offset..][..*size],
         }
     }
 }
@@ -350,11 +349,31 @@ fn boot_buffer_op(entry: &EfiEntry, op: BootBufferOp) -> Result<Option<GblVendor
             const NULL_PTR: *mut core::ffi::c_void = core::ptr::null_mut();
             *add.0 = match (res.map(|_| (addr, sz)), default_alloc) {
                 // `addr` == 0 or buffer is not found and caller specifies default allocation size.
-                (Ok((NULL_PTR, size)), _) | (Err(Error::NotFound), size) if size > 0 => {
-                    let buffer = vec![0u8; size + align - 1];
-                    let offset = buffer.as_ptr().align_offset(align);
+                (Ok((NULL_PTR, _)), size) | (Err(Error::NotFound), size) if size > 0 => {
+                    let mem_type = match buf_type {
+                        GBL_EFI_BOOT_BUFFER_TYPE_KERNEL => EFI_MEMORY_TYPE_LOADER_CODE,
+                        GBL_EFI_BOOT_BUFFER_TYPE_FDT => EFI_MEMORY_TYPE_ACPIRECLAIM_MEMORY,
+                        GBL_EFI_BOOT_BUFFER_TYPE_PVMFW_DATA => EFI_MEMORY_TYPE_RESERVED_MEMORY_TYPE,
+                        _ => EFI_MEMORY_TYPE_LOADER_DATA,
+                    };
+                    let pages = (size + align - 1) / 4096 + 1;
+                    let addr = entry.system_table().boot_services().allocate_pages(
+                            EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES,
+                            mem_type,
+                            0,
+                            pages,
+                            )?;
+                    let aligned_addr = (addr as u64 + align as u64 - 1) & !(align as u64 - 1);
                     efi_println!(entry, "Allocated {size:#x} bytes for {name:?} buffer.");
-                    Buffer::Allocated { buffer, offset, size }
+                    // SAFETY:
+                    // * The allocated memory is valid until ExitBootServices().
+                    // * The buffer is managed by BOOT_BUFFER_POOL and will not be double-freed.
+                    Buffer::Borrowed {
+                        buffer: unsafe {
+                            from_raw_parts_mut(aligned_addr as *mut u8, size)
+                        },
+                        is_preloaded_partition: false,
+                    }
                 }
                 (Ok((addr, sz)), _) => {
                     efi_println!(entry, "Found {name:?} buffer: addr {addr:?}, sz: {sz:#x}.");
@@ -375,12 +394,7 @@ fn boot_buffer_op(entry: &EfiEntry, op: BootBufferOp) -> Result<Option<GblVendor
         }
         BootBufferOp::Clear(v) => {
             let name = boot_buf_info(v).0;
-            match BOOT_BUFFER_POOL.clear(name)? {
-                Buffer::Allocated { .. } => {
-                    efi_println!(entry, "Released allocated buffer for {name:?}.");
-                }
-                _ => {}
-            }
+            BOOT_BUFFER_POOL.clear(name)?;
             Ok(None)
         }
     }
