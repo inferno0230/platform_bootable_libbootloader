@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f06006c_6dec2d08",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-27T19:52:03Z",
+      "side": 1,
+      "message": "Perfect thanks, updated comment",
+      "parentUuid": "79ce5de5_7538bce5",
+      "range": {
+        "startLine": 843,
+        "startChar": 8,
+        "endLine": 846,
+        "endChar": 75
+      },
+      "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d43cff49_a39d587b",
@@ -85,6 +109,30 @@
       "writtenOn": "2026-04-27T18:18:05Z",
       "side": 1,
       "message": "Style preference bikeshed: what do you think about flattening the control flow with while-let?\n\n```\nwhile let new_num_tasks \u003d self.tasks.borrow_mut().poll_all() \u0026\u0026 new_num_tasks !\u003d 0 {\n...\n```",
+      "range": {
+        "startLine": 854,
+        "startChar": 7,
+        "endLine": 859,
+        "endChar": 0
+      },
+      "revId": "2e46c773c3d2652c9d5b3144873f46b1a9a457ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1bf561_fb9f17b4",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-27T19:52:03Z",
+      "side": 1,
+      "message": "Hmm I like the idea, but Rust extends borrows made in the `while` clause through the duration of the entire loop, which it turns out makes some tests fail because they want to check the state of `self.tasks` while an async task is still pending and trying to re-borrow the `RefCell` panics.\n\nThere\u0027s probably a way to modify the tests to manage this, but it seems better to just leave as-is for now.",
+      "parentUuid": "d43cff49_a39d587b",
       "range": {
         "startLine": 854,
         "startChar": 7,
