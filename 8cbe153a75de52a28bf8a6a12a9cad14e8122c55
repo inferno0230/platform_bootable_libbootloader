@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "427d1599_edc0fc5e",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-27T17:55:04Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right I got lazy here :P Thanks for keeping me honest, enum is better, will fix",
+      "parentUuid": "7f42d5b4_948fea24",
+      "range": {
+        "startLine": 733,
+        "startChar": 66,
+        "endLine": 733,
+        "endChar": 70
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b828bb2_16131f45",
         "filename": "gbl/libgbl/src/fastboot/mod.rs",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "+1, it\u0027s better to make a `wait_all_tasks` method that other operations can call as well.",
       "parentUuid": "386efac6_16134e3b",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 42
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffe89be_abcfd900",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-27T17:55:04Z",
+      "side": 1,
+      "message": "Makes sense, moving it into a separate preliminary CL https://android-review.googlesource.com/c/platform/bootable/libbootloader/+/4050294 to keep things a little smaller and more focused.",
+      "parentUuid": "25f63082_2e1a4ec3",
       "range": {
         "startLine": 882,
         "startChar": 0,
