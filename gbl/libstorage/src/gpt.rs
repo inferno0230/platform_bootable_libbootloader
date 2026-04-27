@@ -285,7 +285,7 @@ fn check_entries(header: &GptHeader, entries: &[u8]) -> Result<()> {
         .ok_or(Error::GptError(GptError::EntriesTruncated))?
         .into_slice();
     let entries = &entries[..header.entries_count.try_into().unwrap()];
-    for (idx, ele) in entries.iter().take_while(|v| !v.is_null()).enumerate() {
+    for (idx, ele) in entries.iter().enumerate().filter(|(_, v)| !v.is_null()) {
         // Error information uses 1-base partition index.
         let idx = idx.checked_add(1).unwrap();
         let (first, last) = (ele.first, ele.last);
@@ -310,7 +310,7 @@ fn check_entries(header: &GptHeader, entries: &[u8]) -> Result<()> {
         _ => u64::MAX,
     });
 
-    let actual = entries.iter().position(|v| v.is_null()).unwrap_or(entries.len());
+    let actual = entries.iter().filter(|v| !v.is_null()).count();
     if actual > 1 {
         for i in 0..actual - 1 {
             let prev: usize = sorted_indices[i].try_into().unwrap();
@@ -356,7 +356,7 @@ impl GptEntry {
     /// Return whether this is a `NULL` entry. The first null entry marks the end of the partition
     /// entries.
     fn is_null(&self) -> bool {
-        self.first == 0 && self.last == 0
+        self.part_type.0 == [0u8; GPT_GUID_LEN]
     }
 
     /// Decode the partition name into a string. A length N utf16 string can be at most 2N utf8
@@ -706,7 +706,14 @@ impl<B: DerefMut<Target = [u8]>> Gpt<B> {
     pub fn entries(&self) -> Result<&[GptEntry]> {
         self.check_valid()?;
         let entries = LoadBufferRef::from(&self.buffer[..]).primary_entries.into_slice();
-        let n = entries.iter().position(|v| v.is_null()).unwrap_or(entries.len());
+        // Search backwards to find the index of the last valid (non-null) entry.
+        // If found, add 1 to convert the index into a slice length.
+        // If the array is entirely empty/null, default to a length of 0.
+        let n = entries
+            .iter()
+            .rposition(|v| !v.is_null())
+            .map(|idx| idx + 1)
+            .unwrap_or(0);
         Ok(&entries[..n])
     }
 
@@ -1080,7 +1087,7 @@ where
         // Normalizes `entries_count` to actual valid entries. Some GPT disk fixes `entries_count`
         // to 128.
         header.entries_count =
-            entries.iter().position(|v| v.is_null()).unwrap_or(entries.len()).try_into().unwrap();
+            entries.iter().filter(|v| !v.is_null()).count().try_into().unwrap();
         entries.sort_unstable_by_key(|v| match v.is_null() {
             true => u64::MAX,
             _ => v.first,
