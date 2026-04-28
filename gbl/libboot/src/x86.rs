@@ -47,6 +47,7 @@
 use core::arch::asm;
 use core::mem::size_of;
 use core::slice::from_raw_parts_mut;
+use core::ffi::CStr;
 use liberror::{Error, Result};
 #[cfg(feature = "fuchsia")]
 use zbi::ZbiContainer;
@@ -182,44 +183,30 @@ impl BootParams {
 /// * Caller must ensure that `kernel` contains a valid Linux kernel and `low_mem_addr` is valid
 ///
 /// * Caller must ensure that there is enough memory at address 0x10_0000 for relocating `kernel`.
-pub unsafe fn boot_linux_bzimage<F>(
+pub unsafe fn boot_linux_bzimage<F, A>(
     kernel: &[u8],
     ramdisk: &[u8],
     cmdline: &[u8],
     mmap_cb: F,
+    mut allocate_cb: A,
     low_mem_addr: usize,
 ) -> Result<()>
 where
     F: FnOnce(&mut [e820entry]) -> Result<u8>,
+    A: FnMut(u64, usize, bool) -> Result<u64>,
 {
     let bootparam = BootParams::from_bytes_ref(&kernel[..])?;
     bootparam.check()?;
 
+    let cmdline_size = CStr::from_bytes_until_nul(cmdline)?.to_bytes_with_nul().len();
+    let pages_needed = (BOOT_SETUP_LOAD_SIZE + cmdline_size + 4095) / 4096;
+    let low_mem_addr = allocate_cb(low_mem_addr as u64, pages_needed, false)?;
     // low memory address greater than 0x9_0000 is bogus.
     assert!(low_mem_addr <= 0x9_0000);
     // SAFETY: By safety requirement of this function, `low_mem_addr` points to sufficiently large
     // memory.
     let boot_param_buffer =
-        unsafe { from_raw_parts_mut(low_mem_addr as *mut _, BOOT_SETUP_LOAD_SIZE) };
-    // Note: We currently boot directly from protected mode kernel and bypass real-mode kernel.
-    // Thus we omit the heap section. Revisit this if we encounter platforms that have to boot from
-    // real-mode kernel.
-    let cmdline_start = low_mem_addr + BOOT_SETUP_LOAD_SIZE;
-    // Should not reach into I/O memory hole section.
-    assert!(cmdline_start + cmdline.len() <= 0x0A0000);
-    // SAFETY: By safety requirement of this function, `low_mem_addr` points to sufficiently large
-    // memory.
-    let cmdline_buffer = unsafe { from_raw_parts_mut(cmdline_start as *mut _, cmdline.len()) };
-
-    let boot_sector_size = bootparam.kernel_off();
-    // Copy protected mode kernel to load address
-    // SAFETY: By safety requirement of this function, `LOAD_ADDR_HIGH` points to sufficiently
-    // large memory.
-    unsafe {
-        from_raw_parts_mut(LOAD_ADDR_HIGH as *mut u8, kernel[boot_sector_size..].len())
-            .clone_from_slice(&kernel[boot_sector_size..]);
-    }
-
+        unsafe { from_raw_parts_mut(low_mem_addr as *mut u8, BOOT_SETUP_LOAD_SIZE) };
     // Zeroizes the entire boot sector.
     boot_param_buffer.fill(0);
     let bootparam_fixup = BootParams::from_bytes_mut(boot_param_buffer)?;
@@ -229,10 +216,37 @@ where
 
     let bootparam_fixup = BootParams::from_bytes_mut(boot_param_buffer)?;
 
+    // Note: We currently boot directly from protected mode kernel and bypass real-mode kernel.
+    // Thus we omit the heap section. Revisit this if we encounter platforms that have to boot from
+    // real-mode kernel.
+    let cmdline_start = low_mem_addr + BOOT_SETUP_LOAD_SIZE as u64;
+    // Should not reach into I/O memory hole section.
+    assert!(cmdline_start + cmdline_size as u64 <= 0x0A0000);
+    // SAFETY: By safety requirement of this function, `low_mem_addr` points to sufficiently large
+    // memory.
+    let cmdline_buffer = unsafe { from_raw_parts_mut(cmdline_start as *mut u8, cmdline_size) };
+
+    let boot_sector_size = bootparam.kernel_off();
+    let kernel_start_addr = match bootparam_fixup.0.hdr.pref_address {
+        0 => LOAD_ADDR_HIGH,
+        v => v as usize,
+    };
+    let kernel_size = bootparam_fixup.setup_header_ref().init_size as usize;
+    let pages_needed = (kernel_size + 4095) / 4096;
+    let kernel_start_addr = allocate_cb(kernel_start_addr as u64, pages_needed, true)?;
+    // Copy protected mode kernel to load address
+    // SAFETY: By safety requirement of this function, `kernel_start_addr` points to sufficiently
+    // large memory.
+    unsafe {
+        from_raw_parts_mut(kernel_start_addr as *mut u8, kernel[boot_sector_size..].len())
+            .clone_from_slice(&kernel[boot_sector_size..]);
+    }
+    bootparam_fixup.setup_header_mut().code32_start = kernel_start_addr as u32;
+
     // Sets commandline.
-    cmdline_buffer.clone_from_slice(cmdline);
+    cmdline_buffer.copy_from_slice(&cmdline[..cmdline_size]);
     bootparam_fixup.setup_header_mut().cmd_line_ptr = cmdline_start.try_into().unwrap();
-    bootparam_fixup.setup_header_mut().cmdline_size = cmdline.len().try_into().unwrap();
+    bootparam_fixup.setup_header_mut().cmdline_size = cmdline_size.try_into().unwrap();
 
     // Sets ramdisk address.
     bootparam_fixup.setup_header_mut().ramdisk_image = (ramdisk.as_ptr() as usize).try_into()?;
@@ -255,8 +269,8 @@ where
             "cld",
             "cli",
             "jmp {ep}",
-            ep = in(reg) LOAD_ADDR_HIGH + ENTRY_POINT_OFFSET,
-            in("rsi") low_mem_addr,
+            ep = in(reg) kernel_start_addr + ENTRY_POINT_OFFSET as u64,
+            in("rsi") low_mem_addr
         );
     }
 
