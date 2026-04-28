@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b393970_f658b7d8",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-28T19:30:22Z",
+      "side": 1,
+      "message": "should be doable. I just haven\u0027t figured that part out yet, I mostly just conditionally disable all metrics in test now to keep the changed lines focused on the core logic.",
+      "parentUuid": "06d44196_3c3f513d",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "350375f4_dfb37016",
         "filename": "gbl/libgbl/src/metrics.rs",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2343467_2d992689",
+        "filename": "gbl/libgbl/src/metrics.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-28T19:30:22Z",
+      "side": 1,
+      "message": "\u003e zeroing the value?\n\nI think representing the ill state as INT_MAX makes more sense, don\u0027t you think?\n\nit\u0027s more possible that we have really fast operations that end up measuring ~0us.\nbut it\u0027s much less likely that we have a real operation that sums to INT_MAX ticks, so I think leaving INT_MAX to represent \"bad state\" is the common approach?",
+      "parentUuid": "73e3c74f_6daa1e6f",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9659f7a8_bbf84dd6",
         "filename": "gbl/libgbl/src/ops.rs",
         "patchSetId": 2
@@ -82,6 +118,24 @@
       "writtenOn": "2026-04-27T14:37:51Z",
       "side": 1,
       "message": "This is a bit unfortunate we have to leak the locking implementation detail by directly rely on `spin::Mutex` here. I believe it\u0027s technically possible that some non-UEFI back-end may have its own locking mechanism rather then spin lock.\n\nDo you think we can introduce some abstraction over the spin lock or redesign the API the way we will need to expose it like this?\n\nThe best I can think of is:\n\n```\nfn add_avb_ticks(\u0026self, ticks: u64);\nfn add_io_timing_ticks(\u0026self, name: \u0026str, ticks: u64);\n```\n\nBut up to you to decide how reasonable this concern is.",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113c896c_2406a172",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-28T19:30:22Z",
+      "side": 1,
+      "message": "I see. so let the implementing Ops decide which synchronization primitive to use.",
+      "parentUuid": "9659f7a8_bbf84dd6",
       "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
