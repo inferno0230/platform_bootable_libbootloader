@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2091a188_7e0514f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-28T20:00:24Z",
+      "side": 1,
+      "message": "Example failure: https://android-build.corp.google.com/build_explorer/artifact_viewer/P122590143/gbl_efi_dist_and_test/logs/build.log",
+      "revId": "1dd58b126442ec90383bb1da23b25cf3ff192247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
