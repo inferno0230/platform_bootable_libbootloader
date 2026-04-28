@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20825fe_9c1e6133",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T18:05:55Z",
+      "side": 1,
+      "message": "Done.\n\nI think it made more sense to push this up into the `SpecializedPartition` class directly, at which point it also made more sense to switch the other boolean field to an enum as well",
+      "parentUuid": "427d1599_edc0fc5e",
+      "range": {
+        "startLine": 733,
+        "startChar": 66,
+        "endLine": 733,
+        "endChar": 70
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b828bb2_16131f45",
@@ -166,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c562b36_45a88de4",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 3115,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T18:05:55Z",
+      "side": 1,
+      "message": "Done thanks",
+      "parentUuid": "e9e24530_0b02a51f",
+      "range": {
+        "startLine": 3115,
+        "startChar": 8,
+        "endLine": 3115,
+        "endChar": 60
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ef894a_894577e0",
@@ -179,6 +227,30 @@
       "writtenOn": "2026-04-24T22:42:47Z",
       "side": 1,
       "message": "TODO(me): fix column limit",
+      "range": {
+        "startLine": 3171,
+        "startChar": 0,
+        "endLine": 3172,
+        "endChar": 107
+      },
+      "revId": "8cbe153a75de52a28bf8a6a12a9cad14e8122c55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24018ab2_8dd175d6",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T18:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ef894a_894577e0",
       "range": {
         "startLine": 3171,
         "startChar": 0,
