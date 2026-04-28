@@ -65,12 +65,15 @@ pub fn efi_android_boot(
 
     #[cfg(any(target_arch = "x86_64"))]
     {
+        use efi_types::{
+            EFI_ALLOCATOR_TYPE_ALLOCATE_ADDRESS, EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES,
+            EFI_MEMORY_TYPE_LOADER_CODE, EFI_MEMORY_TYPE_LOADER_DATA,
+        };
         use fdt::Fdt;
         use liberror::Error;
         use libgbl::android_boot::device_tree::PROP_BOOTARGS;
 
         let fdt = Fdt::new(&fdt[..])?;
-        let efi_mmap = exit_boot_services(entry, remains)?;
         // SAFETY: We currently target at Cuttlefish emulator where images are provided valid.
         unsafe {
             boot::x86::boot_linux_bzimage(
@@ -78,6 +81,9 @@ pub fn efi_android_boot(
                 ramdisk,
                 fdt.get_property("chosen", PROP_BOOTARGS).unwrap(),
                 |e820_entries| {
+                    // Get the memory map.
+                    let efi_mmap = exit_boot_services(entry, remains)?;
+
                     let mut idx = 0;
                     for (_i, mem) in efi_mmap.into_iter().enumerate() {
                         let cur_type = crate::utils::efi_to_e820_mem_type(mem.memory_type);
@@ -106,6 +112,22 @@ pub fn efi_android_boot(
                     e820_entries[0..idx].sort_unstable_by_key(|e820_entry| e820_entry.addr);
 
                     Ok(idx.try_into().unwrap())
+                },
+                |addr, pages_needed, is_code| {
+                    let boot_services = entry.system_table().boot_services();
+                    let mem_type = if is_code {
+                        EFI_MEMORY_TYPE_LOADER_CODE
+                    } else {
+                        EFI_MEMORY_TYPE_LOADER_DATA
+                    };
+                    let alloc_type = if addr != 0 {
+                        EFI_ALLOCATOR_TYPE_ALLOCATE_ADDRESS
+                    } else {
+                        EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES
+                    };
+                    let ptr =
+                        boot_services.allocate_pages(alloc_type, mem_type, addr, pages_needed)?;
+                    Ok(ptr as _)
                 },
                 0x9_0000,
             )?;
