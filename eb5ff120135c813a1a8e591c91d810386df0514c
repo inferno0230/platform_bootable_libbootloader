@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb52e6f_0f891c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T23:32:14Z",
+      "side": 1,
+      "message": "Very cool!",
+      "revId": "eb5ff120135c813a1a8e591c91d810386df0514c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a689884_d999ef27",
+        "filename": "gbl/tests/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T23:32:14Z",
+      "side": 1,
+      "message": "I am slightly worried that a repo mis-configuration would mean that this test silently stops running anywhere and we never know. But I\u0027m not sure offhand how to do this properly so this is OK for now.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "eb5ff120135c813a1a8e591c91d810386df0514c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16c354e_db719c82",
+        "filename": "gbl/tests/qemu/gbl_launcher/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T23:32:14Z",
+      "side": 1,
+      "message": "optional: would it be useful to name this explicitly something like `gbl_launcher_aarch64` so it\u0027s obvious that it\u0027s tied to that architecture?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "eb5ff120135c813a1a8e591c91d810386df0514c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95305b4b_67f6a9a3",
+        "filename": "gbl/tests/qemu/qemu_launcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T23:32:14Z",
+      "side": 1,
+      "message": "nit: is the f-string used here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "32600fd7_7c4e2ef6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tests/qemu/qemu_launcher.py",
+              "range": {
+                "startLine": 78,
+                "startChar": 0,
+                "endLine": 79,
+                "endChar": 0
+              },
+              "replacement": "          \"socket,id\u003dconsole,path\u003dcon_in.sock,server\u003don,wait\u003doff,mux\u003don,logfile\u003dconsole.log\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb5ff120135c813a1a8e591c91d810386df0514c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c58ce06_1bd1e632",
+        "filename": "gbl/tests/qemu/qemu_launcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T23:32:14Z",
+      "side": 1,
+      "message": "When re-raising an exception from an `except` block, just use `raise` by itself - I think this maintains the call stack, whereas `raise e` is treated as a brand-new exception chain starting here so the call stack below this point is lost.",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4e5dc2fb_25eb5de9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tests/qemu/qemu_launcher.py",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "      raise\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eb5ff120135c813a1a8e591c91d810386df0514c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2bbabf_036be0e4",
+        "filename": "gbl/tests/qemu/qemu_launcher.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T23:32:14Z",
+      "side": 1,
+      "message": "Is it possible to return 1 here? It looks like we raise an exception instead in this case",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "eb5ff120135c813a1a8e591c91d810386df0514c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
