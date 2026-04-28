@@ -110,6 +110,30 @@
       ],
       "revId": "32d510a5b004d593eeff8a1090c7657ab97d96dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef948696_3726652b",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T20:34:18Z",
+      "side": 1,
+      "message": "Oh yeah good idea, for some reason I thought `RamBlockIo` was used in real code so didn\u0027t want to add a fake yield, but it looks like it\u0027s test-only so putting it directly in there seems better thanks.\n\nI didn\u0027t seem to need an atomic variable, but LMK if you think that would be better",
+      "parentUuid": "c4bb9b96_72f37efd",
+      "range": {
+        "startLine": 1093,
+        "startChar": 8,
+        "endLine": 1093,
+        "endChar": 34
+      },
+      "revId": "32d510a5b004d593eeff8a1090c7657ab97d96dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
