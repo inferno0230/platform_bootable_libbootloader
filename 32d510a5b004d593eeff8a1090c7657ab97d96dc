@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bb9b96_72f37efd",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-28T19:16:30Z",
+      "side": 1,
+      "message": "Do you think it\u0027ll be helpful to make this a AtomicBool/AtomicUsize and put directly into RamBlockIO? This way test logic can have more explicit control over the blocking behavior and we may save this wrapper.",
+      "range": {
+        "startLine": 1093,
+        "startChar": 8,
+        "endLine": 1093,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "67fedf7c_f08f4667",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        sync::atomic::{AtomicUsize, Ordering},\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1093,
+                "startChar": 0,
+                "endLine": 1094,
+                "endChar": 0
+              },
+              "replacement": "        pub yields: AtomicUsize,\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1099,
+                "startChar": 0,
+                "endLine": 1100,
+                "endChar": 0
+              },
+              "replacement": "            Self { ramdisk, yields: AtomicUsize::new(0) }\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1114,
+                "startChar": 0,
+                "endLine": 1118,
+                "endChar": 0
+              },
+              "replacement": "            while self.yields.fetch_sub(1, Ordering::SeqCst) \u003e 0 {\n                gbl_async::yield_now().await;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1123,
+                "startChar": 0,
+                "endLine": 1127,
+                "endChar": 0
+              },
+              "replacement": "            while self.yields.fetch_sub(1, Ordering::SeqCst) \u003e 0 {\n                gbl_async::yield_now().await;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1132,
+                "startChar": 0,
+                "endLine": 1136,
+                "endChar": 0
+              },
+              "replacement": "            while self.yields.fetch_sub(1, Ordering::SeqCst) \u003e 0 {\n                gbl_async::yield_now().await;\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1176,
+                "startChar": 0,
+                "endLine": 1177,
+                "endChar": 0
+              },
+              "replacement": "            self.0\n                .last()\n                .unwrap()\n                .get_blk_io()\n                .unwrap()\n                .yields\n                .store(DEFAULT_BLOCKING_YIELDS, Ordering::SeqCst);\n"
+            },
+            {
+              "path": "gbl/libgbl/src/ops.rs",
+              "range": {
+                "startLine": 1192,
+                "startChar": 0,
+                "endLine": 1193,
+                "endChar": 0
+              },
+              "replacement": "            self.0\n                .last()\n                .unwrap()\n                .get_blk_io()\n                .unwrap()\n                .yields\n                .store(DEFAULT_BLOCKING_YIELDS, Ordering::SeqCst);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32d510a5b004d593eeff8a1090c7657ab97d96dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
