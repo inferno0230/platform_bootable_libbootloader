@@ -16,6 +16,24 @@
       "message": "This is a good idea, but I think in practice might end up causing unexpected errors.\n\nOur current GPT handling code looks a bit inflexible w.r.t entry size, it fails to load a GPT unless it\u0027s exactly 128, and there are several places where we use `size_of::\u003cGptEntry\u003e()` rather than `GPT_ENTRY_SIZE` so changing this const would seemingly result in one size being used by some code and a different size by other code.\n\nWDYT about adding a comment here and using `static_assertion` instead to assert that our struct is 128 bytes? That way we don\u0027t have to worry about properly supporting other header sizes for now, and when/if we do want to change the entry size later we\u0027ll have some documentation indicating what needs to be done.",
       "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d362563_f3b54521",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-04-28T21:04:29Z",
+      "side": 1,
+      "message": "Infact the struct is not 128 bytes. With the struct being packed, currently it is 88 bytes if I am not wrong. Since the code allocates space for 256 entries, we are not seeing any overflow when we are reading the GPT entries(typically 128 entries). That is why I made it next_power_of_two to push the current struct size to 128 bytes.",
+      "parentUuid": "364efe49_ee6ab382",
+      "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
