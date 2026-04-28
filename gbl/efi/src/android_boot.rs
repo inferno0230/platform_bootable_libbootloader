@@ -32,6 +32,7 @@ pub fn efi_android_load<'a>(
 }
 
 /// Exits boot services and boots loaded android images.
+#[allow(unused_variables)]
 pub fn efi_android_boot(
     entry: EfiEntry,
     kernel: &[u8],
@@ -80,9 +81,31 @@ pub fn efi_android_boot(
                 kernel,
                 ramdisk,
                 fdt.get_property("chosen", PROP_BOOTARGS).unwrap(),
-                |e820_entries| {
+                |e820_entries, efi_info| {
+                    let pages_needed = 16;
+                    let mmap_ptr = entry.system_table()
+                                        .boot_services()
+                                        .allocate_pages(EFI_ALLOCATOR_TYPE_ALLOCATE_ANY_PAGES,
+                                                        EFI_MEMORY_TYPE_LOADER_DATA, 0, pages_needed)?;
+                    let mmap_buffer =
+                               core::slice::from_raw_parts_mut(mmap_ptr as *mut u8, pages_needed * 4096);
+
+                    // "EL64" Signature tells the kernel it's a 64-bit EFI boot
+                    efi_info.efi_loader_signature = 0x34364c45;
+                    // Pass the physical address of the UEFI System Table
+                    let systab_addr = entry.system_table().as_ptr() as u64;
+                    efi_info.efi_systab = (systab_addr & 0xFFFFFFFF) as u32;
+                    efi_info.efi_systab_hi = (systab_addr >> 32) as u32;
+
                     // Get the memory map.
-                    let efi_mmap = exit_boot_services(entry, remains)?;
+                    let efi_mmap = exit_boot_services(entry, mmap_buffer)?;
+
+                    // Pass the Memory Map pointers and metadata
+                    efi_info.efi_memdesc_version = efi_mmap.descriptor_version() as u32;
+                    efi_info.efi_memdesc_size = efi_mmap.descriptor_size() as u32;
+                    efi_info.efi_memmap_size = efi_mmap.buffer().len() as u32;
+                    efi_info.efi_memmap = (mmap_ptr as u64 & 0xFFFFFFFF) as u32;
+                    efi_info.efi_memmap_hi = (mmap_ptr as u64 >> 32) as u32;
 
                     let mut idx = 0;
                     for (_i, mem) in efi_mmap.into_iter().enumerate() {
