@@ -34,6 +34,24 @@
       "parentUuid": "364efe49_ee6ab382",
       "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07311bc_4b0298b5",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-28T21:42:24Z",
+      "side": 1,
+      "message": "Hmm I\u0027m seeing 128 bytes on my machine:\n\n```\n// this passes\n#[test]\nfn gpt_entry_size() {\n    assert_eq!(128, GPT_ENTRY_SIZE);\n}\n```\n\nAnd Gemini gives this breakdown:\n\n```\npart_type: GptGuid (contains [u8; 16]) \u003d 16 bytes\nguid: GptGuid (contains [u8; 16]) \u003d 16 bytes\nfirst: u64 \u003d 8 bytes\nlast: u64 \u003d 8 bytes\nflags: u64 \u003d 8 bytes\nname: [u16; 36] (GPT_NAME_LEN_U16 \u003d 36) \u003d 72 bytes\nTotal size \u003d 16 + 16 + 8 + 8 + 8 + 72 \u003d 128 bytes.\n```\n\nAm I looking at the wrong thing?",
+      "parentUuid": "6d362563_f3b54521",
+      "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
