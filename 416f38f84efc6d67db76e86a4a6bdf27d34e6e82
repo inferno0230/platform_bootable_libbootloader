@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86933ef_8327c188",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-28T23:45:29Z",
+      "side": 1,
+      "message": "I assume it shouldn\u0027t be to expensive to set this buffer to zero. And it is not worth optimize with `MaybeUnitialized` here.",
+      "fixSuggestions": [
+        {
+          "fixId": "9726922c_dd926ddf",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 423,
+                "startChar": 0,
+                "endLine": 426,
+                "endChar": 0
+              },
+              "replacement": "            (0..N).map(|_| Some(vec![0; scratch_size].into_boxed_slice())),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "416f38f84efc6d67db76e86a4a6bdf27d34e6e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
