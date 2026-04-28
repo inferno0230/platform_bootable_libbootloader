@@ -52,6 +52,24 @@
       "parentUuid": "6d362563_f3b54521",
       "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7c13f5_31d220dd",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-04-28T21:54:07Z",
+      "side": 1,
+      "message": "You are right. I was confused with the GPT_NAME_LEN_U8 that was close by which is different. I will add a comment and a static assertion here as you pointed out.",
+      "parentUuid": "e07311bc_4b0298b5",
+      "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
