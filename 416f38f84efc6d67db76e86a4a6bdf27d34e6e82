@@ -34,6 +34,24 @@
       ],
       "revId": "416f38f84efc6d67db76e86a4a6bdf27d34e6e82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "302f871b_1ce64c91",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-28T23:59:38Z",
+      "side": 1,
+      "message": "I was running into problems making non-zero sized boxed slices without starting from an existing slice. I\u0027ve come up with an alternative that doesn\u0027t use `unsafe`, but it\u0027s a little odd.",
+      "parentUuid": "a86933ef_8327c188",
+      "revId": "416f38f84efc6d67db76e86a4a6bdf27d34e6e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
