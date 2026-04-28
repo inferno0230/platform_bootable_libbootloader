@@ -135,7 +135,7 @@ use zerocopy::{FromBytes, Ref};
 
 /// `EfiEntry` stores the EFI system table pointer and image handle passed from the entry point.
 /// It's the root data structure that derives all other wrapper APIs and structures.
-#[derive(Debug)]
+#[derive(Debug, Copy, Clone)]
 pub struct EfiEntry {
     image_handle: EfiHandle,
     systab_ptr: *const EfiSystemTable,
