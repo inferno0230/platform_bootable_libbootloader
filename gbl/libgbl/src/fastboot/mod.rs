@@ -645,6 +645,19 @@ where
         part: Option<&'s str>,
         blk_id: Option<usize>,
     ) -> Result<(Option<&'s str>, ArrayVec<(usize, Partition), MAX_IO_PARTS>), Error> {
+        if cfg!(feature = "gbl_dev") && self.gbl_ops.get_current_slot()?.suffix.is_slotless() {
+            if let Some(p) = part {
+                if split_partition_suffix(p).is_none() {
+                    let part_a = RawName::new_formatted(format_args!("{p}_a"))?;
+                    if let Ok(v) = self.find_partition(Some(part_a.to_str()), blk_id) {
+                        let mut res = ArrayVec::new();
+                        res.push(v);
+                        return Ok((Some(p), res));
+                    }
+                }
+            }
+        }
+
         match self.find_partition(part, blk_id) {
             // If there is an exact match, returns as it is.
             Ok(v) => Ok((
@@ -666,8 +679,13 @@ where
                 }
                 // Otherwise appends with current slot and checks again.
                 Some(p) => {
-                    let mut res = ArrayVec::new();
                     let slot = self.gbl_ops.get_current_slot()?.suffix.as_char();
+                    if cfg!(feature = "gbl_dev")
+                        && self.gbl_ops.get_current_slot()?.suffix.is_slotless()
+                    {
+                        return Err(Error::NotFound);
+                    }
+                    let mut res = ArrayVec::new();
                     let part = RawName::new_formatted(format_args!("{p}_{slot}"))?;
                     res.push(self.find_partition(Some(part.to_str()), blk_id)?);
                     Ok((Some(p), res))
@@ -1008,7 +1026,14 @@ where
     async fn boot_android(&mut self, img: &[u8], mut resp: impl InfoSender) -> CommandResult<()> {
         let slot = get_boot_slot(self.gbl_ops)?;
         let mut boot_part = [0u8; 16];
-        let boot_part = snprintf!(boot_part, "boot_{}", slot.suffix.as_char());
+        let boot_part = {
+            let use_suffix = !slot.suffix.is_slotless();
+            if use_suffix {
+                snprintf!(boot_part, "boot_{}", slot.suffix.as_char())
+            } else {
+                snprintf!(boot_part, "boot")
+            }
+        };
         let mut ramboot_ops = RambootOps { ops: self.gbl_ops, ram_partitions: &[(boot_part, img)] };
         let boot_buffer = self.data.boot_buffer.as_borrowed();
         let (ramdisk, fdt, kernel, _) =

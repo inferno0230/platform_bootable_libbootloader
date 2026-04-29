@@ -14,6 +14,8 @@
 
 //! Gbl AVB operations.
 
+extern crate alloc;
+
 use crate::{
     gbl_avb::{
         state::{KeyValidationStatus, VerificationStatus},
@@ -47,6 +49,11 @@ use core::fmt::Debug;
 
 /// The digest key in AVB commandline.
 pub const AVB_DIGEST_KEY: &str = "androidboot.vbmeta.digest";
+
+/// List of Android partitions that are typically slotted.
+#[cfg(feature = "gbl_dev")]
+const ANDROID_SLOTTED_PARTS: &[&str] =
+    &["boot", "vendor_boot", "init_boot", "vbmeta", "vendor_kernel_boot", "dtbo", "dtb", "pvmfw"];
 
 // AVB cert tracks versions for the PIK and PSK; PRK cannot be changed so has no version info.
 const AVB_CERT_NUM_KEY_VERSIONS: usize = 2;
@@ -101,11 +108,31 @@ impl<'a, 'b, 'c, 'p, T: GblOps<'p>> GblAvbOps<'a, 'b, 'c, T> {
         }
     }
 
+    /// Returns true if the slotless fallback should be used (dev only).
+    #[cfg(feature = "gbl_dev")]
+    fn is_slotless(&self) -> bool {
+        self.slot.is_none()
+    }
+
     /// Returns the size of a partition.
     ///
     /// This will only consider the [GblOps] partitions. To include preloaded partitions as well,
     /// use [AvbOps::get_size_of_partition].
     fn partition_size(&mut self, partition: &str) -> IoResult<u64> {
+        #[cfg(feature = "gbl_dev")]
+        if self.is_slotless() && ANDROID_SLOTTED_PARTS.contains(&partition) {
+            let is_android = self
+                .gbl_ops
+                .expected_os()
+                .map(|os| os == Some(crate::ops::Os::Android))
+                .unwrap_or(false);
+            if is_android {
+                let part_a = alloc::format!("{}_a", partition);
+                if let Ok(Some(sz)) = self.gbl_ops.partition_size(&part_a) {
+                    return Ok(sz);
+                }
+            }
+        }
         self.gbl_ops.partition_size(partition).or(Err(IoError::Io))?.ok_or(IoError::NoSuchPartition)
     }
 
@@ -334,14 +361,32 @@ impl<'a, 'b, 'c, 'p, T: GblOps<'p>> AvbOps<'a> for GblAvbOps<'a, 'b, 'c, T> {
         buffer: &mut [u8],
     ) -> IoResult<usize> {
         let part_str = cstr_to_str(partition, IoError::NoSuchPartition)?;
-        let partition_size = self.partition_size(part_str)?;
+        #[allow(unused_mut)]
+        let mut actual_part = part_str;
+        #[cfg(feature = "gbl_dev")]
+        let part_a_str;
+        #[cfg(feature = "gbl_dev")]
+        if self.is_slotless() && ANDROID_SLOTTED_PARTS.contains(&part_str) {
+            let is_android = self
+                .gbl_ops
+                .expected_os()
+                .map(|os| os == Some(crate::ops::Os::Android))
+                .unwrap_or(false);
+            if is_android {
+                part_a_str = alloc::format!("{}_a", part_str);
+                if self.gbl_ops.partition_size(&part_a_str).map(|v| v.is_some()).unwrap_or(false) {
+                    actual_part = &part_a_str;
+                }
+            }
+        }
+        let partition_size = self.partition_size(actual_part)?;
         let read_range =
             calculate_partition_read_range(partition_size.into(), offset, buffer.len())?;
         let read_size = read_range.len();
 
         self.gbl_ops
             .read_from_partition_sync(
-                part_str,
+                actual_part,
                 read_range.start.try_into().unwrap(),
                 &mut buffer[..read_size],
             )
