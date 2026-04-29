@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f6a0b1_96998ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-29T16:37:19Z",
+      "side": 1,
+      "message": "Do you have before and after binary size information? It\u0027d be cool to see the comparison.",
+      "revId": "1a754db00f353882ac5b0535966f1e9733699fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
