@@ -1008,7 +1008,10 @@ where
     async fn boot_android(&mut self, img: &[u8], mut resp: impl InfoSender) -> CommandResult<()> {
         let slot = get_boot_slot(self.gbl_ops)?;
         let mut boot_part = [0u8; 16];
-        let boot_part = snprintf!(boot_part, "boot_{}", slot.suffix.as_char());
+        let boot_part = match slot {
+            Some(s) => snprintf!(boot_part, "boot_{}", s.suffix.as_char()),
+            None => snprintf!(boot_part, "boot"),
+        };
         let mut ramboot_ops = RambootOps { ops: self.gbl_ops, ram_partitions: &[(boot_part, img)] };
         let boot_buffer = self.data.boot_buffer.as_borrowed();
         let (ramdisk, fdt, kernel, _) =
@@ -1018,8 +1021,9 @@ where
             fdt: fdt.as_ptr_range(),
             kernel: kernel.as_ptr_range(),
         };
-        resp.send_formatted_info(|f| {
-            write!(f, "Boot image as Android slot {}", slot.suffix.as_char()).unwrap()
+        resp.send_formatted_info(|f| match slot {
+            Some(s) => write!(f, "Boot image as Android slot {}", s.suffix.as_char()).unwrap(),
+            None => write!(f, "Boot image as Android slotless").unwrap(),
         })
         .await?;
         Ok(())
