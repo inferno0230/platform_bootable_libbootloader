@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+
+
 use super::{cstr_bytes_to_str, BootBuffer};
 use crate::{
     android_boot::{avf::BootInfo, build_pvmfw_data_region},
@@ -35,9 +37,13 @@ use safemath::SafeNum;
 use zerocopy::{IntoBytes, Ref};
 
 /// Returns a slotted partition name.
-pub(crate) fn slotted_part(part: &str, slot: Slot) -> ArrayString<RAW_PARTITION_NAME_LEN> {
+pub(crate) fn slotted_part(part: &str, slot: Option<Slot>) -> ArrayString<RAW_PARTITION_NAME_LEN> {
     let mut res = ArrayString::new_const();
-    write!(res, "{part}_{}", slot.suffix.as_char()).unwrap();
+    match slot {
+        None => write!(res, "{part}").unwrap(),
+        Some(s) if s.suffix.is_slotless() => write!(res, "{part}").unwrap(),
+        Some(s) => write!(res, "{part}_{}", s.suffix.as_char()).unwrap(),
+    }
     res
 }
 
@@ -291,7 +297,7 @@ impl LoadedImages<'_> {
 fn get_verified_partition<'a, 'b>(
     ops: &mut impl GblOps<'a>,
     part: LoadPartition,
-    slot: Slot,
+    slot: Option<Slot>,
     unlocked: bool,
     optional: bool,
     verify_data: &'b SlotVerifyData,
@@ -355,7 +361,7 @@ fn log_and_parse_bootimg<'a, 'b>(
 /// * `load`: The destination image assembly load buffer.
 pub(super) fn android_load_verified<'a, 'b>(
     ops: &mut impl GblOps<'a>,
-    slot: Slot,
+    slot: Option<Slot>,
     unlocked: bool,
     is_recovery: bool,
     verify_data: &'b SlotVerifyData,
@@ -485,7 +491,7 @@ fn parse_vendor_ramdisks<'a, const CAP: usize>(
 fn load_v3_and_v4_verified<'a, 'b>(
     ops: &mut impl GblOps<'a>,
     boot: &'b [u8],
-    slot: Slot,
+    slot: Option<Slot>,
     unlocked: bool,
     is_recovery: bool,
     verify_data: &'b SlotVerifyData,
@@ -876,7 +882,7 @@ mod test {
 
     #[test]
     fn test_slotted_part() {
-        assert_eq!(slotted_part("boot", slot('a')).as_ref(), "boot_a");
-        assert_eq!(slotted_part("boot", slot('b')).as_ref(), "boot_b");
+        assert_eq!(slotted_part("boot", Some(slot('a'))).as_ref(), "boot_a");
+        assert_eq!(slotted_part("boot", Some(slot('b'))).as_ref(), "boot_b");
     }
 }

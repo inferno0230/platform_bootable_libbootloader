@@ -102,16 +102,24 @@ pub(crate) fn into_verify_data<'a>(
 /// * Returns an error if verification process failed and boot cannot continue.
 pub fn avb_verify_slot<'a, 'b: 'c, 'c>(
     ops: &mut impl GblOps<'a>,
-    slot: Slot,
+    slot: Option<Slot>,
     partitions: &'c mut PartitionsToVerify<'b>,
 ) -> Result<(SlotVerifyData<'c>, VerificationStatus, bool)> {
-    let slot_index = SlotIndex::try_from(slot.suffix.as_char())
-        .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", slot.suffix.as_char()))
-        .map_err(|_| Error::InvalidInput)?;
+    let is_slotless = slot.map_or(true, |s| s.suffix.is_slotless());
+    let slot_index = if is_slotless {
+        None
+    } else {
+        let s = slot.unwrap();
+        Some(
+            SlotIndex::try_from(s.suffix.as_char())
+                .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", s.suffix.as_char()))
+                .map_err(|_| liberror::Error::InvalidInput)?,
+        )
+    };
 
     let PartitionsToVerify { partitions, preloaded } = partitions;
 
-    let mut avb_ops = GblAvbOps::new(ops, Some(slot_index), preloaded, false);
+    let mut avb_ops = GblAvbOps::new(ops, slot_index, preloaded, false);
     let status = avb_ops.avb_read_device_status()?;
 
     let mut flags = SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE;
@@ -126,7 +134,7 @@ pub fn avb_verify_slot<'a, 'b: 'c, 'c>(
     let verify_result = slot_verify(
         &mut avb_ops,
         &names,
-        Some(slot_index.into()),
+        slot_index.map(|s| s.into()),
         flags,
         HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_MANAGED_RESTART_AND_EIO,
     );
@@ -236,7 +244,7 @@ pub fn avb_verify_slot<'a, 'b: 'c, 'c>(
     if let Some(ref verify_data) = verify_data {
         // Update rollback indices if the slot has successfully booted following:
         // https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#updating-stored-rollback-indexes
-        if !status.is_unlocked && slot.bootability == Bootability::Successful {
+        if !status.is_unlocked && slot.map_or(false, |s| s.bootability == Bootability::Successful) {
             avb_ops.update_rollback_indexes(verify_data)?;
         }
     }
@@ -260,15 +268,17 @@ pub fn avb_verify_slot<'a, 'b: 'c, 'c>(
 #[cfg(feature = "gbl_dev")]
 pub fn avb_fake_verify_slot<'a, 'b: 'c, 'c>(
     ops: &mut impl GblOps<'a>,
-    slot: Slot,
+    slot: Option<Slot>,
     partitions: &'c mut PartitionsToVerify<'b>,
 ) -> Result<(SlotVerifyData<'c>, VerificationStatus, bool)> {
     use crate::android_boot::slotted_part;
     use crate::gbl_avb::ops::custom_vbmeta::CustomVbmetaAvbOps;
 
-    let slot_index = SlotIndex::try_from(slot.suffix.as_char())
-        .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", slot.suffix.as_char()))
-        .map_err(|_| Error::InvalidInput)?;
+    let slot_index = slot.map(|s| {
+        SlotIndex::try_from(s.suffix.as_char())
+            .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", s.suffix.as_char()))
+            .map_err(|_| Error::InvalidInput)
+    }).transpose()?;
 
     let PartitionsToVerify { partitions, preloaded } = partitions;
 
@@ -281,7 +291,7 @@ pub fn avb_fake_verify_slot<'a, 'b: 'c, 'c>(
         }
     }
 
-    let mut avb_ops = GblAvbOps::new(ops, Some(slot_index), preloaded, false);
+    let mut avb_ops = GblAvbOps::new(ops, slot_index, preloaded, false);
     let status = avb_ops.avb_read_device_status()?;
 
     // Uses pre-compiled fake vbmeta image with disabled verification, so rely on libavb to
@@ -297,7 +307,7 @@ pub fn avb_fake_verify_slot<'a, 'b: 'c, 'c>(
     match slot_verify(
         &mut custom_avb_ops,
         &names,
-        Some(slot_index.into()),
+        slot_index.map(|s| s.into()),
         SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_ALLOW_VERIFICATION_ERROR,
         HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_RESTART,
     ) {
@@ -403,7 +413,7 @@ mod test {
         };
         ops.avb_handle_verification_result = Some(&mut handler);
         ops.avb_key_validation_status = Some(Ok(key_validation_status));
-        let res = avb_verify_slot(&mut ops, slot, partitions_to_verify);
+        let res = avb_verify_slot(&mut ops, Some(slot), partitions_to_verify);
         if let Some(expected_updated_fw_rollback) = expected_updated_fw_rollback {
             let updated_rollback_index =
                 ops.avb_ops.rollbacks.get(&TEST_ROLLBACK_INDEX_LOCATION).unwrap();
