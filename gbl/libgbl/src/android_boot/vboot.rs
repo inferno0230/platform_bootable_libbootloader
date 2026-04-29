@@ -105,13 +105,34 @@ pub fn avb_verify_slot<'a, 'b: 'c, 'c>(
     slot: Slot,
     partitions: &'c mut PartitionsToVerify<'b>,
 ) -> Result<(SlotVerifyData<'c>, VerificationStatus, bool)> {
-    let slot_index = SlotIndex::try_from(slot.suffix.as_char())
-        .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", slot.suffix.as_char()))
-        .map_err(|_| Error::InvalidInput)?;
+    let slot_index = {
+        let s = {
+            #[cfg(feature = "gbl_dev")]
+            {
+                if slot.suffix.as_char() == '\0' {
+                    None
+                } else {
+                    Some(slot.suffix.as_char())
+                }
+            }
+            #[cfg(not(feature = "gbl_dev"))]
+            {
+                Some(slot.suffix.as_char())
+            }
+        };
+        match s {
+            Some(c) => Some(
+                SlotIndex::try_from(c)
+                    .inspect_err(|_| gbl_println!(ops, "AVB: Invalid slot: {}", c))
+                    .map_err(|_| Error::InvalidInput)?,
+            ),
+            None => None,
+        }
+    };
 
     let PartitionsToVerify { partitions, preloaded } = partitions;
 
-    let mut avb_ops = GblAvbOps::new(ops, Some(slot_index), preloaded, false);
+    let mut avb_ops = GblAvbOps::new(ops, slot_index, preloaded, false);
     let status = avb_ops.avb_read_device_status()?;
 
     let mut flags = SlotVerifyFlags::AVB_SLOT_VERIFY_FLAGS_NONE;
@@ -126,7 +147,7 @@ pub fn avb_verify_slot<'a, 'b: 'c, 'c>(
     let verify_result = slot_verify(
         &mut avb_ops,
         &names,
-        Some(slot_index.into()),
+        slot_index.map(|s| s.into()),
         flags,
         HashtreeErrorMode::AVB_HASHTREE_ERROR_MODE_MANAGED_RESTART_AND_EIO,
     );
