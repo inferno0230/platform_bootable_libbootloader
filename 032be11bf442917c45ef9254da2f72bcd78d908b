@@ -3,6 +3,229 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b682b69e_b5136433",
+        "filename": "gbl/libboringssl/BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Can this set of include paths (or maybe this entire target if necessary) be defined in the boringssl build file instead? Build rules should generally avoid reaching into specific file paths of other targets whenever possible",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2482ab_5adc2b22",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Did it not end up working to use boringssl build targets directly? One of the really nice things about patchset 12 was that this file was deleted entirely, it seems like we\u0027re continuing on here with the anti-pattern of reaching into boringssl source ourselves.",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91532f54_574efcd2",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "We can\u0027t re-license external source code, this still needs to use the boringssl license",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba43f50_1743a3fc",
+        "filename": "gbl/libboringssl/include/openssl/dtls1.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "optional: I think a quick comment in each of these files explaining that they are required for bindgen might be useful for future readers",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4ebe44_b1749bb1",
+        "filename": "gbl/libboringssl/src/bssl_sys.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Even tiny files like this need the copyright header :)",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3017bd8b_32edece4",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Update comment - what\u0027s the purpose of this file now?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0401e060_dbe7cbef",
+        "filename": "gbl/libc/include/fcntl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure on policy here, but I think even for an empty file I would include the copyright header",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305b54e4_84c259a6",
+        "filename": "gbl/libc/include/unistd.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Header",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadbe2db_714eade1",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "optional: since we have to do this conversion a bunch, I would just redefine it (or rename to something like `base_bytes` if you prefer):\n\n```\nlet base \u003d base as *const u8;\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 66,
+        "endLine": 42,
+        "endChar": 83
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aaeffab_7c95dddd",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Should also call out why `key` and `element_ptr` are guaranteed to be valid pointers",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fc8d48_73ab1ecd",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "optional: in this case I would rename the variable to `result` or something, since it\u0027s not a shadowing of the same value into a new type but is a totally different variable.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1252953_d0006b4b",
         "filename": "gbl/libc/src/lib.rs",
         "patchSetId": 25
@@ -38,6 +261,98 @@
           ]
         }
       ],
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb0534d_749f978c",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 108
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ff9688_424878cd",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Needs safety doc",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 40
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf07650_4c955020",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Tests should have safety docs as well, though they can be a bit shorter and less thorough than real code.",
+      "range": {
+        "startLine": 271,
+        "startChar": 18,
+        "endLine": 271,
+        "endChar": 24
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d6a6a6_7b80be3e",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Do we need `unsafe` here? It seems like there must be a way to do without it since the function is actual safe Rust in both cases?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 12
+      },
       "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -89,6 +404,52 @@
           ]
         }
       ],
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d481ba_e53d9add",
+        "filename": "gbl/libc/src/stdlib.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "nit: 2026",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335a1e76_c1f26c34",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:24:32Z",
+      "side": 1,
+      "message": "Do we need both these qualifiers?\n\nIn general for this patch, what\u0027s the different between asserting test/non-test vs linux/uefi OS? It seems like so far we\u0027ve just been using test/non-test as the selector under the assumption that test \u003d\u003d host (linux) and non-test \u003d\u003d device (UEFI)",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 45
+      },
       "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
