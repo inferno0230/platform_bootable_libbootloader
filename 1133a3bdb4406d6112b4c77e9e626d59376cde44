@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1221326_f858aa00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-29T06:56:17Z",
+      "side": 1,
+      "message": "Returned custom BUILD.boringssl.bazel for wild card targets as opposed to selecting only some files.\nIt worked before without it since it stayed in build dir after cleanup.",
+      "revId": "1133a3bdb4406d6112b4c77e9e626d59376cde44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650e7db6_b86df7ac",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-29T06:56:17Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Buildifier: File is not formatted. Run `buildifier gbl/libboringssl/BUILD.boringssl.bazel` t...\n\nFile is not formatted. Run `buildifier gbl/libboringssl/BUILD.boringssl.bazel` to format the file, or apply the suggested fix.",
+      "revId": "1133a3bdb4406d6112b4c77e9e626d59376cde44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

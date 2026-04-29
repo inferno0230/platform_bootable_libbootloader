@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8324d6a_61e7fce6",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-29T06:56:17Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Buildifier: Package declaration should be at the top of the file, after the load() statement...\n\nPackage declaration should be at the top of the file, after the load() statements, but before any call to a rule or a macro. package_group() and licenses() may be called before package(). http://go/buildifier-warnings#package-on-top",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "f4761ccc7339e88c97d886799846885d8fd89dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
