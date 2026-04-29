@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fc1bcf_75ce4df2",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-29T19:11:29Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "d031edde_72aefcb9",
+      "range": {
+        "startLine": 664,
+        "startChar": 60,
+        "endLine": 664,
+        "endChar": 63
+      },
+      "revId": "9ed2cd267518cb96ab6b590a812fcd3210c9ca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e9e39dc_e93ca28e",
@@ -75,6 +99,30 @@
       "writtenOn": "2026-04-29T19:05:36Z",
       "side": 1,
       "message": "it seems that this is verifying all?",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "9ed2cd267518cb96ab6b590a812fcd3210c9ca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39813e43_a3c7b21e",
+        "filename": "gbl/libutils/src/buffer_pool.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-29T19:11:29Z",
+      "side": 1,
+      "message": "Yes, this is inaccurate now. I thought I\u0027d corrected the comment, but apparently not.",
+      "parentUuid": "1e9e39dc_e93ca28e",
       "range": {
         "startLine": 37,
         "startChar": 28,
