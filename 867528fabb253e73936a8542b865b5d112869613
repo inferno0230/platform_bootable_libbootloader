@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36b9e87_c474c508",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T21:04:48Z",
+      "side": 1,
+      "message": "One of our goals is to eventually allow a standard path for zero-allocation boot flows. It\u0027s not currently possible, primarily due to libavb always heap-allocating for vbmeta blobs, but I\u0027d like to avoid adding new unconditional allocations if at all possible.\n\nThe `remains` buffer should already support this - backends can implement `GBL_EFI_BOOT_MEMORY_PROTOCOL` to provide hardcoded buffers if they want, otherwise GBL falls back to heap allocation. Is there a reason that `remains` can\u0027t be used here anymore?",
+      "range": {
+        "startLine": 88,
+        "startChar": 41,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0baad81_b86513fe",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T21:04:48Z",
+      "side": 1,
+      "message": "Add SAFETY doc here - even though we\u0027re already in an unsafe block, the existing description doesn\u0027t explain why this call is safe.",
+      "range": {
+        "startLine": 91,
+        "startChar": 44,
+        "endLine": 91,
+        "endChar": 62
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636698b1_d1e3dc1d",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T21:04:48Z",
+      "side": 1,
+      "message": "nit: prefer to avoid `as` conversions. In this case it *should* be safe - I don\u0027t spend much time worrying about 128-bit support - but `try_into().unwrap()` is generally preferred in this codebase just to avoid any surprises.\n\nI think we may also want to use `.addr()` here - I\u0027m not super familiar yet with the Rust provenance rules, but it sounds like in the future it may be more common for extra Rust metadata to be stored in the pointer itself, and `.addr()` will strip that metadata out which I think is what we want here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 68,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c5c4d872_7979150f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/android_boot.rs",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "                    let systab_addr \u003d entry.system_table().as_ptr().addr().try_into().unwrap();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32d9938_186b7bdf",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T21:04:48Z",
+      "side": 1,
+      "message": "Same here re: `try_into().unwrap()` - if these underlying data types aren\u0027t the same, there\u0027s always a possibility that conversion will fail. We would rather fail loudly and explicitly than silently change these values.",
+      "range": {
+        "startLine": 104,
+        "startChar": 81,
+        "endLine": 104,
+        "endChar": 83
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b24bd8_3a47e57a",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T21:04:48Z",
+      "side": 1,
+      "message": "nit: it doesn\u0027t matter too much here, but let\u0027s avoid naming our variable the same as a type when possible since it can be confusing",
+      "range": {
+        "startLine": 166,
+        "startChar": 35,
+        "endLine": 166,
+        "endChar": 53
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
