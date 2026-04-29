@@ -23,6 +23,8 @@ pub mod android;
 /// Generic functionality for partition backed ABR schemes
 pub mod partition;
 
+use arrayvec::ArrayString;
+use core::fmt::Write;
 use core::mem::size_of;
 use liberror::Error;
 
@@ -423,6 +425,19 @@ impl Drop for Cursor<'_> {
     fn drop(&mut self) {
         self.ctx.write_back(&mut self.persist);
     }
+}
+
+/// Returns a slotted partition name.
+pub fn slotted_part(
+    part: &str,
+    slot: Option<Suffix>,
+) -> ArrayString<{ crate::partition::RAW_PARTITION_NAME_LEN }> {
+    let mut res = ArrayString::new_const();
+    match slot {
+        None => write!(res, "{part}").unwrap(),
+        Some(s) => write!(res, "{part}_{}", s.as_char()).unwrap(),
+    }
+    res
 }
 
 #[cfg(test)]
