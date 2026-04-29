@@ -14,6 +14,8 @@
 
 //! Gbl AVB operations.
 
+extern crate alloc;
+
 use crate::{
     gbl_avb::{
         state::{KeyValidationStatus, VerificationStatus},

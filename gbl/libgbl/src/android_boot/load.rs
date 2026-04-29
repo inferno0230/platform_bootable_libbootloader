@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+extern crate alloc;
+
 use super::{cstr_bytes_to_str, BootBuffer};
 use crate::{
     android_boot::{avf::BootInfo, build_pvmfw_data_region},
@@ -37,6 +39,10 @@ use zerocopy::{IntoBytes, Ref};
 /// Returns a slotted partition name.
 pub(crate) fn slotted_part(part: &str, slot: Slot) -> ArrayString<RAW_PARTITION_NAME_LEN> {
     let mut res = ArrayString::new_const();
+    if slot.suffix.is_slotless() {
+        write!(res, "{part}").unwrap();
+        return res;
+    }
     write!(res, "{part}_{}", slot.suffix.as_char()).unwrap();
     res
 }
