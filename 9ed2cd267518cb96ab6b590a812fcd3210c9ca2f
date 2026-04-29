@@ -1,0 +1,88 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d031edde_72aefcb9",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-29T19:05:36Z",
+      "side": 1,
+      "message": "I think this can use the same FromIterator abstraction as new_alloc_scratch. Then we can move the alloc::Box dependency into test only.",
+      "range": {
+        "startLine": 664,
+        "startChar": 60,
+        "endLine": 664,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d45c63ae_e697205d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 664,
+                "startChar": 0,
+                "endLine": 665,
+                "endChar": 0
+              },
+              "replacement": "impl\u003cT, const N: usize, B\u003e Disk\u003cRamBlockIo\u003cT\u003e, ArrayVec\u003cOption\u003cB\u003e, N\u003e\u003e\n"
+            },
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    B: FromIterator\u003cu8\u003e + DerefMut\u003cTarget \u003d [u8]\u003e,\n"
+            },
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 671,
+                "startChar": 0,
+                "endLine": 672,
+                "endChar": 0
+              },
+              "replacement": "        Disk::\u003c_, N, B\u003e::new_alloc_scratch(ram_blk)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ed2cd267518cb96ab6b590a812fcd3210c9ca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9e39dc_e93ca28e",
+        "filename": "gbl/libutils/src/buffer_pool.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-29T19:05:36Z",
+      "side": 1,
+      "message": "it seems that this is verifying all?",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "9ed2cd267518cb96ab6b590a812fcd3210c9ca2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
