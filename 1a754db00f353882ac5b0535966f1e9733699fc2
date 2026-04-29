@@ -39,6 +39,30 @@
       },
       "revId": "1a754db00f353882ac5b0535966f1e9733699fc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd819b1_989b3846",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-29T17:49:15Z",
+      "side": 1,
+      "message": "A quick and dirty test would be to see if a `panic` in a deeply nested function provides call site information and how informative that information is. Yecheng knows the details of interactive debug better, but something similar should apply: if symbols are easily available, we should get debug names and source information.",
+      "parentUuid": "27d46a07_cc469e81",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 22
+      },
+      "revId": "1a754db00f353882ac5b0535966f1e9733699fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
