@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dbf106_e2a156ba",
+        "filename": "gbl/tests/BUILD",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-29T09:02:42Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Buildifier: File is not formatted. Run `buildifier gbl/tests/BUILD` to format the file, or a...\n\nFile is not formatted. Run `buildifier gbl/tests/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "ba4d45664c6d57df91b2ea8580d39fd45ca63ab2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
