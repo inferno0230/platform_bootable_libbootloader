@@ -202,8 +202,10 @@ pub fn android_load_verify_fixup<'a, 'b>(
     if !is_recovery {
         bootconfig_builder.add_item("androidboot.force_normal_boot", 1)?;
     }
-    bootconfig_builder
-        .add_item("androidboot.slot_suffix", format_args!("_{}", slot.suffix.as_char()))?;
+    if !slot.suffix.is_slotless() {
+        bootconfig_builder
+            .add_item("androidboot.slot_suffix", format_args!("_{}", slot.suffix.as_char()))?;
+    }
     // Placeholder value for now. Userspace can use this value to tell if device is booted with GBL.
     // TODO(yochiang): Generate useful value like version, build_incremental in the bootconfig.
     bootconfig_builder.add_item("androidboot.gbl.version", 0)?;
@@ -394,12 +396,27 @@ pub(crate) fn get_boot_slot<'a>(ops: &mut impl GblOps<'a>) -> Result<Slot> {
         Ok(slot) => Ok(slot),
         #[cfg(feature = "gbl_dev")]
         Err(Error::Unsupported | Error::NotFound) => {
-            gbl_println!(
-                ops,
-                "Slotting is not supported. Defaulting to 'a' slot. \
-                This is only supported on dev GBL"
-            );
-            Ok(Slot { suffix: 'a'.try_into().unwrap(), ..Default::default() })
+            if ops.partition_size("boot_a")?.is_some() {
+                gbl_println!(
+                    ops,
+                    "Slotting is not supported but boot_a exists. Defaulting to 'a' slot. \
+                    This is only supported on dev GBL"
+                );
+                Ok(Slot { suffix: 'a'.try_into().unwrap(), ..Default::default() })
+            } else if ops.partition_size("boot")?.is_some() {
+                gbl_println!(
+                    ops,
+                    "Slotting is not supported and boot_a not found, but boot exists. Defaulting to slotless. \
+                    This is only supported on dev GBL"
+                );
+                Ok(Slot { suffix: crate::slots::Suffix::slotless(), ..Default::default() })
+            } else {
+                gbl_println!(
+                    ops,
+                    "Slotting is not supported and neither boot_a nor boot found. Failing."
+                );
+                Err(liberror::Error::NotFound.into())
+            }
         }
         Err(e) => {
             gbl_println!(ops, "Failed to get boot slot: {e}");
@@ -2922,5 +2939,43 @@ pub(crate) mod tests {
             "\nActual USB output:\n{}",
             listener.dump_transport_out_queue()
         );
+    }
+
+    #[cfg(feature = "gbl_dev")]
+    #[test]
+    fn test_get_boot_slot_slotless() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot", read_test_data("boot_v2_slotless.img"));
+        storage.add_raw_device(c"vbmeta", read_test_data("vbmeta_v2_slotless.img"));
+        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+
+        let mut ops = default_test_gbl_ops(&storage);
+        ops.current_slot = Some(Err(Error::Unsupported));
+
+        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let load_buffer = (&mut load_buffer[..]).into();
+        let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
+
+        let expected_bootconfig = ExpectedBootconfigBuilder::new()
+            .vbmeta_size(read_test_data("vbmeta_v2_slotless.img").len())
+            .digest(read_test_data_as_str("vbmeta_v2_slotless.digest.txt"))
+            .partition_digest("boot", read_test_data_as_str("vbmeta_v2_slotless.boot.digest.txt"))
+            .public_key_digest(read_test_data_as_str("vbmeta_v2_slotless.public_key_digest.txt"))
+            .dtb_idx(0)
+            .dtb_source("boot")
+            .color(BootStateColor::Green)
+            .unlocked(false)
+            .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)
+            .build();
+        assert!(ramdisk.starts_with(&read_test_data("generic_ramdisk_a.img")));
+        let ramdisk_str = dump_bootconfig(ramdisk);
+        let expected_bootconfig_str = dump_bootconfig(&expected_bootconfig);
+        assert!(
+            ramdisk_str.contains(&expected_bootconfig_str),
+            "\nexpect contained: \n{}\nactual: \n{}\n",
+            expected_bootconfig_str,
+            ramdisk_str
+        );
+        assert_eq!(kernel, read_test_data("kernel_a.img"));
     }
 }
