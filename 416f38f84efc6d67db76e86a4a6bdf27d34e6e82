@@ -52,6 +52,24 @@
       "parentUuid": "a86933ef_8327c188",
       "revId": "416f38f84efc6d67db76e86a4a6bdf27d34e6e82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eef3058_61733738",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-29T00:12:56Z",
+      "side": 1,
+      "message": "Whether it\u0027s expensive depends on how smart the compiler is with turning `repeat(0).take(scratch_size)` into a `memset`, and once it\u0027s done that into determining that `memset(0)` on a zero-allocated block is a no-op. Eh, that\u0027s a profiling problem for later.",
+      "parentUuid": "302f871b_1ce64c91",
+      "revId": "416f38f84efc6d67db76e86a4a6bdf27d34e6e82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
