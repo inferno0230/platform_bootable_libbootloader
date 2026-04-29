@@ -14,6 +14,8 @@
 
 //! Gbl AVB operations.
 
+extern crate alloc;
+
 use crate::{
     gbl_avb::{
         state::{KeyValidationStatus, VerificationStatus},
@@ -106,6 +108,13 @@ impl<'a, 'b, 'c, 'p, T: GblOps<'p>> GblAvbOps<'a, 'b, 'c, T> {
     /// This will only consider the [GblOps] partitions. To include preloaded partitions as well,
     /// use [AvbOps::get_size_of_partition].
     fn partition_size(&mut self, partition: &str) -> IoResult<u64> {
+        #[cfg(feature = "gbl_dev")]
+        if self.slot.is_none() {
+            let part_a = alloc::format!("{}_a", partition);
+            if let Ok(Some(sz)) = self.gbl_ops.partition_size(&part_a) {
+                return Ok(sz);
+            }
+        }
         self.gbl_ops.partition_size(partition).or(Err(IoError::Io))?.ok_or(IoError::NoSuchPartition)
     }
 
@@ -334,14 +343,25 @@ impl<'a, 'b, 'c, 'p, T: GblOps<'p>> AvbOps<'a> for GblAvbOps<'a, 'b, 'c, T> {
         buffer: &mut [u8],
     ) -> IoResult<usize> {
         let part_str = cstr_to_str(partition, IoError::NoSuchPartition)?;
-        let partition_size = self.partition_size(part_str)?;
+        #[allow(unused_mut)]
+        let mut actual_part = part_str;
+        #[cfg(feature = "gbl_dev")]
+        let part_a_str;
+        #[cfg(feature = "gbl_dev")]
+        if self.slot.is_none() {
+            part_a_str = alloc::format!("{}_a", part_str);
+            if self.gbl_ops.partition_size(&part_a_str).map(|v| v.is_some()).unwrap_or(false) {
+                actual_part = &part_a_str;
+            }
+        }
+        let partition_size = self.partition_size(actual_part)?;
         let read_range =
             calculate_partition_read_range(partition_size.into(), offset, buffer.len())?;
         let read_size = read_range.len();
 
         self.gbl_ops
             .read_from_partition_sync(
-                part_str,
+                actual_part,
                 read_range.start.try_into().unwrap(),
                 &mut buffer[..read_size],
             )
