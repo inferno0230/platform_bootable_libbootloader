@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3a6053_da2e193d",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-04-29T16:45:43Z",
+      "side": 1,
+      "message": "Something I\u0027m not very clear on is what code requires ECDSA. Is it in libavb? Some other big C library?\nIt\u0027s probably not worth the time and effort if only C code is calling EC{DSA,}*(), but some ergonomic rust wrappers would help with some of the unsafe blocks. If we can make Key, Group, and similar newtypes on non-null pointers with Drop impls and their generating functions return results, that seems like a safety win.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "1c525ccd4734d97e93b8d24b78a66bd6830db9b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
