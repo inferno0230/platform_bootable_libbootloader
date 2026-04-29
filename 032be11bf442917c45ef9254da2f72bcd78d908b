@@ -1,0 +1,137 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1252953_d0006b4b",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-29T17:21:08Z",
+      "side": 1,
+      "message": "This implementation should have been provided by `@gbl//libc:libc_deps_posix`. Please add the dependency to the test target to avoid duplicated implementations.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a942ea0f_9abf6c3c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libc/src/lib.rs",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325bbf53_ca109f11",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-29T17:21:08Z",
+      "side": 1,
+      "message": "What target does this imply? It seems to be the riscv ELF target, but it is supposed to use the same gbl_print provided by libefi/src/print.rs, instead of re-implementing.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0747661f_e042e88a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libc/src/print.rs",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "#[cfg(any(target_os \u003d \"uefi\", test, feature \u003d \"gbl_print_from_efi\"))]\n"
+            },
+            {
+              "path": "gbl/libc/src/print.rs",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "#[cfg(all(not(target_os \u003d \"uefi\"), not(test), not(feature \u003d \"gbl_print_from_efi\")))]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38edb63_ceeb8b7d",
+        "filename": "gbl/libefi/src/libc.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-29T17:21:08Z",
+      "side": 1,
+      "message": "Why is this needed? This will prevent the function from being available for riscv which builds ELF target.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9566447d_f8059b39",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libefi/src/libc.rs",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "//! The `gbl_print` implementation provided here relies on the EFI framework,\n//! so it\u0027s only available when targeting UEFI (e.g., not for RISC-V builds\n//! targeting ELF).\n"
+            }
+          ]
+        }
+      ],
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
