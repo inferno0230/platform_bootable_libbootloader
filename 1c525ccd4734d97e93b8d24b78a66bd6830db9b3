@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df43997e_a9329c32",
+        "filename": "gbl/libboringssl/BUILD",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:39:33Z",
+      "side": 1,
+      "message": "nit: can we give this a slightly more descriptive name (e.g. maybe `elliptic_curve_test`)? Though from the dependency chain it looks like maybe `sysdeps_test` might be more correct?",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ad29977d_10030e14",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libboringssl/BUILD",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    name \u003d \"sysdeps_test\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c525ccd4734d97e93b8d24b78a66bd6830db9b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e3a6053_da2e193d",
         "filename": "gbl/libboringssl/src/lib.rs",
         "patchSetId": 20
@@ -19,6 +60,76 @@
         "startChar": 0,
         "endLine": 86,
         "endChar": 30
+      },
+      "revId": "1c525ccd4734d97e93b8d24b78a66bd6830db9b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4659207_7df23794",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:39:33Z",
+      "side": 1,
+      "message": "Yeah it\u0027s called from the [OpenDice](https://android.googlesource.com/platform/external/open-dice/) C code for virtual machine DICE chain stuff, I don\u0027t think we ever intend to call this directly from Rust.\n\nHelpers might be useful if they make the tests more readable, but code clarity should be the priority since this is all just test fixtures, so if it adds more complexity than it solves it\u0027s not worth it.",
+      "parentUuid": "7e3a6053_da2e193d",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "1c525ccd4734d97e93b8d24b78a66bd6830db9b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44544817_89ca2be9",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:39:33Z",
+      "side": 1,
+      "message": "Can this function be defined in the `test` module?",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "1c525ccd4734d97e93b8d24b78a66bd6830db9b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463cf39f_9701167f",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 20
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-29T17:39:33Z",
+      "side": 1,
+      "message": "nit: line length",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 105
       },
       "revId": "1c525ccd4734d97e93b8d24b78a66bd6830db9b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
