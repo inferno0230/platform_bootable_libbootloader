@@ -74,6 +74,11 @@ impl Suffix {
         }
     }
 
+    /// Returns true if the suffix represents a slotless boot (dev only).
+    pub fn is_slotless(&self) -> bool {
+        cfg!(feature = "gbl_dev") && self.0 == '\0'
+    }
+
     /// Returns the slot name as char.
     pub fn as_char(&self) -> char {
         self.0
