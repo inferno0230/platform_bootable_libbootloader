@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+extern crate alloc;
+
 use super::{cstr_bytes_to_str, BootBuffer};
 use crate::{
     android_boot::{avf::BootInfo, build_pvmfw_data_region},
@@ -37,6 +39,11 @@ use zerocopy::{IntoBytes, Ref};
 /// Returns a slotted partition name.
 pub(crate) fn slotted_part(part: &str, slot: Slot) -> ArrayString<RAW_PARTITION_NAME_LEN> {
     let mut res = ArrayString::new_const();
+    #[cfg(feature = "gbl_dev")]
+    if slot.suffix.as_char() == '\0' {
+        write!(res, "{part}").unwrap();
+        return res;
+    }
     write!(res, "{part}_{}", slot.suffix.as_char()).unwrap();
     res
 }
@@ -297,8 +304,17 @@ fn get_verified_partition<'a, 'b>(
     verify_data: &'b SlotVerifyData,
 ) -> Result<&'b [u8], Error> {
     let slotted = slotted_part(part.name(), slot);
-    let part_res =
-        verify_data.partition_data().iter().find(|v| v.partition_name() == part.name_cstr());
+    let part_res = verify_data.partition_data().iter().find(|v| {
+        #[cfg(feature = "gbl_dev")]
+        if slot.suffix.as_char() == '\0' {
+            let part_a_str = alloc::format!("{}_a\0", part.name());
+            let part_a_cstr = core::ffi::CStr::from_bytes_with_nul(part_a_str.as_bytes()).unwrap();
+            if v.partition_name() == part_a_cstr {
+                return true;
+            }
+        }
+        v.partition_name() == part.name_cstr()
+    });
     match part_res {
         None if optional => {
             gbl_println!(ops, "{slotted:?} is not loaded by avb. Image is optional. Skipping.");

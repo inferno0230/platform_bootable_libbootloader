@@ -187,9 +187,10 @@ mod test {
             append_cmd_line, append_zbi_file, create_gbl_ops, create_storage,
             create_storage_legacy_names, normalize_zbi, read_test_data, TEST_CERT_PIK_VERSION,
             TEST_CERT_PSK_VERSION, TEST_KERNEL_RESERVED_MEMORY_SIZE, TEST_ROLLBACK_INDEX_LOCATION,
-            TEST_ROLLBACK_INDEX_VALUE, ZIRCON_A_ZBI_FILE, ZIRCON_SLOTLESS_ZBI_FILE,
+            TEST_ROLLBACK_INDEX_VALUE, VBMETA_SLOTLESS_FILE, ZIRCON_A_ZBI_FILE,
+            ZIRCON_SLOTLESS_ZBI_FILE,
         },
-        ops::test::FakeGblOps,
+        ops::test::{FakeGblOps, FakeGblOpsStorage},
     };
     use abr::{
         mark_slot_active, mark_slot_successful, mark_slot_unbootable, set_one_shot_bootloader,
@@ -709,7 +710,10 @@ mod test {
 
     #[test]
     fn test_zircon_load_verify_fixup_slotless() {
-        let storage = create_storage();
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"zircon", read_test_data(ZIRCON_SLOTLESS_ZBI_FILE));
+        storage.add_raw_device(c"vbmeta", read_test_data(VBMETA_SLOTLESS_FILE));
+        storage.add_raw_device(c"durable_boot", vec![0u8; 64 * 1024]);
         let mut ops = create_gbl_ops(&storage);
         let mut load_buffer = AlignedBuffer::new(256 * 1024, ZIRCON_KERNEL_ALIGNMENT);
         let (zbi_items, kernel) =

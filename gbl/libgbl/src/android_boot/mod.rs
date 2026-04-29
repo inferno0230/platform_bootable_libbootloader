@@ -14,6 +14,8 @@
 
 //! Android boot support.
 
+extern crate alloc;
+
 use crate::{
     constants::FDT_ALIGNMENT,
     device_tree::SelectedDtComponentsMetadata,
@@ -136,9 +138,16 @@ pub fn android_load_verify_fixup<'a, 'b>(
                 // TODO(b/337846185): Android partitions listed in vbmeta must be loaded or boot
                 // fails, so this size check should be removed. For now, it's kept to allow reusing
                 // the same vbmeta in unit tests without providing all partitions.
-                if partition.verification() == Verification::Required
-                    || ops.partition_size(&slotted_part(partition.name(), slot))?.is_some()
-                {
+                let mut exists = false;
+                #[cfg(feature = "gbl_dev")]
+                if slot.suffix.as_char() == '\0' {
+                    let part_a = alloc::format!("{}_a", partition.name());
+                    exists = ops.partition_size(&part_a)?.is_some();
+                }
+                if !exists {
+                    exists = ops.partition_size(&slotted_part(partition.name(), slot))?.is_some();
+                }
+                if partition.verification() == Verification::Required || exists {
                     partitions_to_verify.try_push(*partition)?
                 }
             }
@@ -202,8 +211,20 @@ pub fn android_load_verify_fixup<'a, 'b>(
     if !is_recovery {
         bootconfig_builder.add_item("androidboot.force_normal_boot", 1)?;
     }
-    bootconfig_builder
-        .add_item("androidboot.slot_suffix", format_args!("_{}", slot.suffix.as_char()))?;
+    let add_slot_suffix = {
+        #[cfg(feature = "gbl_dev")]
+        {
+            slot.suffix.as_char() != '\0'
+        }
+        #[cfg(not(feature = "gbl_dev"))]
+        {
+            true
+        }
+    };
+    if add_slot_suffix {
+        bootconfig_builder
+            .add_item("androidboot.slot_suffix", format_args!("_{}", slot.suffix.as_char()))?;
+    }
     // Placeholder value for now. Userspace can use this value to tell if device is booted with GBL.
     // TODO(yochiang): Generate useful value like version, build_incremental in the bootconfig.
     bootconfig_builder.add_item("androidboot.gbl.version", 0)?;
@@ -396,10 +417,10 @@ pub(crate) fn get_boot_slot<'a>(ops: &mut impl GblOps<'a>) -> Result<Slot> {
         Err(Error::Unsupported | Error::NotFound) => {
             gbl_println!(
                 ops,
-                "Slotting is not supported. Defaulting to 'a' slot. \
+                "Slotting is not supported. Defaulting to slotless. \
                 This is only supported on dev GBL"
             );
-            Ok(Slot { suffix: 'a'.try_into().unwrap(), ..Default::default() })
+            Ok(Slot { suffix: crate::slots::Suffix::slotless(), ..Default::default() })
         }
         Err(e) => {
             gbl_println!(ops, "Failed to get boot slot: {e}");
@@ -2342,10 +2363,10 @@ pub(crate) mod tests {
 
     #[test]
     #[cfg(feature = "gbl_dev")]
-    fn test_android_main_unsupported_slot_default_to_a() {
+    fn test_android_main_unsupported_slot_slotless() {
         let mut storage = FakeGblOpsStorage::default();
-        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
-        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
+        storage.add_raw_device(c"boot", read_test_data("boot_v2_a.img"));
+        storage.add_raw_device(c"vbmeta", read_test_data("vbmeta_v2_a.img"));
         storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
 
         let mut ops = default_test_gbl_ops(&storage);
@@ -2353,7 +2374,18 @@ pub(crate) mod tests {
         let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
         let load_buffer = (&mut load_buffer[..]).into();
         let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
-        checks_loaded_v2_slot_a_normal_mode(ramdisk, kernel)
+
+        let expected_bootconfig = ExpectedBootconfigBuilder::new()
+            .vbmeta_size(read_test_data("vbmeta_v2_a.img").len())
+            .digest(read_test_data_as_str("vbmeta_v2_a.digest.txt"))
+            .partition_digest("boot", read_test_data_as_str("vbmeta_v2_a.boot.digest.txt"))
+            .public_key_digest(TEST_PUBLIC_KEY_DIGEST)
+            .dtb_idx(0)
+            .dtb_source("boot")
+            .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)
+            .build();
+        check_ramdisk(ramdisk, &read_test_data("generic_ramdisk_a.img"), &expected_bootconfig);
+        assert_eq!(kernel, read_test_data("kernel_a.img"));
     }
 
     /// Helper for testing that fastboot mode is triggered.
@@ -2922,5 +2954,52 @@ pub(crate) mod tests {
             "\nActual USB output:\n{}",
             listener.dump_transport_out_queue()
         );
+    }
+
+    #[test]
+    fn test_get_boot_slot_slotless() {
+        let storage = FakeGblOpsStorage::default();
+        let mut ops = FakeGblOps::new(&storage);
+        ops.current_slot = Some(Err(Error::Unsupported));
+        ops.slot_count = Some(Ok(1));
+
+        cfg_if! {
+            if #[cfg(feature = "gbl_dev")] {
+                let res = get_boot_slot(&mut ops);
+                assert!(res.is_ok());
+                let slot = res.unwrap();
+                assert_eq!(slot.suffix.as_char(), '\0');
+            } else {
+                let res = get_boot_slot(&mut ops);
+                assert!(res.is_err());
+            }
+        }
+    }
+
+    #[test]
+    #[cfg(feature = "gbl_dev")]
+    fn test_android_main_unsupported_slot_fallback_to_a() {
+        let mut storage = FakeGblOpsStorage::default();
+        storage.add_raw_device(c"boot_a", read_test_data("boot_v2_a.img"));
+        storage.add_raw_device(c"vbmeta_a", read_test_data("vbmeta_v2_a.img"));
+        storage.add_raw_device(c"misc", vec![0u8; 4 * 1024 * 1024]);
+
+        let mut ops = default_test_gbl_ops(&storage);
+        ops.current_slot = Some(Err(Error::Unsupported));
+        let mut load_buffer = vec![0u8; 8 * 1024 * 1024];
+        let load_buffer = (&mut load_buffer[..]).into();
+        let (ramdisk, _, kernel, _) = android_main(&mut ops, load_buffer, |_| {}).unwrap();
+
+        let expected_bootconfig = ExpectedBootconfigBuilder::new()
+            .vbmeta_size(read_test_data("vbmeta_v2_a.img").len())
+            .digest(read_test_data_as_str("vbmeta_v2_a.digest.txt"))
+            .partition_digest("boot", read_test_data_as_str("vbmeta_v2_a.boot.digest.txt"))
+            .public_key_digest(TEST_PUBLIC_KEY_DIGEST)
+            .dtb_idx(0)
+            .dtb_source("boot")
+            .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)
+            .build();
+        check_ramdisk(ramdisk, &read_test_data("generic_ramdisk_a.img"), &expected_bootconfig);
+        assert_eq!(kernel, read_test_data("kernel_a.img"));
     }
 }
