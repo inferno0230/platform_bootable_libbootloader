@@ -70,6 +70,24 @@
       "parentUuid": "e07311bc_4b0298b5",
       "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768d9b9e_1c60b419",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-04-29T18:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a7c13f5_31d220dd",
+      "revId": "6b4cec995a98a154aef02f3f700e319cbbe34fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
