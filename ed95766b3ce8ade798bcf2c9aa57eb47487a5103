@@ -120,6 +120,24 @@
       "parentUuid": "b5a4aa9e_81a0dc68",
       "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e4c333_58734550",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-30T15:39:04Z",
+      "side": 1,
+      "message": "Ah yeah, misscopied it. I meant `get_boot_slot`.",
+      "parentUuid": "46ba6ec4_6de57b35",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
