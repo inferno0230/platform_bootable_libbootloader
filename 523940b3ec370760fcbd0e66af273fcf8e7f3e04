@@ -16,6 +16,51 @@
       "message": "Thanks!",
       "revId": "523940b3ec370760fcbd0e66af273fcf8e7f3e04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84772cb7_ebbf1c7e",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-30T13:50:52Z",
+      "side": 1,
+      "message": "you can use `const_assert_eq!` for this type of assertion https://docs.rs/static_assertions/latest/static_assertions/index.html",
+      "fixSuggestions": [
+        {
+          "fixId": "275d4b46_b221f3b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "use static_assertions::const_assert_eq;\n"
+            },
+            {
+              "path": "gbl/libstorage/src/gpt.rs",
+              "range": {
+                "startLine": 404,
+                "startChar": 0,
+                "endLine": 409,
+                "endChar": 0
+              },
+              "replacement": "// to use GPT_ENTRY_SIZE instead of size_of::\u003cGptEntry\u003e()\nconst GPT_ENTRY_SIZE: usize \u003d size_of::\u003cGptEntry\u003e();\nconst_assert_eq!(GPT_ENTRY_SIZE, 128);\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "523940b3ec370760fcbd0e66af273fcf8e7f3e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
