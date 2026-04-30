@@ -87,6 +87,30 @@
       },
       "revId": "1a754db00f353882ac5b0535966f1e9733699fc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3437fe64_7bc2569b",
+        "filename": "gbl/toolchain/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T00:51:18Z",
+      "side": 1,
+      "message": "Here are the numbers I\u0027ve collected\n```\n+----------------------+-------+--------+---------+\n|         File         | Orig  | w BSsl | w flags |\n+----------------------+-------+--------+---------+\n| gbl_aarch64_dev.efi  |   1.6 |    2.4 |     1.6 |\n| gbl_aarch64_dev.pdb  |    26 |     27 |      26 |\n| gbl_aarch64.efi      |   1.6 |    2.4 |     1.6 |\n| gbl_aarch64_prod.efi |   1.3 |    2.1 |     1.2 |\n| gbl_aarch64_prod.pdb |    22 |     22 |      22 |\n| gbl_riscv64_dev.efi  |   1.9 |    2.6 |     1.9 |\n| gbl_riscv64.efi      |   1.9 |    2.6 |     1.9 |\n| gbl_riscv64_prod.efi |   1.4 |    2.1 |     1.3 |\n| gbl_x86_64_dev.efi   |   1.8 |    2.6 |     1.8 |\n| gbl_x86_64_dev.pdb   |    27 |     27 |      27 |\n| gbl_x86_64.efi       |   1.8 |    2.6 |     1.8 |\n| gbl_x86_64_prod.efi  |   1.4 |    2.2 |     1.3 |\n| gbl_x86_64_prod.pdb  |    22 |     22 |      22 |\n+----------------------+-------+--------+---------+\n```",
+      "parentUuid": "2ee9d29c_a7c28c0b",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 22
+      },
+      "revId": "1a754db00f353882ac5b0535966f1e9733699fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
