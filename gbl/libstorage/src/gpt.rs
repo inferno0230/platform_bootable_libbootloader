@@ -1027,6 +1027,7 @@ impl<D: Debug, G: Debug> Debug for GptBuilder<D, G> {
         write!(f, "GptBuilder {{ disk: {:?}, gpt: {:?} }}", self.disk, self.gpt)
     }
 }
+
 // Generic parameters:
 //
 // * T: The type that implement BlockIo.
