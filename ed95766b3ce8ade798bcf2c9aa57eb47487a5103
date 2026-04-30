@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c512554a_d4722aea",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-30T14:34:43Z",
+      "side": 1,
+      "message": "Do we need it? We try to avoid using alloc and I cannot see it\u0027s really needed here.",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "816116ff_a23935be",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 11
@@ -32,6 +49,23 @@
           ]
         }
       ],
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a4aa9e_81a0dc68",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-30T14:34:43Z",
+      "side": 1,
+      "message": "I don\u0027t think mocking the suffix only via the \"special\" value is a good approach. Yes, doing so help to ensure this change is less invasive, but actually it doesn\u0027t really help with that since Android logic needs to go through `is_slotless` to adopt anyways. Also looking at `Slot` structure below, I don\u0027t think having a priority/rank/bootability available for slotless boot is conceptually reasonable (we know for sure this data is fake and cannot be used).\n\nMy proposal is we don\u0027t add this workaround here and instead make `get_current_slot` to return `Result\u003cOption\u003cSlot\u003e\u003e` and use this type through-out the Android boot. Once I did so in my local tree it\u0027s actually highlighted the proper edge cases that we need to think about (e.g rollback protection, `fastboot boot` handling, etc).",
       "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
