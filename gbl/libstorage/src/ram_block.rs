@@ -16,7 +16,10 @@
 
 use crate::{is_aligned, is_buffer_aligned, BlockInfo, BlockIo};
 use bytes::buf::UninitSlice;
-use core::ops::DerefMut;
+use core::{
+    cell::{Ref, RefCell, RefMut},
+    ops::DerefMut,
+};
 use gbl_async::yield_now;
 use liberror::Error;
 use safemath::SafeNum;
@@ -34,17 +37,20 @@ pub struct RamBlockIo<T> {
     /// The storage access alignment in bytes.
     pub alignment: u64,
     /// The backing storage data.
-    pub storage: T,
+    /// Stored as a RefCell so that BlockIo methods can mutate and take &self receivers.
+    pub storage: RefCell<T>,
     /// The number of successful write calls.
     pub num_writes: usize,
     /// The number of successful read calls.
     pub num_reads: usize,
     /// Injected error to be returned by the next read/write/erase IO.
-    pub error: Option<Error>,
+    /// This is a RefCell because BlockIo methods take &self
+    /// but need to call `Option::take` on the error as well.
+    pub error: RefCell<Option<Error>>,
     /// Number of additional times to yield before performing I/O.
     ///
-    /// This is private because tests should not depend on the exact number of yields. See
-    /// [set_blocking] for more info.
+    /// This is private because tests should not depend on the exact number of yields.
+    /// See [set_blocking] for more info.
     yields: usize,
 }
 
@@ -60,7 +66,15 @@ impl<T: DerefMut<Target = [u8]>> RamBlockIo<T> {
             storage.len(),
             block_size
         );
-        Self { block_size, alignment, storage, num_writes: 0, num_reads: 0, error: None, yields: 0 }
+        Self {
+            block_size,
+            alignment,
+            storage: storage.into(),
+            num_writes: 0,
+            num_reads: 0,
+            error: None.into(),
+            yields: 0,
+        }
     }
 
     /// Configures the blocking behavior.
@@ -84,13 +98,18 @@ impl<T: DerefMut<Target = [u8]>> RamBlockIo<T> {
     }
 
     /// Gets the underlying ramdisk storage.
-    pub fn storage(&mut self) -> &mut [u8] {
-        &mut self.storage[..]
+    pub fn storage(&self) -> Ref<'_, [u8]> {
+        Ref::map(self.storage.borrow(), |s| s.deref())
+    }
+
+    /// Gets the underlying ramdisk storage mutably.
+    pub fn storage_mut(&self) -> RefMut<'_, [u8]> {
+        RefMut::map(self.storage.borrow_mut(), |s| s.deref_mut())
     }
 
     /// Helper for checking custom injected errors
-    fn check_custom_error(&mut self) -> Result<(), Error> {
-        match self.error.take() {
+    fn check_custom_error(&self) -> Result<(), Error> {
+        match self.error.borrow_mut().take() {
             Some(e) => Err(e),
             _ => Ok(()),
         }
@@ -99,7 +118,7 @@ impl<T: DerefMut<Target = [u8]>> RamBlockIo<T> {
     /// Checks injected error, simulates async waiting, checks read/write parameters and returns the
     /// offset in number of bytes.
     async fn checks<'a>(
-        &mut self,
+        &self,
         blk_offset: u64,
         buf: impl Into<&'a mut UninitSlice>,
     ) -> Result<usize, Error> {
@@ -121,28 +140,29 @@ unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
         BlockInfo {
             block_size: self.block_size,
             erase_blocks_num: 2,
-            num_blocks: u64::try_from(self.storage.len()).unwrap() / self.block_size,
+            num_blocks: u64::try_from(self.storage.borrow().len()).unwrap() / self.block_size,
             alignment: self.alignment,
         }
     }
 
     async fn read_blocks<'a>(
-        &mut self,
+        &self,
         blk_offset: u64,
         out: impl Into<&'a mut UninitSlice>,
     ) -> Result<(), Error> {
         let out = out.into();
         let offset = self.checks(blk_offset, &mut *out).await?;
         let out_len = out.len();
-        Ok(out.copy_from_slice(&self.storage[offset..][..out_len]))
+
+        Ok(out.copy_from_slice(&self.storage.borrow()[offset..][..out_len]))
     }
 
-    async fn write_blocks(&mut self, blk_offset: u64, data: &mut [u8]) -> Result<(), Error> {
+    async fn write_blocks(&self, blk_offset: u64, data: &mut [u8]) -> Result<(), Error> {
         let offset = self.checks(blk_offset, &mut *data).await?;
-        Ok(self.storage[offset..][..data.len()].copy_from_slice(data))
+        Ok(self.storage.borrow_mut()[offset..][..data.len()].copy_from_slice(data))
     }
 
-    async fn erase_blocks(&mut self, blk_offset: u64, num_blks: u64) -> Result<(), Error> {
+    async fn erase_blocks(&self, blk_offset: u64, num_blks: u64) -> Result<(), Error> {
         for _ in 0..self.yields {
             yield_now().await;
         }
@@ -150,7 +170,8 @@ unsafe impl<T: DerefMut<Target = [u8]>> BlockIo for RamBlockIo<T> {
         let blk_sz = self.info().erase_block_size().unwrap();
         let off = (SafeNum::from(blk_offset) * blk_sz).try_into().unwrap();
         let sz = (SafeNum::from(num_blks) * blk_sz).try_into().unwrap();
+
         // Erases by flipping the bits.
-        Ok(self.storage[off..][..sz].iter_mut().for_each(|v| *v = !*v))
+        Ok(self.storage.borrow_mut()[off..][..sz].iter_mut().for_each(|v| *v = !*v))
     }
 }
