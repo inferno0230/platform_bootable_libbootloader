@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f122b39_5ea812ef",
+        "filename": "gbl/tools/gpt_gen/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-30T20:07:24Z",
+      "side": 1,
+      "message": "optional: a `match` statement might be a little cleaner here, AI suggestion below looks pretty good",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0fca66e3_43ec067a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/tools/gpt_gen/src/main.rs",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 0
+              },
+              "replacement": "    let (value_str, multiplier) \u003d match size_str.chars().last() {\n        Some(\u0027k\u0027) \u003d\u003e (\u0026size_str[..size_str.len() - 1], 1024),\n        Some(\u0027m\u0027) \u003d\u003e (\u0026size_str[..size_str.len() - 1], 1024 * 1024),\n        _ \u003d\u003e (size_str.as_str(), 1),\n    };\n    let val \u003d value_str.parse::\u003cu64\u003e().map_err(|e| e.to_string())?;\n    Ok(val * multiplier)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fb7a8a17553e174dc7c2cf00228a672f039a9fc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
