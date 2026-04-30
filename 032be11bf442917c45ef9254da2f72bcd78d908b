@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca00e29d_2ec29687",
+        "filename": "gbl/libboringssl/BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b682b69e_b5136433",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c2482ab_5adc2b22",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "Did it not end up working to use boringssl build targets directly? One of the really nice things about patchset 12 was that this file was deleted entirely, it seems like we\u0027re continuing on here with the anti-pattern of reaching into boringssl source ourselves.",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f423fb_7792c497",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "I thought it was working. But it was only because I had leftover file in local build that wasn\u0027t removed from build dir. When I got clean build it failed.\nI agree it is not great. The difference is that we build everything now. But there are no baremetal targets in `boringssl`. And according to the documentation it is by design.",
+      "parentUuid": "0c2482ab_5adc2b22",
       "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7daf1f_186b1eba",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91532f54_574efcd2",
+      "range": {
+        "startLine": 27,
+        "startChar": 36,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba43f50_1743a3fc",
@@ -81,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6763685_d1e13cf4",
+        "filename": "gbl/libboringssl/include/openssl/dtls1.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba43f50_1743a3fc",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b4ebe44_b1749bb1",
@@ -94,6 +178,24 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "Even tiny files like this need the copyright header :)",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f05b904_3c9c1b10",
+        "filename": "gbl/libboringssl/src/bssl_sys.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4ebe44_b1749bb1",
       "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36d5b97_5bc6b9bd",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3017bd8b_32edece4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0401e060_dbe7cbef",
@@ -134,6 +260,24 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "I\u0027m not 100% sure on policy here, but I think even for an empty file I would include the copyright header",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f5b4b7_3303a5c0",
+        "filename": "gbl/libc/include/fcntl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0401e060_dbe7cbef",
       "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -155,6 +299,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afdb4d1_11401872",
+        "filename": "gbl/libc/include/unistd.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305b54e4_84c259a6",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aadbe2db_714eade1",
@@ -168,6 +330,30 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "optional: since we have to do this conversion a bunch, I would just redefine it (or rename to something like `base_bytes` if you prefer):\n\n```\nlet base \u003d base as *const u8;\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 66,
+        "endLine": 42,
+        "endChar": 83
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249662e0_ac6bc547",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aadbe2db_714eade1",
       "range": {
         "startLine": 42,
         "startChar": 66,
@@ -201,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cf553c_845fcc2a",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aaeffab_7c95dddd",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57fc8d48_73ab1ecd",
@@ -214,6 +424,30 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "optional: in this case I would rename the variable to `result` or something, since it\u0027s not a shadowing of the same value into a new type but is a totally different variable.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97145ce_39e33033",
+        "filename": "gbl/libc/src/bsearch.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fc8d48_73ab1ecd",
       "range": {
         "startLine": 55,
         "startChar": 12,
@@ -265,6 +499,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3752c366_0a1d1911",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1252953_d0006b4b",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb0534d_749f978c",
@@ -278,6 +536,30 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "nit: line length",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 108
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40cf5e1a_a57d65c1",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb0534d_749f978c",
       "range": {
         "startLine": 181,
         "startChar": 0,
@@ -311,6 +593,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15257f4c_ca94e238",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ff9688_424878cd",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 40
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf07650_4c955020",
@@ -334,6 +640,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1689355_7c4e6217",
+        "filename": "gbl/libc/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf07650_4c955020",
+      "range": {
+        "startLine": 271,
+        "startChar": 18,
+        "endLine": 271,
+        "endChar": 24
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76d6a6a6_7b80be3e",
@@ -347,6 +677,30 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "Do we need `unsafe` here? It seems like there must be a way to do without it since the function is actual safe Rust in both cases?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f640d3e_c3295051",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "It seems to Rust requirement. All functions that are extern, and appear on linking stage are unsafe. I guess compiler can\u0027t know if implementation safe or not if it doesn\u0027t see sources.\n\nBut I\u0027ve reverted to existing `gbl_print` and it is not needed now.",
+      "parentUuid": "76d6a6a6_7b80be3e",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -408,6 +762,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f12c79_4edddf74",
+        "filename": "gbl/libc/src/print.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "this was removed. reverted to existing `gbl_print` implementation.",
+      "parentUuid": "325bbf53_ca109f11",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61d481ba_e53d9add",
@@ -431,6 +809,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec64b70_3420d0da",
+        "filename": "gbl/libc/src/stdlib.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d481ba_e53d9add",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "335a1e76_c1f26c34",
@@ -444,6 +846,30 @@
       "writtenOn": "2026-04-29T17:24:32Z",
       "side": 1,
       "message": "Do we need both these qualifiers?\n\nIn general for this patch, what\u0027s the different between asserting test/non-test vs linux/uefi OS? It seems like so far we\u0027ve just been using test/non-test as the selector under the assumption that test \u003d\u003d host (linux) and non-test \u003d\u003d device (UEFI)",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea670da_4fb122df",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "There are some other switches with linux target in BUILDs. This specifically seems to help with `undefined EFI_GLOBAL_ALLOCATOR`. But I\u0027ll take a look if it is necessary.",
+      "parentUuid": "335a1e76_c1f26c34",
       "range": {
         "startLine": 97,
         "startChar": 21,
@@ -491,6 +917,30 @@
           ]
         }
       ],
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02be6be6_9d3f90e4",
+        "filename": "gbl/libefi/src/libc.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-04-30T08:10:47Z",
+      "side": 1,
+      "message": "removed the `cfg` and revert gbl_print to original dependencies. Not sure why this was added.",
+      "parentUuid": "f38edb63_ceeb8b7d",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 26
+      },
       "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
