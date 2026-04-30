@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816116ff_a23935be",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-04-30T14:16:51Z",
+      "side": 1,
+      "message": "I don\u0027t think this test would do what you want, because `default_test_gbl_ops` default to boot slot \u0027a\u0027. You need to explicitly disable slotting with `ops.current_slot \u003d None`",
+      "fixSuggestions": [
+        {
+          "fixId": "8321076d_9bf9499b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        ops.current_slot \u003d None;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
