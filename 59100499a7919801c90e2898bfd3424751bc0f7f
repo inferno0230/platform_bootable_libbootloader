@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cef116_c93eccb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2026-04-30T09:24:12Z",
+      "side": 1,
+      "message": "Unsafe Rust LGTM. Test only.",
+      "revId": "59100499a7919801c90e2898bfd3424751bc0f7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8438c0d6_c44e298b",
+        "filename": "gbl/libboringssl/src/lib.rs",
+        "patchSetId": 21
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1892347
+      },
+      "writtenOn": "2026-04-30T09:24:12Z",
+      "side": 1,
+      "message": "I know this is just a test, but you won\u0027t call these if any of the asserts fail. You need wrapper types with Drop for that to happen.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3467d496_49df4c58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "/// Wrapper for `EC_GROUP` to ensure `EC_GROUP_free` is called.\nstruct EcGroup(*mut c_void);\n\nimpl Drop for EcGroup {\n    fn drop(\u0026mut self) {\n        // SAFETY: The pointer is valid or null, obtained from BoringSSL.\n        unsafe { EC_GROUP_free(self.0) };\n    }\n}\n\n/// Wrapper for `EC_KEY` to ensure `EC_KEY_free` is called.\nstruct EcKey(*mut c_void);\n\nimpl Drop for EcKey {\n    fn drop(\u0026mut self) {\n        // SAFETY: The pointer is valid or null, obtained from BoringSSL.\n        unsafe { EC_KEY_free(self.0) };\n    }\n}\n\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "    let group \u003d unsafe { bssl_sys::EC_group_p256() };\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    let group \u003d EcGroup(group as *mut c_void);\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    let key \u003d EcKey(key);\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    assert_eq!(unsafe { EC_KEY_set_group(key.0, group.0) }, 1);\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 103,
+                "startChar": 0,
+                "endLine": 104,
+                "endChar": 0
+              },
+              "replacement": "    assert_eq!(unsafe { EC_KEY_generate_key(key.0) }, 1);\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: digest, sig, siglen, key.0 are valid pointers to structures created earlier.\n        unsafe {\n            ECDSA_sign(0, digest.as_ptr(), digest.len(), sig.as_mut_ptr(), \u0026mut siglen, key.0)\n        },\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 117,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: digest, sig, key.0 are valid pointers to structures created earlier.\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "            ECDSA_verify(0, digest.as_ptr(), digest.len(), sig.as_ptr(), siglen as usize, key.0)\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": "        // SAFETY: digest, sig_p1363, siglen_p1363, key.0 are valid pointers to structures created earlier.\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 135,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 0
+              },
+              "replacement": "                key.0,\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "            // SAFETY: digest, sig_p1363, key.0 are valid pointers to structures created earlier.\n            ECDSA_verify_p1363(\n                digest.as_ptr(),\n                digest.len(),\n                sig_p1363.as_ptr(),\n                siglen_p1363,\n                key.0\n            )\n"
+            },
+            {
+              "path": "gbl/libboringssl/src/lib.rs",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "59100499a7919801c90e2898bfd3424751bc0f7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
