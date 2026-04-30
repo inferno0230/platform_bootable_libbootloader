@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1fc48f0_840f4c49",
+        "filename": "gbl/libboringssl/BUILD.boringssl.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-04-30T16:47:25Z",
+      "side": 1,
+      "message": "Ah bummer :( Alright well I guess this is kind of the best we can do for now, better than hardcoding a list of random source files like before anyway",
+      "parentUuid": "67f423fb_7792c497",
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91532f54_574efcd2",
