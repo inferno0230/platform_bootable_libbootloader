@@ -33,4 +33,5 @@ genrule(
             --bios $(location @vmm//:qemu/x86_64-linux-gnu/usr/share/qemu/edk2-aarch64-code.fd) \
             --log_output $@
     """,
+    tools = ["@gbl//tools/gpt_gen"],
 )
