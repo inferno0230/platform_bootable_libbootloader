@@ -40,6 +40,30 @@
       ],
       "revId": "fb7a8a17553e174dc7c2cf00228a672f039a9fc9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de84e726_4d3f7356",
+        "filename": "gbl/tools/gpt_gen/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-04-30T20:20:43Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4f122b39_5ea812ef",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "fb7a8a17553e174dc7c2cf00228a672f039a9fc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
