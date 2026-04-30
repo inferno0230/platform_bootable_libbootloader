@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "194c680a_a4126c56",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-30T14:36:30Z",
+      "side": 1,
+      "message": "```\n/// Helper for checking V2 image loaded in slotless and normal mode.\n#[cfg(feature \u003d \"gbl_dev\")]\npub(crate) fn checks_loaded_v2_slotless_normal_mode(ramdisk: \u0026[u8], kernel: \u0026[u8]) {\n    let expected_bootconfig \u003d ExpectedBootconfigBuilder::new()\n        .vbmeta_size(read_test_data(\"vbmeta_v2_a.img\").len())\n        .digest(read_test_data_as_str(\"vbmeta_v2_a.digest.txt\"))\n        .partition_digest(\"boot\", read_test_data_as_str(\"vbmeta_v2_a.boot.digest.txt\"))\n        .public_key_digest(TEST_PUBLIC_KEY_DIGEST)\n        .dtb_idx(0)\n        .dtb_source(\"boot\")\n        .extra(FakeGblOps::GBL_TEST_BOOTCONFIG)\n        .build();\n    check_ramdisk(ramdisk, \u0026read_test_data(\"generic_ramdisk_a.img\"), \u0026expected_bootconfig);\n    assert_eq!(kernel, read_test_data(\"kernel_a.img\"));\n}\n```",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e58267_99e44300",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-04-30T14:36:30Z",
+      "side": 1,
+      "message": "```\n#[cfg(feature \u003d \"gbl_dev\")]\n#[test]\nfn test_get_boot_slot_slotless() {\n    let mut storage \u003d FakeGblOpsStorage::default();\n    storage.add_raw_device(c\"boot\", read_test_data(\"boot_v2_a.img\"));\n    storage.add_raw_device(c\"vbmeta\", read_test_data(\"vbmeta_v2_a.img\"));\n    storage.add_raw_device(c\"misc\", vec![0u8; 4 * 1024 * 1024]);\n\n    let mut ops \u003d default_test_gbl_ops(\u0026storage);\n    ops.current_slot \u003d Some(Err(liberror::Error::Unsupported));\n    ops.slot_count \u003d Some(Err(liberror::Error::Unsupported));\n    let mut load_buffer \u003d vec![0u8; 8 * 1024 * 1024];\n    let load_buffer \u003d (\u0026mut load_buffer[..]).into();\n\n    let (ramdisk, _, kernel, _) \u003d android_main(\u0026mut ops, load_buffer, |_| {}).unwrap();\n    checks_loaded_v2_slotless_normal_mode(ramdisk, kernel);\n}\n```\n\nWe don\u0027t need separate slotless images. Can re-use `_a` images. Vbmeta itself is slot-agnostic.",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "816116ff_a23935be",
         "filename": "gbl/libgbl/src/android_boot/mod.rs",
         "patchSetId": 11
