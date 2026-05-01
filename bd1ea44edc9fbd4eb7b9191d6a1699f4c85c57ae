@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fa614c_72efb6c3",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "Do not need this slotless branch.",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ce3b42_2f42c648",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "Add slotless case?",
+      "fixSuggestions": [
+        {
+          "fixId": "176aa829_3cfff25a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        assert_eq!(slotted_part(\"boot\", None).as_ref(), \"boot\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f56e21e_4e1f1dc1",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "Check for slot being `Some(s)` is enough here.",
+      "fixSuggestions": [
+        {
+          "fixId": "3cda4d81_0ee641d5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 205,
+                "startChar": 0,
+                "endLine": 206,
+                "endChar": 0
+              },
+              "replacement": "    if let Some(s) \u003d slot {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10db6044_f64934ec",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "Let\u0027s also add `#[cfg(not(feature \u003d \"gbl_dev\"))]` type of test to verify we cannot use slotless flow on prod GBL.",
+      "fixSuggestions": [
+        {
+          "fixId": "a026ae29_5bcdfd9d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/mod.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\n    #[cfg(not(feature \u003d \"gbl_dev\"))]\n    #[test]\n    fn test_get_boot_slot_slotless_fails_on_prod() {\n        let mut storage \u003d FakeGblOpsStorage::default();\n        storage.add_raw_device(c\"boot\", read_test_data(\"boot_v2_a.img\"));\n        storage.add_raw_device(c\"vbmeta\", read_test_data(\"vbmeta_v2_a.img\"));\n        storage.add_raw_device(c\"misc\", vec![0u8; 4 * 1024 * 1024]);\n\n        let mut ops \u003d default_test_gbl_ops(\u0026storage);\n        ops.current_slot \u003d Some(Err(liberror::Error::Unsupported));\n        ops.slot_count \u003d Some(Err(liberror::Error::Unsupported));\n        let mut load_buffer \u003d vec![0u8; 8 * 1024 * 1024];\n        let load_buffer \u003d (\u0026mut load_buffer[..]).into();\n\n        let res \u003d android_main(\u0026mut ops, load_buffer, |_| {});\n        assert_eq!(res, Err(Error::NotFound.into()));\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8918c167_66c78398",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "Let\u0027s follow the same as `avb_fake_verify_slot`, so use `map`/`transpose`.",
+      "fixSuggestions": [
+        {
+          "fixId": "3a1fe002_3fdea4ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "    let slot_index \u003d slot\n        .map(|s| {\n"
+            },
+            {
+              "path": "gbl/libgbl/src/android_boot/vboot.rs",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 119,
+                "endChar": 0
+              },
+              "replacement": "                .map_err(|_| Error::InvalidInput)\n        })\n        .transpose()?;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0fcf27_920e5899",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "nit: This logic highly overlap with `libgbl/android_boot/load.rs::slotted_part` function. Do you think we can move `slotted_part` into `libgbl/slot.rs` and re-use it here as well?",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7ff2eb_9f9e9dac",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T19:28:19Z",
+      "side": 1,
+      "message": "Do not need this? Slot itself being `None` is the way to recognize slotless situation.",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
