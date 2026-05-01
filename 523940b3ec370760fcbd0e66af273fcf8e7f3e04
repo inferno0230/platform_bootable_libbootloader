@@ -61,6 +61,24 @@
       ],
       "revId": "523940b3ec370760fcbd0e66af273fcf8e7f3e04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68302cde_95ad0e09",
+        "filename": "gbl/libstorage/src/gpt.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-01T19:57:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84772cb7_ebbf1c7e",
+      "revId": "523940b3ec370760fcbd0e66af273fcf8e7f3e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
