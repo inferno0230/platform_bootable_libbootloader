@@ -34,6 +34,24 @@
       ],
       "revId": "973d502848dc072ebb4cd9a98c2e9d039c3ab3a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732e8681_99fbfb0e",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-01T15:26:15Z",
+      "side": 1,
+      "message": "Yup - I left it in again due to antigravity. I\u0027ll apply a cleanup rule to eliminate extraneous code before push.",
+      "parentUuid": "dce76b32_7a91c917",
+      "revId": "973d502848dc072ebb4cd9a98c2e9d039c3ab3a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
