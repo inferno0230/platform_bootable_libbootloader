@@ -924,6 +924,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22685ad0_5002f494",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-01T16:34:06Z",
+      "side": 1,
+      "message": "For this case I think the common approach is to move `getentropy` into a separate sysdeps library and provide a efi and posix variant of it. Test selects the posix dependency while device select the efi one. This way you have it for both device and unittest.",
+      "parentUuid": "c0b7a106_ac7fba0e",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f38edb63_ceeb8b7d",
         "filename": "gbl/libefi/src/libc.rs",
         "patchSetId": 25
