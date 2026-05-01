@@ -900,6 +900,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0b7a106_ac7fba0e",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 25
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 2029650
+      },
+      "writtenOn": "2026-05-01T01:22:49Z",
+      "side": 1,
+      "message": "It is necessary. `mock_tests` depend on `libefi` and even though it is test, dependency is build non-test. And `with_global_efi_entry()` has dependency on allocator for non-test. So this seems to be the easiest way to resolve the issue.",
+      "parentUuid": "8ea670da_4fb122df",
+      "range": {
+        "startLine": 97,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 45
+      },
+      "revId": "032be11bf442917c45ef9254da2f72bcd78d908b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f38edb63_ceeb8b7d",
         "filename": "gbl/libefi/src/libc.rs",
         "patchSetId": 25
