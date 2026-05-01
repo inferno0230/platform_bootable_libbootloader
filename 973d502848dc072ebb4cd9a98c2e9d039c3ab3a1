@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce76b32_7a91c917",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-01T15:24:42Z",
+      "side": 1,
+      "message": "Remove?",
+      "fixSuggestions": [
+        {
+          "fixId": "c34fb33c_83e3b186",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/slots.rs",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "973d502848dc072ebb4cd9a98c2e9d039c3ab3a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
