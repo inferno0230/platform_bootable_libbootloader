@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7131ace_239a43fe",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-01T20:04:16Z",
+      "side": 1,
+      "message": "The concerned firmware has not implemented GBL_EFI_BOOT_MEMORY_PROTOCOL. The memory allocated through the fallback heap allocator was not part of UEFI memory map. Hence during exit_boot_services `remains` got unmapped and was not valid when we jumped to kernel.\n\nI had uploaded a CL in this stack to use UEFI page allocator if GBL_EFI_BOOT_MEMORY_PROTOCOL is not available - https://android-review.git.corp.google.com/c/platform/bootable/libbootloader/+/4051939. With that, I am able to use `remains` now.",
+      "parentUuid": "c36b9e87_c474c508",
+      "range": {
+        "startLine": 88,
+        "startChar": 41,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0baad81_b86513fe",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-04-29T21:04:48Z",
       "side": 1,
       "message": "Add SAFETY doc here - even though we\u0027re already in an unsafe block, the existing description doesn\u0027t explain why this call is safe.",
+      "range": {
+        "startLine": 91,
+        "startChar": 44,
+        "endLine": 91,
+        "endChar": 62
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6597a9fd_729892d4",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-01T20:04:16Z",
+      "side": 1,
+      "message": "Acknowledged. Now that we are using `remains`, this is not needed anymore.",
+      "parentUuid": "d0baad81_b86513fe",
       "range": {
         "startLine": 91,
         "startChar": 44,
@@ -88,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3c2f4a_8a4b528b",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-01T20:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636698b1_d1e3dc1d",
+      "range": {
+        "startLine": 96,
+        "startChar": 68,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f32d9938_186b7bdf",
@@ -111,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a84e8a2_d8a64697",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-01T20:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32d9938_186b7bdf",
+      "range": {
+        "startLine": 104,
+        "startChar": 81,
+        "endLine": 104,
+        "endChar": 83
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b24bd8_3a47e57a",
@@ -124,6 +220,30 @@
       "writtenOn": "2026-04-29T21:04:48Z",
       "side": 1,
       "message": "nit: it doesn\u0027t matter too much here, but let\u0027s avoid naming our variable the same as a type when possible since it can be confusing",
+      "range": {
+        "startLine": 166,
+        "startChar": 35,
+        "endLine": 166,
+        "endChar": 53
+      },
+      "revId": "867528fabb253e73936a8542b865b5d112869613",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69385ed_87c38556",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-01T20:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b24bd8_3a47e57a",
       "range": {
         "startLine": 166,
         "startChar": 35,
