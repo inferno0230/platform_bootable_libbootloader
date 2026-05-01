@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b220e3_6aaef5f8",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-01T14:46:54Z",
+      "side": 1,
+      "message": "It was extraneous from a previous iteration! Thanks for catching.",
+      "parentUuid": "c512554a_d4722aea",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194c680a_a4126c56",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad4252b_0474b54c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 2137,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-01T14:46:54Z",
+      "side": 1,
+      "message": "Thanks for helping me fix this up!",
+      "parentUuid": "194c680a_a4126c56",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e58267_99e44300",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-04-30T14:36:30Z",
       "side": 1,
       "message": "```\n#[cfg(feature \u003d \"gbl_dev\")]\n#[test]\nfn test_get_boot_slot_slotless() {\n    let mut storage \u003d FakeGblOpsStorage::default();\n    storage.add_raw_device(c\"boot\", read_test_data(\"boot_v2_a.img\"));\n    storage.add_raw_device(c\"vbmeta\", read_test_data(\"vbmeta_v2_a.img\"));\n    storage.add_raw_device(c\"misc\", vec![0u8; 4 * 1024 * 1024]);\n\n    let mut ops \u003d default_test_gbl_ops(\u0026storage);\n    ops.current_slot \u003d Some(Err(liberror::Error::Unsupported));\n    ops.slot_count \u003d Some(Err(liberror::Error::Unsupported));\n    let mut load_buffer \u003d vec![0u8; 8 * 1024 * 1024];\n    let load_buffer \u003d (\u0026mut load_buffer[..]).into();\n\n    let (ramdisk, _, kernel, _) \u003d android_main(\u0026mut ops, load_buffer, |_| {}).unwrap();\n    checks_loaded_v2_slotless_normal_mode(ramdisk, kernel);\n}\n```\n\nWe don\u0027t need separate slotless images. Can re-use `_a` images. Vbmeta itself is slot-agnostic.",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb74730_661f43d8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 2962,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-01T14:46:54Z",
+      "side": 1,
+      "message": "And here as well!",
+      "parentUuid": "a2e58267_99e44300",
       "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +137,24 @@
           ]
         }
       ],
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfc629c_6693c27c",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-01T14:46:54Z",
+      "side": 1,
+      "message": "Think I fixed it with Dmitrii\u0027s suggestion. Thanks for your help reviewing!",
+      "parentUuid": "816116ff_a23935be",
       "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -136,6 +208,24 @@
       "side": 1,
       "message": "Ah yeah, misscopied it. I meant `get_boot_slot`.",
       "parentUuid": "46ba6ec4_6de57b35",
+      "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355877c0_9ce444c0",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-01T14:46:54Z",
+      "side": 1,
+      "message": "Thanks for that pointer - I\u0027ve updated get_boot_slot to return the result object and all of the call sites as well.",
+      "parentUuid": "82e4c333_58734550",
       "revId": "ed95766b3ce8ade798bcf2c9aa57eb47487a5103",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
