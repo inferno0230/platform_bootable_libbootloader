@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d608ff4_b5b5ed88",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-01T21:11:26Z",
+      "side": 1,
+      "message": "It might be safe to still call a sync_tasks() before. Because some commands may need to issue multiple sequential IOs to complete an unaligned read/write. After we enable concurrent same-device flashing, the sequential IOs by different disk tasks may interleave in arbitrary ways.",
+      "range": {
+        "startLine": 1717,
+        "startChar": 17,
+        "endLine": 1717,
+        "endChar": 36
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "45702208_7b3c797b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/fastboot/mod.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "            // Ensure all previous async tasks are complete before starting the wipe/FDR process.\n            self.sync_tasks(\u0026mut responder, \"FDR\").await;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9dbf7e68f0963285ca2dc70bd61d2d0f4d7509b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
