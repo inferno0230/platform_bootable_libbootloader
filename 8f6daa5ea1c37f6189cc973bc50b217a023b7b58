@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd04f1e_dbf656e6",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "f285b6e8_b4e7bfd3",
+      "range": {
+        "startLine": 745,
+        "startChar": 62,
+        "endLine": 745,
+        "endChar": 67
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f784e095_49e9d5a7",
@@ -37,6 +61,30 @@
       "writtenOn": "2026-05-04T19:19:16Z",
       "side": 1,
       "message": "This is kind of an odd place for a protocol GUID, could it either be defined in a specific protocol file or maybe closer to the usage site?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 95
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ce9cbd_1e8536b9",
+        "filename": "gbl/libefi_types/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done. Removed",
+      "parentUuid": "f784e095_49e9d5a7",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b250e2f0_a23b6e92",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a072880_543223b5",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbcd2b30_8d661c82",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-05-04T19:19:16Z",
       "side": 1,
       "message": "Does this ever return `None`?",
+      "range": {
+        "startLine": 49,
+        "startChar": 54,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51baea6_ee54be60",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done. This is to keep consistent with other arch\u0027s implementation.",
+      "parentUuid": "cbcd2b30_8d661c82",
       "range": {
         "startLine": 49,
         "startChar": 54,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a490dc4_af49cbd2",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e61b4c4d_10a1482f",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0092c7ae_c540b867",
@@ -129,6 +249,30 @@
       "writtenOn": "2026-05-04T19:19:16Z",
       "side": 1,
       "message": "Should we call `unimplemented!()` here instead so it\u0027s obvious if someone tries to use this?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f767bc28_c01c6447",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0092c7ae_c540b867",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d05c29_16b9e624",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "I worry if I do that I\u0027ll end up writing a lot of `#[cfg(target_arch\u003d...)]` and select({}) in bazel for targets that depend on it, which I want to avoid. I want to unify these cases and turn this situation into an error case, so that caller\u0027s handling is generic for all archs.",
+      "parentUuid": "db23aa7c_733accb5",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 8
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74998c6_33882936",
@@ -175,6 +343,30 @@
       "writtenOn": "2026-05-04T19:19:16Z",
       "side": 1,
       "message": "nit: formatting looks a little weird, I think rustfmt might ignore macros but do we usually double-indent them like this?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8263b740_e676f5e2",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74998c6_33882936",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -226,6 +418,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246d84af_a255bc88",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df18b24c_02015668",
+      "range": {
+        "startLine": 123,
+        "startChar": 33,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84f73c36_4e78a5f1",
@@ -239,6 +455,30 @@
       "writtenOn": "2026-05-04T19:19:16Z",
       "side": 1,
       "message": "We deleted the ability to read the devicetree from a config table in https://r.android.com/4011334 didn\u0027t we? Is this something else, or would it be possible to present the FDT as a block device instead (either inside an existing GPT or as its own fake block device)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350abff3_d83f7475",
+        "filename": "gbl/tests/qemu/gbl_launcher/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T21:16:36Z",
+      "side": 1,
+      "message": "That\u0027s good to know. I wasn\u0027t aware of that change. I\u0027ll assemble the fdt into the boot images",
+      "parentUuid": "84f73c36_4e78a5f1",
       "range": {
         "startLine": 57,
         "startChar": 9,
