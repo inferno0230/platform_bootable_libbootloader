@@ -80,6 +80,30 @@
       ],
       "revId": "82ca7562f5365110810d12434aabded23e23f420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf40a241_16505f5a",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-05-04T22:51:56Z",
+      "side": 1,
+      "message": "Leaning towards `NotReady`, which implies a transient state. Even if `OutOfResources` is more precise, it doesn\u0027t imply that waiting will change the state of the underlying device.\n\nWill add some RamBlockIo tests to verify that this gets handled correctly.",
+      "parentUuid": "9a0ee67a_e936080c",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "revId": "82ca7562f5365110810d12434aabded23e23f420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
