@@ -1,0 +1,252 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f285b6e8_b4e7bfd3",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "Even though this is indicated in the UEFI docs, it\u0027s probably worth adding to these docs a quick note that this memory will be leaked.",
+      "range": {
+        "startLine": 745,
+        "startChar": 62,
+        "endLine": 745,
+        "endChar": 67
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f784e095_49e9d5a7",
+        "filename": "gbl/libefi_types/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "This is kind of an odd place for a protocol GUID, could it either be defined in a specific protocol file or maybe closer to the usage site?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 95
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a072880_543223b5",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "nit: I would move this link up to the module-level docs since it also applies to e.g. opcode enum values.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcd2b30_8d661c82",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "Does this ever return `None`?",
+      "range": {
+        "startLine": 49,
+        "startChar": 54,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61b4c4d_10a1482f",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "optional: I would make this a `From` trait implementation on `OpCode` instead, since the correctness here depends on an implementation detail that `OpCode` is `repr(usize)`",
+      "range": {
+        "startLine": 50,
+        "startChar": 18,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0092c7ae_c540b867",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "Should we call `unimplemented!()` here instead so it\u0027s obvious if someone tries to use this?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db23aa7c_733accb5",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "Is it possible to make compilation of this module fail entirely on x86_64 to make sure at build time that we aren\u0027t trying to use something that doesn\u0027t exist?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 8
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74998c6_33882936",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "nit: formatting looks a little weird, I think rustfmt might ignore macros but do we usually double-indent them like this?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df18b24c_02015668",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "optional: it looks like `!` is experimental but we do seem to use it in some GBL code already, if it works maybe add that return type to document this never returns?",
+      "range": {
+        "startLine": 123,
+        "startChar": 33,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2f7f24fb_2df83232",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libsemihosting/src/lib.rs",
+              "range": {
+                "startLine": 123,
+                "startChar": 0,
+                "endLine": 124,
+                "endChar": 0
+              },
+              "replacement": "pub fn shutdown(exit_code: usize) -\u003e ! {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f73c36_4e78a5f1",
+        "filename": "gbl/tests/qemu/gbl_launcher/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:19:16Z",
+      "side": 1,
+      "message": "We deleted the ability to read the devicetree from a config table in https://r.android.com/4011334 didn\u0027t we? Is this something else, or would it be possible to present the FDT as a block device instead (either inside an existing GPT or as its own fake block device)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
