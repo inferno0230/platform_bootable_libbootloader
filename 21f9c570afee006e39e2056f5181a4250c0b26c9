@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fa12e0_742265c9",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T17:49:32Z",
+      "side": 1,
+      "message": "nit: run `rustfmt` on all modified files",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135adb54_b5175a70",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T17:49:32Z",
+      "side": 1,
+      "message": "Rather than making a copy here to modify it, could we access the underlying struct directly? I don\u0027t think Rust is smart enough to look into a `\u0026mut self` function to see if you can do simultaneous borrowing, but it should be smart enough to let you mutably borrow two different fields out of a struct:\n\n```\nlet num_entries \u003d mmap_cb(\n    \u0026mut bootparam_fixup.0.e820_table[..],\n    \u0026mut bootparam_fixup.0.efi_info\n);\n```",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8cf88632_4a63bace",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libboot/src/x86.rs",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "    let num_entries \u003d\n        mmap_cb(\u0026mut bootparam_fixup.0.e820_table[..], \u0026mut bootparam_fixup.0.efi_info)?;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
