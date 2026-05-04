@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4d21f0e_942f4c80",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T19:00:36Z",
+      "side": 1,
+      "message": "I\u0027ve consulted with folks more knowledgeable than I am, and apparently `as usize` is the proper way to convert a pointer to raw integer for passing to C.\n\n(Technically `.expose_provenance()` is the correct way apparently? But this is functionally equivalent to `as usize` so we\u0027ll stick with that for now)\n\nIn this case an `as` conversion is safe because Rust defines `usize` as large enough to hold a memory address, so it\u0027s guaranteed large enough to not wrap or overflow.\n\nSorry for the confusion!",
+      "range": {
+        "startLine": 87,
+        "startChar": 68,
+        "endLine": 87,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ab8ab480_91e18a56",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/efi/src/android_boot.rs",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "                    let systab_addr \u003d entry.system_table().as_ptr() as usize;\n"
+            },
+            {
+              "path": "gbl/efi/src/android_boot.rs",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "                    let mmap_ptr \u003d remains.as_ptr() as usize;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1fa12e0_742265c9",
         "filename": "gbl/efi/src/android_boot.rs",
         "patchSetId": 4
