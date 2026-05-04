@@ -18,6 +18,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7d0304_7c8d8ae2",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-04T02:30:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "98fa614c_72efb6c3",
+      "fixSuggestions": [
+        {
+          "fixId": "005de229_82e613f1",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/android_boot/load.rs",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ce3b42_2f42c648",
@@ -84,6 +120,24 @@
           ]
         }
       ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c1c7a3_16eb98e3",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-04T02:30:20Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "7f56e21e_4e1f1dc1",
       "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
