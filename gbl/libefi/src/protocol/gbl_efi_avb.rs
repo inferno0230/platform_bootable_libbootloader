@@ -29,7 +29,7 @@ use efi_types::{
     GBL_EFI_AVB_PARTITION_FLAG_VERIFY_IF_EXISTS, GBL_EFI_AVB_PROTOCOL_REVISION,
 };
 use liberror::{Error, Result};
-use libgbl::gbl_avb::{Critical, Fdr, SpecializedPartition, Verification};
+use libgbl::gbl_avb::{SpecializedPartition, Verification};
 
 /// `GBL_EFI_AVB_PROTOCOL` implementation.
 pub struct GblAvbProtocol;
@@ -135,15 +135,9 @@ impl Protocol<'_, GblAvbProtocol> {
             };
 
             // Translate the other bitflags.
-            partition.fdr = match partition_ffi.flags & GBL_EFI_AVB_PARTITION_FLAG_FDR {
-                0 => Fdr::No,
-                _ => Fdr::Yes,
-            };
+            partition.fdr = (partition_ffi.flags & GBL_EFI_AVB_PARTITION_FLAG_FDR) != 0;
             partition.critical =
-                match partition_ffi.flags & GBL_EFI_AVB_PARTITION_FLAG_FLASH_CRITICAL {
-                    0 => Critical::No,
-                    _ => Critical::Yes,
-                };
+                (partition_ffi.flags & GBL_EFI_AVB_PARTITION_FLAG_FLASH_CRITICAL) != 0;
         }
 
         Ok(partitions)
@@ -456,12 +450,12 @@ mod test {
                 },
                 SpecializedPartition {
                     name_buffer: cstr_buffer("fdr"),
-                    fdr: Fdr::Yes,
+                    fdr: true,
                     ..Default::default()
                 },
                 SpecializedPartition {
                     name_buffer: cstr_buffer("critical"),
-                    critical: Critical::Yes,
+                    critical: true,
                     ..Default::default()
                 },
             ]
@@ -489,14 +483,14 @@ mod test {
             [
                 SpecializedPartition {
                     name_buffer: cstr_buffer("fdr_and_critical"),
-                    fdr: Fdr::Yes,
-                    critical: Critical::Yes,
+                    fdr: true,
+                    critical: true,
                     ..Default::default()
                 },
                 SpecializedPartition {
                     name_buffer: cstr_buffer("verify_and_critical"),
                     verification: Some(Verification::Required),
-                    critical: Critical::Yes,
+                    critical: true,
                     ..Default::default()
                 },
             ]
