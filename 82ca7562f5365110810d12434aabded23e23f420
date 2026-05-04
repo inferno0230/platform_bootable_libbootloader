@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0ee67a_e936080c",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-04T22:32:37Z",
+      "side": 1,
+      "message": "I think most drivers that support this use a queue for the incoming requests. If we have too many concurrent callers, some of them may fail if queue is full. I think we should specify what error code to return in these situations so that we can properly handle it as a yield() instead of error. I think both NotReady and OutOfResources are valid options.\n\nIt\u0027s also worthwhile to emulate this in RamBlockIo. The new RefCell\u003cT\u003e essentially gives a queue of size 1. You can try to generalize that.",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1a935b3e_9eea788c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    ///\n    /// Implementations may return `Error::NotReady` or `Error::OutOfResources` if internal\n    /// request queues are full, indicating the caller should retry the operation.\n"
+            },
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    ///\n    /// Implementations may return `Error::NotReady` or `Error::OutOfResources` if internal\n    /// request queues are full, indicating the caller should retry the operation.\n"
+            },
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    ///\n    /// Implementations may return `Error::NotReady` or `Error::OutOfResources` if internal\n    /// request queues are full, indicating the caller should retry the operation.\n"
+            },
+            {
+              "path": "gbl/libstorage/src/lib.rs",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "    /// ## `out` buffer type\n    ///\n    /// The `out` type is a bit odd in that `UninitSlice` doesn\u0027t borrow but instead consumes\n    /// a reference and transforms it into its own reference. One consequence of this is that if\n    /// the caller only has a reference and needs to retain it to use it again, it needs to be\n    /// \"reborrowed\" at the call site:\n    ///\n    /// ```\n    /// # use gbl_storage::BlockIo;\n    ///\n    /// fn read_twice\u003c\u0027a\u003e(io: \u0026mut impl BlockIo, out: \u0026mut [u8]) {\n    ///     // `\u0026mut *` re-borrows so that a temporary copy of the reference is consumed, not\n    ///     // the reference itself.\n    ///     io.read_blocks(0, \u0026mut *out);\n    ///\n    ///     // If we hadn\u0027t re-borrowed earlier, this would be a use-after-move error.\n    ///     io.read_blocks(0, out);\n    /// }\n    /// ```\n    ///\n    /// It is possible to avoid this, but the function gets significantly more complicated:\n    ///\n    /// ```\n    /// # use bytes::buf::UninitSlice;\n    ///\n    /// // 1. The type now requires this \"where\" clause:\n    /// fn foo\u003c\u0027a, T\u003e(buffer: \u0026\u0027a mut T)\n    /// where\n    ///     T: ?Sized,\n    ///     \u0026\u0027a mut UninitSlice: From\u003c\u0026\u0027a mut T\u003e\n    /// {\n    ///     // 2. Calling `.into()` no longer deduces types automatically - this does not compile:\n    ///     // let len \u003d buffer.into().len();\n    ///\n    ///     // We have to do this instead to convert:\n    ///     let len \u003d \u003c\u0026mut UninitSlice\u003e::from(buffer).len();\n    /// }\n    /// ```\n    ///\n    /// Currently we have about the same number of functions that use this parameter as we do call\n    /// sites that need to re-borrow, so for now we keep the simpler the one-line reborrow.\n    ///\n"
+            }
+          ]
+        }
+      ],
+      "revId": "82ca7562f5365110810d12434aabded23e23f420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
