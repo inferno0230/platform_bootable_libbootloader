@@ -330,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eddec6_618cf1a4",
+        "filename": "gbl/libsemihosting/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T22:05:54Z",
+      "side": 1,
+      "message": "Ack that makes sense thanks",
+      "parentUuid": "54d05c29_16b9e624",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 8
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74998c6_33882936",
@@ -479,6 +503,30 @@
       "side": 1,
       "message": "That\u0027s good to know. I wasn\u0027t aware of that change. I\u0027ll assemble the fdt into the boot images",
       "parentUuid": "84f73c36_4e78a5f1",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "8f6daa5ea1c37f6189cc973bc50b217a023b7b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836ad367_82339c91",
+        "filename": "gbl/tests/qemu/gbl_launcher/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-04T22:05:54Z",
+      "side": 1,
+      "message": "Ah sorry I forgot you might not have seen that change!\n\nYeah the idea was just that we want to be able to verify the DT with libavb which we can\u0027t really do with the configuration table, or at least not without weird hacks around libavb handling.",
+      "parentUuid": "350abff3_d83f7475",
       "range": {
         "startLine": 57,
         "startChar": 9,
