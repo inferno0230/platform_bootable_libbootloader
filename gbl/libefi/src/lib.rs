@@ -119,9 +119,9 @@ use efi_types::{
         EfiRuntimeService, EfiStatus, EfiSystemTable, EfiTimerDelay, EfiTpl, GblEfiDebugErrorTag,
         EFI_EVENT_TYPE_NOTIFY_SIGNAL, EFI_EVENT_TYPE_NOTIFY_WAIT, EFI_EVENT_TYPE_RUNTIME,
         EFI_EVENT_TYPE_SIGNAL_EXIT_BOOT_SERVICES, EFI_EVENT_TYPE_SIGNAL_VIRTUAL_ADDRESS_CHANGE,
-        EFI_EVENT_TYPE_TIMER, EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL,
-        EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL, EFI_RESET_TYPE_COLD,
-        EFI_RESET_TYPE_SHUTDOWN, EFI_STATUS_DEVICE_ERROR, EFI_STATUS_SUCCESS,
+        EFI_EVENT_TYPE_TIMER, EFI_INTERFACE_TYPE_EFI_NATIVE_INTERFACE,
+        EFI_LOCATE_HANDLE_SEARCH_TYPE_BY_PROTOCOL, EFI_OPEN_PROTOCOL_ATTRIBUTE_BY_HANDLE_PROTOCOL,
+        EFI_RESET_TYPE_COLD, EFI_RESET_TYPE_SHUTDOWN, EFI_STATUS_DEVICE_ERROR, EFI_STATUS_SUCCESS,
         GBL_EFI_DEBUG_ERROR_TAG_BOOT_ERROR,
     },
     tpl::TplControl,
@@ -739,6 +739,63 @@ impl<'a> BootServices<'a> {
                 self.efi_entry,
             )
         })
+    }
+
+    /// Installs a protocol interface.
+    pub fn install_protocol_interface<T: ProtocolInfo>(
+        &self,
+        handle: &mut EfiHandle,
+        interface: &'static mut T::InterfaceType,
+    ) -> Result<()> {
+        // SAFETY:
+        // * `handle` is an optional output parameter. It is either NULL or points to a valid
+        //   handle. It is not retained and outlives the call.
+        // * `interface` is a static reference, so it will not be dropped while the protocol
+        //   is installed.
+        unsafe {
+            efi_call!(
+                self.boot_services.install_protocol_interface,
+                handle as *mut _,
+                &T::GUID,
+                EFI_INTERFACE_TYPE_EFI_NATIVE_INTERFACE,
+                interface as *mut _ as _,
+            )
+        }
+    }
+
+    /// Loads and starts an EFI application.
+    ///
+    /// # Safety
+    ///
+    /// Caller must guarantee that `src` is a valid EFI application
+    pub unsafe fn load_and_start_image(&self, src: &mut [u8]) -> Result<()> {
+        let mut image_handle: EfiHandle = null_mut();
+
+        // SAFETY:
+        // * `image_handle` is an output parameter. It is not retained and outlives the call.
+        // * `src` is a valid slice and outlives the call.
+        // * `parent_image_handle` is a valid handle for output and outlives the call.
+        unsafe {
+            efi_call!(
+                self.boot_services.load_image,
+                true, // Ignored since we use source buffer.
+                self.efi_entry.image_handle().0,
+                null_mut(),
+                src.as_ptr() as _,
+                src.len(),
+                &mut image_handle
+            )?;
+        }
+
+        let mut exit_data_size: usize = 0;
+
+        // SAFETY:
+        // * `exit_data` is an optional output parameter and set to NULL.
+        // * `exit_data_size` is an output parameter. It is not retained and outlives the call.
+        //   The value is set to 0 to indicate exit_data is not used.
+        unsafe {
+            efi_call!(self.boot_services.start_image, image_handle, &mut exit_data_size, null_mut())
+        }
     }
 }
 
