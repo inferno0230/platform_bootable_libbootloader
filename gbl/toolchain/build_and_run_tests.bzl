@@ -69,7 +69,6 @@ def build_and_run_tests(name, tests, data):
         tests (List of strings): List of test target.
         data (List of strings): Runtime data needed by the tests.
     """
-
     all_tests = []
     for idx, test in enumerate(tests):
         subtest_name = "{}_subtest_{}".format(name, idx)
@@ -85,5 +84,5 @@ def build_and_run_tests(name, tests, data):
     sh_test(
         name = name,
         srcs = ["@gbl//tests:noop.sh"],
-        data = all_tests,
+        data = data + all_tests,
     )

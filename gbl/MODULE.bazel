@@ -293,6 +293,11 @@ local_repository(
     path = "prebuilts/fuchsia_sdk/",
 )
 
+gbl_new_local_repository(
+    name = "mkbootimg",
+    path = "tools/mkbootimg",
+)
+
 gbl_rust_crate_repository(
     name = "zerocopy",
     features = [
