@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ae77c0f_07c6d9c9",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-05T19:04:01Z",
+      "side": 1,
+      "message": "instead of two tests, how about make the last assert expression a conditional one based on the value of `cfg!(feature \u003d \"gbl_dev\")`",
+      "parentUuid": "10db6044_f64934ec",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8918c167_66c78398",
         "filename": "gbl/libgbl/src/android_boot/vboot.rs",
         "patchSetId": 14
@@ -252,6 +270,24 @@
       "writtenOn": "2026-05-01T19:28:19Z",
       "side": 1,
       "message": "Do not need this? Slot itself being `None` is the way to recognize slotless situation.",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3dd6f6b_e4fcd984",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-05T19:04:01Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5e7ff2eb_9f9e9dac",
       "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
