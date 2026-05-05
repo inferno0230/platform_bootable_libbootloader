@@ -31,11 +31,6 @@ extern crate avb_sysdeps;
 /// Pull in the sysdeps required by boringssl so the linker can find them.
 extern crate boringssl_sysdeps;
 
-// Embed the test kernel binary at compile-time using include_bytes!
-// Path is relative to this main.rs file path:
-// TODO(b/509953349): Remove this once kernel is assembled into boot image.
-static KERNEL_BYTES: &[u8] = include_bytes!("../test_kernel.bin");
-
 /// EFI application main entry.
 ///
 /// # Safety
@@ -56,14 +51,22 @@ pub unsafe extern "C" fn efi_main(image_handle: EfiHandle, systab_ptr: *mut EfiS
     let mut fdt_buffer = alloc::vec![0u8; file.len().unwrap()];
     let read_size = file.read(&mut fdt_buffer).unwrap();
     semihosting::println!("Loaded FDT with {} bytes", read_size);
+
+    let mut gbl_file =
+        semihosting::File::open(c"gbl.bin", semihosting::OpenMode::ReadBinary).unwrap();
+    let mut gbl_buffer = alloc::vec![0u8; gbl_file.len().unwrap()];
+    let gbl_read_size = gbl_file.read(&mut gbl_buffer).unwrap();
+    semihosting::println!("Loaded GBL with {} bytes", gbl_read_size);
+
+    gbl_efi_boot_memory::install(&entry).unwrap();
     // TODO(b/499359597): Mock EFI protocols and launch GBL.
 
-    // TODO(b/509953349): Remove this once kernel is assembled into boot image.
-    let mut mmap_buf = alloc::vec![0u8; 65536];
-    let _ = efi::exit_boot_services(entry, &mut mmap_buf).unwrap();
+    semihosting::println!("Starting GBL..");
     // SAFETY:
-    // * `KERNEL_BYTES` is a custom test kernel blob.
-    unsafe { boot::aarch64::jump_linux_el2_or_lower(KERNEL_BYTES, &[], &[]) };
+    // `gbl_buffer` contains a valid PE image.
+    unsafe { entry.system_table().boot_services().load_and_start_image(&mut gbl_buffer).unwrap() };
+
+    unreachable!();
 }
 
 #[panic_handler]
