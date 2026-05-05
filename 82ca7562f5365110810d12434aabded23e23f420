@@ -128,6 +128,30 @@
       },
       "revId": "82ca7562f5365110810d12434aabded23e23f420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb879a9_cf03d010",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-05-05T22:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4ed280_39d4a1d5",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 14
+      },
+      "revId": "82ca7562f5365110810d12434aabded23e23f420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
