@@ -186,6 +186,30 @@
       },
       "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee12176_2bd543f5",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-05T22:39:40Z",
+      "side": 1,
+      "message": "Gotcha, thanks.",
+      "parentUuid": "b691c595_5bd98501",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 43
+      },
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
