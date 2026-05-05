@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fb26b0_7712d3ab",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-05T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d21f0e_942f4c80",
+      "range": {
+        "startLine": 87,
+        "startChar": 68,
+        "endLine": 87,
+        "endChar": 74
+      },
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1fa12e0_742265c9",
@@ -65,6 +89,30 @@
       "writtenOn": "2026-05-04T17:49:32Z",
       "side": 1,
       "message": "nit: run `rustfmt` on all modified files",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "116ed59f_971cdc38",
+        "filename": "gbl/efi/src/android_boot.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-05T22:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1fa12e0_742265c9",
       "range": {
         "startLine": 93,
         "startChar": 0,
