@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ab008b7_81fa0ec1",
+        "filename": "gbl/libgbl/src/partition.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-05-05T23:45:52Z",
+      "side": 1,
+      "message": "It\u0027s purely aesthetic: dereferencing the variables was getting on my nerves.",
+      "parentUuid": "49ea2235_b3b315ac",
+      "range": {
+        "startLine": 546,
+        "startChar": 51,
+        "endLine": 546,
+        "endChar": 60
+      },
+      "revId": "384fdc8a503fdd92f66f3a8a2046503471fbc3ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38411a63_018e6c1d",
         "filename": "gbl/libstorage/src/file_block.rs",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2026-05-05T23:13:50Z",
       "side": 1,
       "message": "nit: can we fold this into the above `use std` block or does the comment make formatting weird?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 31
+      },
+      "revId": "384fdc8a503fdd92f66f3a8a2046503471fbc3ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8670963_a328aea3",
+        "filename": "gbl/libstorage/src/file_block.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-05-05T23:45:52Z",
+      "side": 1,
+      "message": "The formatting works fine. My initial thought was to make it conditionally compiled, but it probably doesn\u0027t matter.",
+      "parentUuid": "38411a63_018e6c1d",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb3f352_eab13fd3",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-05-05T23:45:52Z",
+      "side": 1,
+      "message": "My biggest concern is with crossing the FFI boundary, where we can\u0027t rely on the compiler catching this kind of thing. The EfiBlockIo is a step above that boundary, and EfiBlockIo2 is safe for this exact kind of access, but it\u0027s something the implementor should be aware of. I agree though that it doesn\u0027t belong in a safety comment as such. I\u0027ll move it into the big chunk of text above the safety comment.",
+      "parentUuid": "2d2ecc99_7bfd4fed",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 80
+      },
+      "revId": "384fdc8a503fdd92f66f3a8a2046503471fbc3ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e33ee095_3d45ff24",
@@ -83,6 +155,30 @@
       "writtenOn": "2026-05-05T23:13:50Z",
       "side": 1,
       "message": "optional: since we do this little 5-liner a few times, it may be worth extracting to a helper",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 490,
+        "endChar": 13
+      },
+      "revId": "384fdc8a503fdd92f66f3a8a2046503471fbc3ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ef7482_7ca9845c",
+        "filename": "gbl/libstorage/src/lib.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 2029635
+      },
+      "writtenOn": "2026-05-05T23:45:52Z",
+      "side": 1,
+      "message": "This wound up being easiest to generalize using a macro, but the end result is definitely cleaner.",
+      "parentUuid": "e33ee095_3d45ff24",
       "range": {
         "startLine": 486,
         "startChar": 0,
