@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a0545c_a63a5424",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-05T22:08:24Z",
+      "side": 1,
+      "message": "Good idea thanks!",
+      "parentUuid": "52accca1_73640365",
+      "range": {
+        "startLine": 1370,
+        "startChar": 12,
+        "endLine": 1370,
+        "endChar": 54
+      },
+      "revId": "e042c1c798f9b61f8609b06a3a78dfa23ca9aef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "367fabd1_29e2e128",
@@ -54,6 +78,30 @@
       "writtenOn": "2026-05-05T21:15:22Z",
       "side": 1,
       "message": "Don\u0027t bother if it turns out to be messy, but would it be possible to collapse these tests into some helpers/macros? There\u0027s an awful lot of repeated boilerplate.",
+      "range": {
+        "startLine": 4589,
+        "startChar": 3,
+        "endLine": 4589,
+        "endChar": 11
+      },
+      "revId": "e042c1c798f9b61f8609b06a3a78dfa23ca9aef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71571211_084b06a0",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 4589,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-05T22:08:24Z",
+      "side": 1,
+      "message": "Yeah I\u0027m not happy with the test boilerplate in this file, for now since this matches the existing style I think I\u0027ll keep it as-is but filed a bug to do a larger refactor: b/510038403",
+      "parentUuid": "367fabd1_29e2e128",
       "range": {
         "startLine": 4589,
         "startChar": 3,
