@@ -162,6 +162,30 @@
       ],
       "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b691c595_5bd98501",
+        "filename": "gbl/libboot/src/x86.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 3566687
+      },
+      "writtenOn": "2026-05-05T22:37:59Z",
+      "side": 1,
+      "message": "bootparams is a packed struct and compiler does not permit reference to unaligned efi_info field. Hence a copy.",
+      "parentUuid": "135adb54_b5175a70",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 43
+      },
+      "revId": "21f9c570afee006e39e2056f5181a4250c0b26c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
