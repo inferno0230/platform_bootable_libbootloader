@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73651cd4_5c828264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T12:40:28Z",
+      "side": 1,
+      "message": "ken",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d44196_3c3f513d",
@@ -53,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13766258_239f7011",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T12:40:28Z",
+      "side": 1,
+      "message": "that would mean I need to add \"install timestamp mock\" to ~60 test cases that doesn\u0027t care about metrics.\nI don\u0027t think it\u0027s worth it.\nI\u0027ll just use unit tests to cover the individual components instead.",
+      "parentUuid": "7b393970_f658b7d8",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "350375f4_dfb37016",
@@ -66,6 +101,24 @@
       "writtenOn": "2026-04-27T14:37:51Z",
       "side": 1,
       "message": "`libgbl/src/gbl_avb/mod.rs` defines `MAX_PARTITIONS_TO_VERIFY` and `ArrayMaxParts` which should be useful here? If you don\u0027t like metrics module depends on AVB internals (which I understand), we can define top level constant/type alias that both will reuse. What do you think?",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b8cbaa_74263c43",
+        "filename": "gbl/libgbl/src/metrics.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T12:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350375f4_dfb37016",
       "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -136,6 +189,24 @@
       "side": 1,
       "message": "I see. so let the implementing Ops decide which synchronization primitive to use.",
       "parentUuid": "9659f7a8_bbf84dd6",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c6d1a5_0ec53114",
+        "filename": "gbl/libgbl/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T12:40:28Z",
+      "side": 1,
+      "message": "Done. Change the prototype to return an `impl trait` instead, and let the implementor decide whether they implement with Mutex or other synchronization primitives.",
+      "parentUuid": "113c896c_2406a172",
       "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
