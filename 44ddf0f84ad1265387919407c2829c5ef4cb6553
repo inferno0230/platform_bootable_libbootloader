@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e796b2_47986ba2",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-05-06T10:04:13Z",
+      "side": 1,
+      "message": "Converting it from a shared reference to a mutable pointer seems dodgy, does the call actually mutate it?",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdfe219_5e8f36bc",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-05-06T10:04:13Z",
+      "side": 1,
+      "message": "Why are these casts necessary?",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
