@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85cdb3d_a609246d",
+        "filename": "gbl/rewrite_rust_project_path.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2026-05-06T20:59:48Z",
+      "side": 1,
+      "message": "I ran into some issues when tests included. Maybe this is no longer a problem, so I trust you.",
+      "revId": "652f55f70e19d277ec47d6eba0325067cfa382eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
