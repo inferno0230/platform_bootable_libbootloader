@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e62923b_291a0226",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ce3b42_2f42c648",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f56e21e_4e1f1dc1",
@@ -195,6 +213,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2245ea66_a4f25a8e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 2968,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:22:31Z",
+      "side": 1,
+      "message": "Added the single test with the conditional at the end based on the feature definition. Thanks!",
+      "parentUuid": "0ae77c0f_07c6d9c9",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8918c167_66c78398",
@@ -236,6 +272,24 @@
           ]
         }
       ],
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1316d70a_3f42c74b",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:22:31Z",
+      "side": 1,
+      "message": "Updated to follow the convention in `avb_fake_verify_slot`.",
+      "parentUuid": "8918c167_66c78398",
       "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -288,6 +342,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "5e7ff2eb_9f9e9dac",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eac9355_f760f75a",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:22:31Z",
+      "side": 1,
+      "message": "Removed now that Slot being an Option allows for the slotless and slotted solutions.",
+      "parentUuid": "a3dd6f6b_e4fcd984",
       "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
