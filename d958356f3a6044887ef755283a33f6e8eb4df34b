@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ccc5ed_17ce26cc",
+        "filename": "gbl/tests/qemu/gbl_efi_boot_memory/src/lib.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-06T21:18:28Z",
+      "side": 1,
+      "message": "optional: IMO this is a little hard to follow, WDYT about something like?\n\n```\n// SAFETY: By safety requirement, `size` and `addr` are valid pointers.\nlet (Some(size), Some(addr)) \u003d unsafe {(size.as_mut(), addr.as_mut()} else {\n    return Err(Error::InvalidInput);\n};\n```\n\nbut it\u0027s personal preference, if you like `zip` better it\u0027s fine",
+      "range": {
+        "startLine": 52,
+        "startChar": 36,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "d958356f3a6044887ef755283a33f6e8eb4df34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

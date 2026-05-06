@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "686132cc_24f9778e",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1078119
+      },
+      "writtenOn": "2026-05-06T21:18:28Z",
+      "side": 1,
+      "message": "Could we use the `Provider` APIs from https://cs.android.com/android/kernel/superproject/+/common-android-mainline:bootable/libbootloader/gbl/libefi_types/src/protocol/mod.rs;l\u003d262? Registering Rust-implemented protocol backends with UEFI is the exact use case that API was designed for so this will be a good way to prove them out, if it doesn\u0027t work let me know so we can update them",
+      "parentUuid": "b16d0b0b_f54f75d5",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acdfe219_5e8f36bc",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
