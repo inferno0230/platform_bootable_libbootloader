@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98bbccbb_ed206d38",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-06T23:58:38Z",
+      "side": 1,
+      "message": "This is the low level API, We can add additional API on top it that works with the Provider framework.\n\nOne thing about the framework is that it mandates the use of Provider structure, which inevitably introduces a lot of unsafe call to `to_rust`. For situations like this CL that don\u0027t need to dereference *mut C to find rust implementation, these become unnecessary safety justification maintenance burden and should be avoidable. So it seems ideally we should allow backend to decide how the mapping between *mut C and rust are implemented, where Provider is one implementation. I want to try a similar approach for the vsock driver, and then see how this can be generalized.",
+      "parentUuid": "686132cc_24f9778e",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acdfe219_5e8f36bc",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
