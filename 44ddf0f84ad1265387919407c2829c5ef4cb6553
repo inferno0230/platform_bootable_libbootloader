@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b16d0b0b_f54f75d5",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-06T17:40:09Z",
+      "side": 1,
+      "message": "Thinking more, although the call is not likely to modify it but other EFI application code might after obtaining the pointer from open_protocol(). If the pointer is coming from readonly memory this may be problematic. I now changed it to be `\u0026\u0027static mut` to prioritize safety. The only downside is that this can only be done by leaking a memory, which is a little awkward.",
+      "parentUuid": "f9fa6621_01b66699",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acdfe219_5e8f36bc",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
