@@ -51,6 +51,41 @@
       "parentUuid": "6a64ee54_ec31777c",
       "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194fd3f7_626c1654",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T15:09:30Z",
+      "side": 1,
+      "message": "nit: `pub(crate)`",
+      "fixSuggestions": [
+        {
+          "fixId": "1f28e69f_edcc81c6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "gbl/libgbl/src/slots.rs",
+              "range": {
+                "startLine": 431,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "pub(crate) fn slotted_part(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
