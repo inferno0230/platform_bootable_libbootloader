@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f4a880_a674c4c5",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T13:56:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5534bdce_484b3800",
+      "revId": "691a9480a9063b3228fcc27afc4e3e402cf1045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b450d58_1043f480",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4acdda0_f3816631",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T13:56:17Z",
+      "side": 1,
+      "message": "Done. Added tests",
+      "parentUuid": "1b450d58_1043f480",
+      "revId": "691a9480a9063b3228fcc27afc4e3e402cf1045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7daa0bce_3822c576",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-04-28T13:40:34Z",
       "side": 1,
       "message": "I\u0027m a bit concerned about using the actual tree bootconfig structure here. For example, if vendors want to parse the final bootconfig during `BootControl.HandleLoadedOs`, it may be not straightforward to deal with the tree structure. Yes, bootconfig allow that and it saves us some space, but I\u0027m personally leaning towards it doesn\u0027t worth it in this particular case. What do you think?",
+      "revId": "691a9480a9063b3228fcc27afc4e3e402cf1045f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70955090_3b330e7e",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 5
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T13:56:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7daa0bce_3822c576",
       "revId": "691a9480a9063b3228fcc27afc4e3e402cf1045f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
