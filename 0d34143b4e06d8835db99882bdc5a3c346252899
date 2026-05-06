@@ -33,6 +33,24 @@
       "message": "Implementation is moved into `slot.rs`. Let\u0027s do the same with the test",
       "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a591c8f8_ad57fffb",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2026-05-06T15:07:05Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6a64ee54_ec31777c",
+      "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
