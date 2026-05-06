@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11633af_e244aafc",
+        "filename": "gbl/libgbl/src/android_boot/load.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T20:20:16Z",
+      "side": 1,
+      "message": "Done, appreciate it.",
+      "parentUuid": "a591c8f8_ad57fffb",
+      "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194fd3f7_626c1654",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef9e080_1e4686a0",
+        "filename": "gbl/libgbl/src/slots.rs",
+        "patchSetId": 19
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T20:20:16Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "194fd3f7_626c1654",
       "revId": "0d34143b4e06d8835db99882bdc5a3c346252899",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
