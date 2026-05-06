@@ -311,6 +311,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4865a3_bcb60b14",
+        "filename": "gbl/libgbl/src/fastboot/mod.rs",
+        "patchSetId": 14
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:27:28Z",
+      "side": 1,
+      "message": "Fixed. All slotted_part functions have been refactored into the one in `libgbl/slot.rs`",
+      "parentUuid": "8e0fcf27_920e5899",
+      "revId": "bd1ea44edc9fbd4eb7b9191d6a1699f4c85c57ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7ff2eb_9f9e9dac",

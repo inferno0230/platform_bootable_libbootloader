@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1f5096_77f6ca20",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4f8175_ff31cf80",
+      "range": {
+        "startLine": 398,
+        "startChar": 8,
+        "endLine": 398,
+        "endChar": 54
+      },
+      "revId": "514d34de19b0fee6fe95830cff20e497502e4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c88a84cb_b10eaa1c",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2d9f46_4bbe82b8",
+        "filename": "gbl/libgbl/src/android_boot/mod.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:27:28Z",
+      "side": 1,
+      "message": "Thanks - cleaned that up!",
+      "parentUuid": "c88a84cb_b10eaa1c",
+      "range": {
+        "startLine": 668,
+        "startChar": 8,
+        "endLine": 669,
+        "endChar": 14
+      },
+      "revId": "514d34de19b0fee6fe95830cff20e497502e4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa799e02_008a43e7",
@@ -106,6 +154,30 @@
       "writtenOn": "2026-05-05T19:04:01Z",
       "side": 1,
       "message": "use if-let to unpack slot (like verify_data)?\n```suggestion\n    if let Some(ref verify_data) \u003d verify_data \u0026\u0026 let Some(slot) \u003d slot {\n        // Update rollback indices if the slot has successfully booted following:\n        // https://android.googlesource.com/platform/external/avb/+/android16-release/README.md#updating-stored-rollback-indexes\n        if !status.is_unlocked \u0026\u0026 slot.bootability \u003d\u003d Bootability::Successful {\n            avb_ops.update_rollback_indexes(verify_data)?;\n        }\n    }\n```",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 5
+      },
+      "revId": "514d34de19b0fee6fe95830cff20e497502e4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a535fb08_82315ef3",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:27:28Z",
+      "side": 1,
+      "message": "Done - thanks for help cleaning up the conditional.",
+      "parentUuid": "fa799e02_008a43e7",
       "range": {
         "startLine": 244,
         "startChar": 4,
@@ -147,6 +219,24 @@
           ]
         }
       ],
+      "revId": "514d34de19b0fee6fe95830cff20e497502e4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3a031a_83574af3",
+        "filename": "gbl/libgbl/src/android_boot/vboot.rs",
+        "patchSetId": 15
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2026-05-06T00:27:28Z",
+      "side": 1,
+      "message": "Correct - fixed.",
+      "parentUuid": "a4d4184e_81a63e52",
       "revId": "514d34de19b0fee6fe95830cff20e497502e4b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
