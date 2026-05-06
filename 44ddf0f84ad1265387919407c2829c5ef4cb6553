@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa1d958d_695ebe72",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-06T17:17:39Z",
+      "side": 1,
+      "message": "The interface pointer is treated as an opaque handle for registering in the protocol data base. The callee is not aware of the type and we don\u0027t expect it to be mutated. I\u0027ve updated this to the safety comment to clarify.",
+      "parentUuid": "27e796b2_47986ba2",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acdfe219_5e8f36bc",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2026-05-06T10:04:13Z",
       "side": 1,
       "message": "Why are these casts necessary?",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3a9725_fb31cd5b",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 2029640
+      },
+      "writtenOn": "2026-05-06T17:17:39Z",
+      "side": 1,
+      "message": "Done. Thanks for pointing out. Removed.",
+      "parentUuid": "acdfe219_5e8f36bc",
       "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
