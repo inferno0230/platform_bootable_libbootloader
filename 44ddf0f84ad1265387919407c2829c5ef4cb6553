@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9fa6621_01b66699",
+        "filename": "gbl/libefi/src/lib.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2026-05-06T17:20:19Z",
+      "side": 1,
+      "message": "If it\u0027s practical to change whatever C function this is calling to take a const pointer to reflect that then it would be clearer. Otherwise LGTM.",
+      "parentUuid": "fa1d958d_695ebe72",
+      "revId": "44ddf0f84ad1265387919407c2829c5ef4cb6553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acdfe219_5e8f36bc",
         "filename": "gbl/libefi/src/lib.rs",
         "patchSetId": 2
