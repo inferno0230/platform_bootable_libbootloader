@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7f0681_0dfbf187",
+        "filename": "gbl/efi/src/ops.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-07T07:49:37Z",
+      "side": 1,
+      "message": "Make sense. Thanks for checking.",
+      "parentUuid": "7b393970_f658b7d8",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "350375f4_dfb37016",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "\u003e zeroing the value?\n\nI think representing the ill state as INT_MAX makes more sense, don\u0027t you think?\n\nit\u0027s more possible that we have really fast operations that end up measuring ~0us.\nbut it\u0027s much less likely that we have a real operation that sums to INT_MAX ticks, so I think leaving INT_MAX to represent \"bad state\" is the common approach?",
       "parentUuid": "73e3c74f_6daa1e6f",
+      "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9a2fa0_40d9db10",
+        "filename": "gbl/libgbl/src/metrics.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2026-05-07T07:49:37Z",
+      "side": 1,
+      "message": "nit: Sounds reasonable. Do you think printing a warning would be useful here, just to have a chance to diagnose this overflow? There isn\u0027t a high probability of that happening, so I am also fine with keeping it as-is. Feel free to resolve.",
+      "parentUuid": "b2343467_2d992689",
       "revId": "6ce8116da0d26953784285ddedb4b7f1ebc41017",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
